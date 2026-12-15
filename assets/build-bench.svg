@@ -8,14 +8,17 @@
 @keyframes rise{0%,7%{transform:translateY(0)}8%{transform:translateY(0px)}20%{transform:translateY(-10px)}32%{transform:translateY(-20px)}44%{transform:translateY(-30px)}56%{transform:translateY(-40px)}90%{transform:translateY(-40px)}96%,100%{transform:translateY(0)}}
 
 @keyframes sweep{0%{transform:translateX(-34px)}100%{transform:translateX(34px)}}
-@keyframes ring{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.15);opacity:0}}
 @keyframes float{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+@keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-4px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes tw{0%{opacity:.15}100%{opacity:1}}
+.critter{animation:bob 1.6s ease-in-out infinite alternate}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4s ease-in-out infinite}
+.tw{animation:tw 1.4s ease-in-out infinite alternate}.tw2{animation-delay:.7s}
 .gantry{animation:rise 8s linear infinite}
 .nozzle{animation:sweep 2.2s ease-in-out infinite alternate}
 .gadget{animation:float 4s ease-in-out infinite alternate}
-.r{transform-box:fill-box;transform-origin:center;animation:ring 3.2s ease-out infinite}
-.r2{animation-delay:1.07s}.r3{animation-delay:2.13s}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.l0,.l1,.l2,.l3,.l4{opacity:1}.r{opacity:.5}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.l0,.l1,.l2,.l3,.l4{opacity:1}}
 </style>
 <rect width="900" height="340" fill="#F4F5F7"/>
 <rect x="0" y="288" width="900" height="2" fill="#E2E4E9"/>
@@ -33,14 +36,29 @@
 <g class="nozzle"><rect x="180" y="214" width="30" height="26" rx="4" fill="#4A5565"/><polygon points="188,240 202,240 195,250" fill="#155DFC"/></g></g>
 </g>
 <g class="gadget">
-<circle cx="640" cy="160" r="112" fill="#15171C"/>
-<circle cx="640" cy="160" r="104" fill="#0B0D11"/>
-<circle class="r" cx="640" cy="160" r="70" fill="none" stroke="#155DFC" stroke-width="4"/>
-<circle class="r r2" cx="640" cy="160" r="70" fill="none" stroke="#155DFC" stroke-width="4"/>
-<circle class="r r3" cx="640" cy="160" r="70" fill="none" stroke="#155DFC" stroke-width="4"/>
-<circle cx="640" cy="160" r="8" fill="#155DFC"/>
-<rect x="750" y="136" width="9" height="34" rx="3" fill="#4A5565"/>
+<defs><linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E7EC"/><stop offset=".5" stop-color="#A9AFBA"/><stop offset="1" stop-color="#D7DAE1"/></linearGradient></defs>
+<rect x="748" y="118" width="7" height="30" rx="3" fill="#B7BCC7"/>
+<rect x="748" y="158" width="7" height="22" rx="3" fill="#B7BCC7"/>
+<circle cx="640" cy="160" r="112" fill="url(#bz)"/>
+<circle cx="640" cy="160" r="102" fill="#0B0D11"/>
+<g fill="none" stroke="#7B8190" stroke-width="2" stroke-linecap="round"><path d="M626 92a18 18 0 0 1 28 0"/><path d="M631 97a11 11 0 0 1 18 0"/></g>
+<circle cx="640" cy="101" r="2" fill="#7B8190"/>
+<text x="640" y="124" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" fill="#E7E9EE">READY</text>
+<circle cx="580" cy="142" r="11" fill="#2A2E37"/><path d="M576 140h3l4-3v10l-4-3h-3z" fill="#AEB4C0"/>
+<rect x="696" y="138" width="5" height="10" rx="2.5" fill="#AEB4C0"/><path d="M694 144a5 5 0 0 0 9 0" fill="none" stroke="#AEB4C0" stroke-width="1.5"/>
+<circle cx="696" cy="208" r="7" fill="none" stroke="#AEB4C0" stroke-width="1.5"/><path d="M696 200v6" stroke="#AEB4C0" stroke-width="1.5" stroke-linecap="round"/>
+<g class="tw"><path d="M598 176h10M603 171v10" stroke="#E7E9EE" stroke-width="2" stroke-linecap="round"/></g>
+<g class="tw tw2"><path d="M678 190h8M682 186v8" stroke="#E7E9EE" stroke-width="2" stroke-linecap="round"/></g>
+<g class="critter">
+<ellipse cx="640" cy="180" rx="32" ry="36" fill="#E8D3A8"/>
+<ellipse cx="606" cy="178" rx="8" ry="11" fill="#E8D3A8"/><ellipse cx="674" cy="178" rx="8" ry="11" fill="#E8D3A8"/>
+<ellipse cx="626" cy="176" rx="4.5" ry="5.5" class="blink" fill="#15171C"/><ellipse cx="654" cy="176" rx="4.5" ry="5.5" class="blink" fill="#15171C"/>
+<ellipse cx="620" cy="187" rx="5" ry="3" fill="#F2A7A0"/><ellipse cx="660" cy="187" rx="5" ry="3" fill="#F2A7A0"/>
+<path d="M634 188q6 6 12 0" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round"/>
 </g>
+<circle cx="634" cy="226" r="2.5" fill="#E7E9EE"/><circle cx="646" cy="226" r="2.5" fill="#6A7282"/>
+</g>
+
 <ellipse cx="640" cy="288" rx="90" ry="7" fill="#E2E4E9"/>
 <g font-family="JetBrains Mono, monospace" font-size="12" fill="#6A7282"><text x="195" y="320" text-anchor="middle">3D PRINTER</text><text x="640" y="320" text-anchor="middle">MUSE GADGET</text></g>
 </svg>
