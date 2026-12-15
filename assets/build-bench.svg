@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" role="img" aria-label="Illustration of a 3D printer building a layered object next to a small round touchscreen gadget">
+<style>
+@keyframes l0{0%,7%{opacity:0}8%,90%{opacity:1}95%,100%{opacity:0}}.l0{animation:l0 8s ease-out infinite}
+@keyframes l1{0%,19%{opacity:0}20%,90%{opacity:1}95%,100%{opacity:0}}.l1{animation:l1 8s ease-out infinite}
+@keyframes l2{0%,31%{opacity:0}32%,90%{opacity:1}95%,100%{opacity:0}}.l2{animation:l2 8s ease-out infinite}
+@keyframes l3{0%,43%{opacity:0}44%,90%{opacity:1}95%,100%{opacity:0}}.l3{animation:l3 8s ease-out infinite}
+@keyframes l4{0%,55%{opacity:0}56%,90%{opacity:1}95%,100%{opacity:0}}.l4{animation:l4 8s ease-out infinite}
+@keyframes rise{0%,7%{transform:translateY(0)}8%{transform:translateY(0px)}20%{transform:translateY(-10px)}32%{transform:translateY(-20px)}44%{transform:translateY(-30px)}56%{transform:translateY(-40px)}90%{transform:translateY(-40px)}96%,100%{transform:translateY(0)}}
+
+@keyframes sweep{0%{transform:translateX(-34px)}100%{transform:translateX(34px)}}
+@keyframes ring{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@keyframes float{0%{transform:translateY(0)}100%{transform:translateY(-8px)}}
+.gantry{animation:rise 8s linear infinite}
+.nozzle{animation:sweep 2.2s ease-in-out infinite alternate}
+.gadget{animation:float 4s ease-in-out infinite alternate}
+.r{transform-box:fill-box;transform-origin:center;animation:ring 3.2s ease-out infinite}
+.r2{animation-delay:1.07s}.r3{animation-delay:2.13s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.l0,.l1,.l2,.l3,.l4{opacity:1}.r{opacity:.5}}
+</style>
+<rect width="900" height="340" fill="#F4F5F7"/>
+<rect x="0" y="288" width="900" height="2" fill="#E2E4E9"/>
+<g>
+<rect x="84" y="60" width="12" height="210" rx="3" fill="#D7DAE1"/>
+<rect x="294" y="60" width="12" height="210" rx="3" fill="#D7DAE1"/>
+<rect x="84" y="60" width="222" height="12" rx="3" fill="#D7DAE1"/>
+<rect x="70" y="262" width="250" height="16" rx="5" fill="#9AA0AC"/>
+<rect class="l0" x="140.0" y="252" width="110" height="10" rx="2" fill="#155DFC" opacity="0"/>
+<rect class="l1" x="147.0" y="242" width="96" height="10" rx="2" fill="#155DFC" opacity="0"/>
+<rect class="l2" x="154.0" y="232" width="82" height="10" rx="2" fill="#155DFC" opacity="0"/>
+<rect class="l3" x="161.0" y="222" width="68" height="10" rx="2" fill="#155DFC" opacity="0"/>
+<rect class="l4" x="168.0" y="212" width="54" height="10" rx="2" fill="#155DFC" opacity="0"/>
+<g class="gantry"><rect x="90" y="206" width="210" height="8" rx="3" fill="#B7BCC7"/>
+<g class="nozzle"><rect x="180" y="214" width="30" height="26" rx="4" fill="#4A5565"/><polygon points="188,240 202,240 195,250" fill="#155DFC"/></g></g>
+</g>
+<g class="gadget">
+<circle cx="640" cy="160" r="112" fill="#15171C"/>
+<circle cx="640" cy="160" r="104" fill="#0B0D11"/>
+<circle class="r" cx="640" cy="160" r="70" fill="none" stroke="#155DFC" stroke-width="4"/>
+<circle class="r r2" cx="640" cy="160" r="70" fill="none" stroke="#155DFC" stroke-width="4"/>
+<circle class="r r3" cx="640" cy="160" r="70" fill="none" stroke="#155DFC" stroke-width="4"/>
+<circle cx="640" cy="160" r="8" fill="#155DFC"/>
+<rect x="750" y="136" width="9" height="34" rx="3" fill="#4A5565"/>
+</g>
+<ellipse cx="640" cy="288" rx="90" ry="7" fill="#E2E4E9"/>
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="#6A7282"><text x="195" y="320" text-anchor="middle">3D PRINTER</text><text x="640" y="320" text-anchor="middle">MUSE GADGET</text></g>
+</svg>
