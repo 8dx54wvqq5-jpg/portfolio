@@ -50,11 +50,11 @@
 <g class="tw"><path d="M598 176h10M603 171v10" stroke="#E7E9EE" stroke-width="2" stroke-linecap="round"/></g>
 <g class="tw tw2"><path d="M678 190h8M682 186v8" stroke="#E7E9EE" stroke-width="2" stroke-linecap="round"/></g>
 <g class="critter">
-<ellipse cx="640" cy="180" rx="32" ry="36" fill="#E8D3A8"/>
-<ellipse cx="606" cy="178" rx="8" ry="11" fill="#E8D3A8"/><ellipse cx="674" cy="178" rx="8" ry="11" fill="#E8D3A8"/>
-<ellipse cx="626" cy="176" rx="4.5" ry="5.5" class="blink" fill="#15171C"/><ellipse cx="654" cy="176" rx="4.5" ry="5.5" class="blink" fill="#15171C"/>
-<ellipse cx="620" cy="187" rx="5" ry="3" fill="#F2A7A0"/><ellipse cx="660" cy="187" rx="5" ry="3" fill="#F2A7A0"/>
-<path d="M634 188q6 6 12 0" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round"/>
+<polygon points="609,162 613,128 632,150" fill="#2E3445" stroke="#5A6378" stroke-width="2" stroke-linejoin="round"/><polygon points="671,162 667,128 648,150" fill="#2E3445" stroke="#5A6378" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="640" cy="180" rx="32" ry="36" fill="#2E3445" stroke="#5A6378" stroke-width="2"/>
+<path d="M611 186Q640 179 669 186Q665 213 640 215Q615 213 611 186Z" fill="#E8D3A8"/>
+<polygon points="619,171 635,176 633,182 618,179" class="blink" fill="#F4F5F8"/><polygon points="661,171 645,176 647,182 662,179" class="blink" fill="#F4F5F8"/>
+<path d="M634 202q6 3 12 0" fill="none" stroke="#15171C" stroke-width="2" stroke-linecap="round"/>
 </g>
 <circle cx="634" cy="226" r="2.5" fill="#E7E9EE"/><circle cx="646" cy="226" r="2.5" fill="#6A7282"/>
 </g>
