@@ -62,7 +62,7 @@
     if (mode === 'work') return row(standardStyle.replace('24px', '8px'), window.STUDIES.length + ' case studies · more in the archive on request');
     if (mode === 'about') return row(standardStyle, 'about · designed as an open canvas');
     if (mode === 'home') {
-      return '<div style="background: #EDEEF0; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; font-family: \'JetBrains Mono\', monospace; font-size: 10px; color: #6A7282;"><span>© 2026 Abhikant Nirbhavane</span><a href="index.html" onclick="document.getElementById(\'mobile-view\').style.display=\'none\';document.getElementById(\'viewport\').style.display=\'block\';" style="color: #155DFC; text-decoration: none; font-size: 10px;">desktop view →</a></div>';
+      return '<div style="background: #EDEEF0; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; font-family: \'JetBrains Mono\', monospace; font-size: 12px; color: #5B6577;"><span>© 2026 Abhikant Nirbhavane</span><a href="index.html" onclick="document.getElementById(\'mobile-view\').style.display=\'none\';document.getElementById(\'viewport\').style.display=\'block\';" style="color: #155DFC; text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px;">desktop view →</a></div>';
     }
     return '';
   }

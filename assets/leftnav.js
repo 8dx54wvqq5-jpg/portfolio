@@ -82,7 +82,7 @@
     // there. !important because the scroll-spy writes inline background on rows.
     s.textContent = '.ln-hover{transition:background-color 150ms ease;}.ln-hover:hover{background:#F4F5F7 !important;}[data-nav]:hover{background:#F4F5F7 !important;}' +
       '#ln-burger{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border:1px solid #E2E4E9;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(17,24,39,.12);display:flex;align-items:center;justify-content:center;z-index:302;color:#364153;cursor:pointer;transition:transform 100ms ease;}' +
-      '#ln-burger:active{transform:scale(0.94);}' +
+      '#ln-burger:active{transform:scale(0.94);}#ln-burger.ln-away{transform:translateY(80px);opacity:0;pointer-events:none;}' +
       '#ln-burger span,#ln-burger span:before,#ln-burger span:after{display:block;width:18px;height:2px;background:#364153;border-radius:2px;transition:transform 200ms ease,opacity 150ms ease,background 150ms ease;}' +
       '#ln-burger span{position:relative;}' +
       '#ln-burger span:before,#ln-burger span:after{content:"";position:absolute;left:0;}' +
@@ -172,6 +172,8 @@
       burger.innerHTML = '<span aria-hidden="true"></span>';
       burger.addEventListener('click', function () { setDrawerOpen(!drawerOpen); });
       document.body.appendChild(burger);
+      var lastY = window.scrollY;
+      window.addEventListener('scroll', function () { var y = window.scrollY; burger.classList.toggle('ln-away', y > lastY + 4 && y > 120 && !drawerOpen); if (y < lastY - 4) burger.classList.remove('ln-away'); lastY = y; }, { passive: true });
     }
 
     if (drawerOpen && drawer.children.length === 0) drawer.innerHTML = drawerHtml();
