@@ -42,6 +42,8 @@
     var css = document.createElement('style');
     css.id = 'ns-css';
     css.textContent = [
+      '.ct-strip a{transition:transform 160ms cubic-bezier(0.23,1,0.32,1),background-color 150ms ease-out,border-color 150ms ease-out}.ct-strip a:active{transform:scale(0.97)}',
+      '@media (prefers-reduced-motion:reduce){.ct-strip a{transition:background-color 150ms ease-out}.ct-strip a:active{transform:none}}',
       '.ns-card{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:24px;margin-top:40px;padding:20px 20px 20px 28px;background:#fff;border:1px solid #E2E4E9;border-radius:14px;box-shadow:0 2px 6px rgba(16,24,40,.06);text-decoration:none;color:#101828;transition:transform 160ms ' + ease + ',box-shadow 200ms ease}',
       '.ns-card:active{transform:scale(.98)}',
       '.ns-text{display:block}',

@@ -500,6 +500,8 @@
     @keyframes copyPop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
     .pf-mcard { transition: transform 150ms ease-out, background-color 150ms ease-out; }
     .pf-mcard:active { transform: scale(0.98); }
+    .pf-mc-pre { opacity: 0; transform: translateY(14px); }
+    .pf-mc-pre.pf-mc-in { opacity: 1; transform: none; transition: opacity 380ms cubic-bezier(0.23,1,0.32,1), transform 380ms cubic-bezier(0.23,1,0.32,1); }
     [data-toolfit], [data-tool="select"], [data-tool="hand"], [data-toolmsg] { transition: background-color 120ms ease; }
     [data-toolfit]:active, [data-tool="select"]:active, [data-tool="hand"]:active, [data-toolmsg]:active { transform: scale(0.94); transition: transform 100ms ease; }
     [data-theme-swatch] { transition: transform 130ms ease, box-shadow 130ms ease; }
@@ -1363,6 +1365,41 @@
     <!-- footer -->
     <div data-footer="home"></div>
   </div>
+
+  <script>
+  (function () {
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mv;
+    // Jump to the work list with a smooth scroll (delegated, since x-dc may rebuild the DOM).
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#m-work"]');
+      var t = document.getElementById('m-work');
+      if (!a || !t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+    });
+    if (rm || !('IntersectionObserver' in window)) return;
+    var tries = 0;
+    (function wait() {
+      mv = document.getElementById('mobile-view');
+      if (!mv || mv.offsetParent === null) { if (tries++ < 100) setTimeout(wait, 100); return; }
+      setup();
+    })();
+    function setup() {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        en.target.classList.add('pf-mc-in');
+        setTimeout(function () { en.target.classList.remove('pf-mc-pre', 'pf-mc-in'); }, 450);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    mv.querySelectorAll('.pf-mcard').forEach(function (c) {
+      if (c.getBoundingClientRect().top > window.innerHeight) { c.classList.add('pf-mc-pre'); io.observe(c); }
+    });
+    }
+  })();
+  </script>
 
   <!-- bottom hint -->
   <div id="hint" role="status" aria-live="polite" style="position: fixed; bottom: 20px; left: 268px; z-index: 100; background: #FFFFFFF2; border: 1px solid #C9D6F0; border-radius: 10px; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #243044; box-shadow: 0 8px 22px rgba(16,24,40,0.10); backdrop-filter: blur(4px);"><span id="hint-msg" style="transition: opacity .35s ease;">you have edit access · drag anything</span></div>
