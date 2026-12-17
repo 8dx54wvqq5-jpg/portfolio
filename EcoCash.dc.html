@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#15171C">
   <meta name="color-scheme" content="light">
   <style>*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}    [data-tip] { position: relative; }
-    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
+    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 <meta name="description" content="Eco-Cash: a gamified AR app that reconnects students with Indiana's forests. Academic work from the IU Grand Challenge on Environmental Change.">
@@ -44,6 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <style>
+    @media (max-width: 640px) { #s6 > div { padding: 28px 20px !important; } #s6 [style*="grid-template-columns: 1fr 1fr 1fr"] { grid-template-columns: 1fr !important; } #s6 h2 { font-size: 24px !important; overflow-wrap: anywhere; } #s6 .zoom-wrap { width: 48px !important; max-width: 100%; margin: 0 auto 14px !important; } #s6 .zoom-wrap img { width: 48px !important; height: 48px !important; object-fit: contain; } }
   h1, h2 { font-family: 'Fraunces', serif !important; font-weight: 600 !important; letter-spacing: -0.015em; }
     html, body { margin: 0; padding: 0; }
     body { background: #EDEEF0; -webkit-font-smoothing: antialiased; }
@@ -71,14 +72,14 @@
       <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
-      <a href="/work" style="color: #6A7282; text-decoration: none;">Academic</a>
-      <span style="color: #444A56;">/</span>
+      <a href="/work" style="color: #9AA3B2; text-decoration: none;">Academic</a>
+      <span style="color: #7B8393;">/</span>
       <span style="color: #E7E9EE;">Eco-Cash</span>
-      <span style="background: #14532D; color: #86EFAC; font-size: 10px; padding: 2px 8px; border-radius: 999px;">Student project</span>
+      <span style="background: #14532D; color: #86EFAC; font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;">Student project</span>
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -86,7 +87,7 @@
   <!-- ====================== LEFT PANEL: SECTIONS ====================== -->
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; padding: 4px 16px 8px;">SECTIONS</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
     <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
     <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Overview</div>
     <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · My Role</div>
@@ -101,27 +102,27 @@
   <!-- ====================== RIGHT PANEL: PROJECT META ====================== -->
   <div id="panel-right" style="position: fixed; top: 48px; right: 0; bottom: 0; width: 260px; background: #FFFFFF; border-left: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; box-sizing: border-box;">
     <div style="padding: 16px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 12px;">PROJECT</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">PROJECT</div>
       <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">Eco-Cash</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565; display: grid; gap: 8px;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">context</span><span>IU Grand Challenge</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">role</span><span>Research + Design</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">domain</span><span>Environmental</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">platform</span><span>Mobile (iOS)</span></div>
-        <div style="display: flex; justify-content: space-between;"><span style="color: #9AA0AC;">timeline</span><span style="color: #155DFC;">8 weeks</span></div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">context</span><span>IU Grand Challenge</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">role</span><span>Research + Design</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">domain</span><span>Environmental</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">platform</span><span>Mobile (iOS)</span></div>
+        <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">timeline</span><span style="color: #155DFC;">8 weeks</span></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 12px;">HIGHLIGHTS</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">HIGHLIGHTS</div>
       <div style="display: grid; gap: 10px;">
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">10+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">users interviewed</div></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">50+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">ideas brainstormed</div></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">3</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">usability issues found &amp; fixed</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">10+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">users interviewed</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">50+</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">ideas brainstormed</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">3</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">usability issues found &amp; fixed</div></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 10px;">UP NEXT</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">UP NEXT</div>
       <a href="/gea" style="display: block; border: 1px solid #ECEDF1; border-radius: 8px; padding: 12px; text-decoration: none; color: #101828;">
         <div style="font-size: 13px; font-weight: 800; margin-bottom: 2px;">GEA-Spin →</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">connected laundry as a service</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">connected laundry as a service</div>
       </a>
     </div>
   </div>
@@ -132,7 +133,7 @@
 
       <!-- ===== ACADEMIC WORK TAB BAR ===== -->
       <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap;">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-right: 4px;">ACADEMIC WORK · INDIANA UNIVERSITY</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B6577; margin-right: 4px;">ACADEMIC WORK · INDIANA UNIVERSITY</span>
         <a href="/ecocash" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #FFFFFF; background: #155DFC; border: 1px solid #155DFC; border-radius: 999px; padding: 7px 16px; text-decoration: none;">01 · Eco-Cash</a>
         <a href="/gea" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #364153; background: #FFFFFF; border: 1px solid #D5D8DF; border-radius: 999px; padding: 7px 16px; text-decoration: none;">02 · GEA-Spin</a>
         <a href="/studytable" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #364153; background: #FFFFFF; border: 1px solid #D5D8DF; border-radius: 999px; padding: 7px 16px; text-decoration: none;">03 · Studytable</a>
@@ -140,7 +141,7 @@
 
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="Eco-Cash / Cover">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 00 · Cover</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 56px;">
             <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 20px;">CASE STUDY · IU GRAND CHALLENGE</div>
@@ -148,19 +149,19 @@
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Eco-Cash is a crowdsourced, gamified mobile app that incentivizes students to visit forests, complete conservation tasks, and earn redeemable rewards. Designed in response to IU's Grand Challenge on Environmental Change, it uses AR and behavioral nudges to make forest stewardship accessible, social, and rewarding.</p>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Students care about climate change but don't know how to help. Indiana's forests keep losing canopy and wildlife habitat, and students have no easy way to take part.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I designed Eco-Cash, a mobile app concept. Students find nearby forest areas, complete AR-guided conservation tasks like planting saplings, and earn points they can redeem for rewards.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I led research across forestry data, competitor apps, field visits, Indiana Forest Alliance interviews, and 10 participant interviews. We narrowed 50 ideas to Eco-Cash, then revised paper and hi-fi prototypes after a heuristic evaluation.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">This is an academic concept and prototype. It never launched. The evaluation moved the rewards barcode inside the app, but no usability score or behavior change was measured.</span>
               </div>
             </div>
@@ -173,7 +174,7 @@
 
       <!-- 01 · OVERVIEW -->
       <section id="s1" data-frame="s1" data-screen-label="Eco-Cash / Overview" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 01 · Overview</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · Overview</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Project overview</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
@@ -187,7 +188,7 @@
             </div>
           </div>
           <div data-reveal="3" style="margin-top: 40px; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 10px; padding: 24px 28px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">DESIGN GOAL</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">DESIGN GOAL</div>
             <p style="font-size: 16.5px; line-height: 1.6; font-weight: 600; color: #101828; margin: 0;">Design a collaborative mobile application that raises public consciousness about deforestation by making forest visits social, rewarding, and habit-forming for Indiana students.</p>
           </div>
         </div>
@@ -195,25 +196,25 @@
 
       <!-- 02 · MY ROLE -->
       <section id="s2" data-frame="s2" data-screen-label="Eco-Cash / My Role" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 02 · My Role</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 02 · My Role</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">My role</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">As a core team member on Eco-Cash, I led user research, owned the visual design, and ran usability testing and prototyping from low-fidelity sketches through to the final hi-fi screens.</p>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">This was an 8-week sprint under real-world constraints: no direct access to forest rangers, limited budget, and the need to ground every design decision in evidence gathered through field research and expert interviews.</p>
           <div data-reveal="2" style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">User research</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Field research</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Visual design</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Prototyping</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Usability testing</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Heuristic evaluation</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">User research</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Field research</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Visual design</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Prototyping</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Usability testing</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Heuristic evaluation</span>
           </div>
         </div>
       </section>
 
       <!-- 03 · THE PROBLEM -->
       <section id="s3" data-frame="s3" data-screen-label="Eco-Cash / The Problem" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 03 · The Problem</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · The Problem</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">People care about climate but don't know how they can help</h2>
           <div data-reveal="1" style="border-left: 3px solid #D92D20; padding: 4px 0 4px 24px; margin-bottom: 36px;">
@@ -221,22 +222,22 @@
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D92D20; margin-bottom: 10px;">STAT 01</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 10px;">STAT 01</div>
               <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 8px;">400% logging increase</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Logging on Indiana state forests increased at least 400% since 2002, dramatically reducing old-growth canopy and wildlife habitat.</p>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D92D20; margin-bottom: 10px;">STAT 02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 10px;">STAT 02</div>
               <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 8px;">Wildlife set-asides collapsed</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Before 2005, 40% of Indiana state forests were maintained for wildlife. By 2018, that figure had fallen to just 3%.</p>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D92D20; margin-bottom: 10px;">STAT 03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 10px;">STAT 03</div>
               <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 8px;">Conservation funding dried up</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">The Benjamin Harrison Conservation Trust has seen its primary revenue decline by more than 50% over the last 20 years.</p>
             </div>
             <div data-reveal="4" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D92D20; margin-bottom: 10px;">STAT 04</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 10px;">STAT 04</div>
               <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 8px;">Only 4% of land protected</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">According to HEC, only 4% of Indiana's land area is protected for ecological value or outdoor recreation, one of the lowest rates in the region.</p>
             </div>
@@ -246,23 +247,23 @@
 
       <!-- 04 · RESEARCH -->
       <section id="s4" data-frame="s4" data-screen-label="Eco-Cash / Research" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 04 · Research</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Research</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Three methods to size the problem and see the forests firsthand</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">We used three complementary methods: secondary research to establish the scale of the problem, competitive analysis to understand the market, and field research to see Indiana's forests firsthand.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 36px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">METHOD 01</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">METHOD 01</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Secondary research</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0;">Reviewed forestry data, environmental reports, and Indiana state records to quantify the deforestation problem and establish a factual baseline.</p>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">METHOD 02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">METHOD 02</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Competitive analysis</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0;">Mapped existing solutions, apps like EcoTour and conservation platforms, to identify gaps and opportunities for a gamified, location-based approach.</p>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">METHOD 03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">METHOD 03</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Field research</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0;">Visited Military Park, Canal Walk, and surrounding sites. Lab testing can't replicate what you observe when you go there yourself.</p>
             </div>
@@ -275,22 +276,22 @@
             <img data-reveal="3" src="assets/ecocash/3.jpeg" alt="Parking lot with fewer trees, more empty spaces" style="display: block; width: 100%; height: 220px; object-fit: cover; border: 1px solid #E2E4E9; border-radius: 10px;">
             <img data-reveal="4" src="assets/ecocash/unnamed.jpeg" alt="Resident enjoying the Regatta" style="display: block; width: 100%; height: 220px; object-fit: cover; border: 1px solid #E2E4E9; border-radius: 10px;">
           </div>
-          <div data-reveal="2" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-bottom: 36px;">Field visits: Military Park, Canal Walk. Sparse trees, underutilized green spaces, low foot traffic relative to capacity.</div>
+          <div data-reveal="2" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 36px;">Field visits: Military Park, Canal Walk. Sparse trees, underutilized green spaces, low foot traffic relative to capacity.</div>
 
           <h3 data-reveal="0" style="font-size: 18px; font-weight: 800; margin: 0 0 16px;">User interviews</h3>
           <p data-reveal="1" style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">We interviewed officials from the Indiana Forest Alliance, protecting forests for 25+ years, plus 10 millennial participants, combining expert knowledge with real end-user perspectives.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
             <div data-reveal="1" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 20px;">
               <p style="font-size: 14px; line-height: 1.65; color: #364153; font-style: italic; margin: 0 0 10px;">"Forests are being lost to development. Once changed into another land-use, they are rarely allowed to revert back. Habitats are usually permanently lost."</p>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">ENVIRONMENTAL EXPERT</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">ENVIRONMENTAL EXPERT</div>
             </div>
             <div data-reveal="2" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 20px;">
               <p style="font-size: 14px; line-height: 1.65; color: #364153; font-style: italic; margin: 0 0 10px;">"Earlier in my days, there were many farm fields across Speedway. My uncle had a farm field. All of it is now developed and converted into urban areas."</p>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">LONG-TERM RESIDENT</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">LONG-TERM RESIDENT</div>
             </div>
             <div data-reveal="3" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 20px;">
               <p style="font-size: 14px; line-height: 1.65; color: #364153; font-style: italic; margin: 0 0 10px;">"I believe technology could be the answer to all this."</p>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">INTERVIEW PARTICIPANT</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">INTERVIEW PARTICIPANT</div>
             </div>
           </div>
         </div>
@@ -298,38 +299,38 @@
 
       <!-- 05 · INSIGHTS -->
       <section id="s5" data-frame="s5" data-screen-label="Eco-Cash / Insights" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 05 · Insights</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Insights</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">What the research kept saying</h2>
 
           <h3 data-reveal="0" style="font-size: 18px; font-weight: 800; margin: 0 0 16px;">Affinity mapping</h3>
           <img data-reveal="1" src="assets/ecocash/affinity.jpeg" alt="Affinity diagram synthesizing research findings" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; margin-bottom: 12px;">
-          <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-bottom: 36px;">Affinity mapping: grouping interview findings to surface behavioral patterns and underlying themes.</div>
+          <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 36px;">Affinity mapping: grouping interview findings to surface behavioral patterns and underlying themes.</div>
 
           <div style="display: grid; gap: 0; margin-bottom: 36px;">
             <div data-reveal="1" style="display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #C9CDD6;">1.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #8B93A3;">1.</div>
               <div>
                 <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 8px;">Awareness ≠ action</h3>
                 <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">People know climate change is happening but don't know how it works or where they can personally help. The gap between concern and behavior was the central design challenge.</p>
               </div>
             </div>
             <div data-reveal="2" style="display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #C9CDD6;">2.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #8B93A3;">2.</div>
               <div>
                 <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 8px;">Students want parks, not lectures</h3>
                 <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Hoosiers want more parks and trees, and most participants were already interested in exploring nature. The design needed to meet them in the forest, not lecture them about climate change.</p>
               </div>
             </div>
             <div data-reveal="3" style="display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #C9CDD6;">3.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #8B93A3;">3.</div>
               <div>
                 <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 8px;">Tangible rewards drive behavior</h3>
                 <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">College students respond to concrete incentives. Starbucks points redeemed through the Crimson Card used a system they already understood.</p>
               </div>
             </div>
             <div data-reveal="4" style="display: grid; grid-template-columns: 72px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid #ECEDF1; border-bottom: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #C9CDD6;">4.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; color: #8B93A3;">4.</div>
               <div>
                 <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 8px;">Technology as the credible bridge</h3>
                 <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Several participants saw technology as a bridge to action. AR could show where to plant and which tasks were available without requiring prior expertise.</p>
@@ -339,19 +340,19 @@
 
           <h3 data-reveal="0" style="font-size: 18px; font-weight: 800; margin: 0 0 16px;">User personas</h3>
           <img data-reveal="1" src="assets/ecocash/5f48687ab1ede940e80ad610_personas-p-2000.png" alt="Two user personas: college student and young professional" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
-          <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-top: 10px;">Two personas: a deal-seeking college student and a weekend-explorer young professional. Both valued discovery, nature, and tangible incentives.</div>
+          <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">Two personas: a deal-seeking college student and a weekend-explorer young professional. Both valued discovery, nature, and tangible incentives.</div>
         </div>
       </section>
 
       <!-- 06 · IDEATION -->
       <section id="s6" data-frame="s6" data-screen-label="Eco-Cash / Ideation" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 06 · Ideation</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Ideation</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">50 ideas, one that was technically, socially, and economically feasible</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Research helped us reframe the problem. We explored 50 ideas, then picked Eco-Cash because it held up on technical, social, and economic feasibility.</p>
 
           <div data-reveal="1" style="background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 10px; padding: 24px 28px; margin-bottom: 36px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">REFRAMED PROBLEM STATEMENT</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">REFRAMED PROBLEM STATEMENT</div>
             <p style="font-size: 16.5px; line-height: 1.6; font-weight: 600; color: #101828; margin: 0;">How do we develop a collaborative application that will raise public consciousness about deforestation?</p>
           </div>
 
@@ -377,73 +378,73 @@
           <h3 data-reveal="0" style="font-size: 18px; font-weight: 800; margin: 0 0 16px;">Feasibility check</h3>
           <div style="display: grid; gap: 14px; margin-bottom: 36px;">
             <div data-reveal="1" style="display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; font-weight: 700; padding-top: 2px;">01</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; font-weight: 700; padding-top: 2px;">01</div>
               <p style="font-size: 15px; line-height: 1.7; color: #364153; margin: 0;"><strong>Technical:</strong> An established AR provider such as EcoTour could reduce build time by supplying infrastructure we would otherwise need to create.</p>
             </div>
             <div data-reveal="2" style="display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; font-weight: 700; padding-top: 2px;">02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; font-weight: 700; padding-top: 2px;">02</div>
               <p style="font-size: 15px; line-height: 1.7; color: #364153; margin: 0;"><strong>Social:</strong> Cash-like points fit existing student behavior around deals and campus discounts.</p>
             </div>
             <div data-reveal="3" style="display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; font-weight: 700; padding-top: 2px;">03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; font-weight: 700; padding-top: 2px;">03</div>
               <p style="font-size: 15px; line-height: 1.7; color: #364153; margin: 0;"><strong>Economic:</strong> A co-sponsorship model could let participating businesses fund rewards instead of the university or app.</p>
             </div>
           </div>
 
           <h3 data-reveal="0" style="font-size: 18px; font-weight: 800; margin: 0 0 16px;">Storyboarding the experience</h3>
           <img data-reveal="1" src="assets/ecocash/Untitled.png" alt="Storyboard showing user journey through Eco-Cash" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
-          <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-top: 10px;">Storyboard of a student discovering a forest, completing a task, and redeeming a reward.</div>
+          <div data-reveal="1" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">Storyboard of a student discovering a forest, completing a task, and redeeming a reward.</div>
         </div>
       </section>
 
       <!-- 07 · THE SOLUTION -->
       <section id="s7" data-frame="s7" data-screen-label="Eco-Cash / The Solution" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 07 · The Solution</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 07 · The Solution</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Three test-and-fix phases: paper, heuristics, hi-fi</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 48px; max-width: 70ch;">Three phases: paper prototypes to establish the skeleton, heuristic evaluation to find and fix critical issues, then hi-fi screens implementing what we learned. Every problem found in testing was solved before the next phase began.</p>
 
           <!-- Phase 01: Lo-fi -->
           <div data-reveal="1" style="border-top: 1px solid #ECEDF1; padding: 36px 0;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">PHASE 01 · LOW-FIDELITY</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">PHASE 01 · LOW-FIDELITY</div>
             <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 16px;">Pen and paper first</h3>
             <img src="assets/ecocash/Untitled 1.png" alt="Low-fidelity prototypes on paper" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; margin-bottom: 12px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">Low-fidelity paper prototypes let us test and discard ideas before investing in visual design.</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">Low-fidelity paper prototypes let us test and discard ideas before investing in visual design.</div>
           </div>
 
           <!-- Phase 02: Heuristic evaluation -->
           <div data-reveal="2" style="border-top: 1px solid #ECEDF1; padding: 36px 0;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">PHASE 02 · HEURISTIC EVALUATION</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">PHASE 02 · HEURISTIC EVALUATION</div>
             <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">Three critical issues found and fixed</h3>
             <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">Applying Nielsen's 10 Usability Heuristic Principles plus a cognitive walkthrough (Spencer methodology) surfaced three issues that would have broken the experience. Each was resolved before hi-fi work began.</p>
             <div style="display: grid; gap: 16px;">
               <div data-reveal="2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden;">
                 <div style="padding: 20px 24px; border-right: 1px solid #ECEDF1;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #D92D20; margin-bottom: 8px;">ISSUE 01</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 8px;">ISSUE 01</div>
                   <p style="font-size: 14px; line-height: 1.65; color: #364153; margin: 0;">The registration form asked for too many fields, which slowed students signing up on the go.</p>
                 </div>
                 <div style="padding: 20px 24px; background: #F9FAFB;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #009966; margin-bottom: 8px;">FIX</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #00704B; margin-bottom: 8px;">FIX</div>
                   <p style="font-size: 14px; line-height: 1.65; color: #364153; margin: 0;">Crimson Card scanning fills student details from one scan.</p>
                 </div>
               </div>
               <div data-reveal="3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden;">
                 <div style="padding: 20px 24px; border-right: 1px solid #ECEDF1;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #D92D20; margin-bottom: 8px;">ISSUE 02</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 8px;">ISSUE 02</div>
                   <p style="font-size: 14px; line-height: 1.65; color: #364153; margin: 0;">After selecting a task, users received no feedback or guidance about the next step.</p>
                 </div>
                 <div style="padding: 20px 24px; background: #F9FAFB;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #009966; margin-bottom: 8px;">FIX</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #00704B; margin-bottom: 8px;">FIX</div>
                   <p style="font-size: 14px; line-height: 1.65; color: #364153; margin: 0;">Instruction screens now guide students through each step after task selection.</p>
                 </div>
               </div>
               <div data-reveal="4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden;">
                 <div style="padding: 20px 24px; border-right: 1px solid #ECEDF1;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #D92D20; margin-bottom: 8px;">ISSUE 03</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 8px;">ISSUE 03</div>
                   <p style="font-size: 14px; line-height: 1.65; color: #364153; margin: 0;">Users had to carry a physical Crimson Card every time they redeemed points.</p>
                 </div>
                 <div style="padding: 20px 24px; background: #F9FAFB;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #009966; margin-bottom: 8px;">FIX</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #00704B; margin-bottom: 8px;">FIX</div>
                   <p style="font-size: 14px; line-height: 1.65; color: #364153; margin: 0;">The Rewards screen includes the barcode, so users can scan from the app without a physical card.</p>
                 </div>
               </div>
@@ -452,7 +453,7 @@
 
           <!-- Phase 03: Hi-fi -->
           <div data-reveal="2" style="border-top: 1px solid #ECEDF1; padding: 36px 0 0;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">PHASE 03 · HIGH-FIDELITY</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">PHASE 03 · HIGH-FIDELITY</div>
             <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 32px;">Three core flows</h3>
 
             <div style="margin-bottom: 40px;">
@@ -462,14 +463,14 @@
                   <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0;">Browse available forest areas nearby, see task descriptions, difficulty, and estimated visit time before committing to a trip. The discovery surface had to be compelling enough to motivate the first visit.</p>
                 </div>
                 <div style="background: #F9FAFB; border: 1px solid #ECEDF1; border-radius: 10px; padding: 18px 20px;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 10px;">DESIGN DECISION</div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 10px;">DESIGN DECISION</div>
                   <p style="font-size: 13.5px; line-height: 1.65; color: #4A5565; margin: 0;">Show distance, task count, and point value before students commit, so they can decide whether a trip is worthwhile.</p>
                 </div>
               </div>
               <div style="display: flex; justify-content: center;">
                 <img src="assets/ecocash/A7.png" alt="Forest availability and task selection screens" style="display: block; max-width: 340px; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; margin-bottom: 10px;">
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">Browse forests, review available tasks, and plan a visit before leaving home.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">Browse forests, review available tasks, and plan a visit before leaving home.</div>
             </div>
 
             <div style="margin-bottom: 40px;">
@@ -478,7 +479,7 @@
               <div style="display: flex; justify-content: center;">
                 <img src="assets/ecocash/A15_copy.png" alt="AR mode screens for trail exploration" style="display: block; max-width: 340px; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; margin-bottom: 10px;">
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">AR trail guide: task locations visible in real space, eliminating guesswork in dense forest terrain.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">AR trail guide: task locations visible in real space, eliminating guesswork in dense forest terrain.</div>
             </div>
 
             <div>
@@ -487,9 +488,9 @@
               <div style="display: flex; justify-content: center;">
                 <img src="assets/ecocash/Rewards.png" alt="Rewards screen with embedded barcode" style="display: block; max-width: 340px; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; margin-bottom: 10px;">
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-bottom: 24px;">Earn points, view the balance, and scan the barcode from the app in three taps.</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 24px;">Earn points, view the balance, and scan the barcode from the app in three taps.</div>
               <div style="background: #15171C; border-radius: 10px; padding: 24px 28px;">
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #7AA5FF; margin-bottom: 10px;">DESIGN PRINCIPLE</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #7AA5FF; margin-bottom: 10px;">DESIGN PRINCIPLE</div>
                 <p style="font-size: 15px; line-height: 1.7; color: #E7E9EE; margin: 0;">The entire reward flow had to work without the physical card. If redeeming was harder than showing the card, the digital loop would break. Convenience is what makes the habit stick.</p>
               </div>
             </div>
@@ -499,33 +500,33 @@
 
       <!-- 08 · FUTURE SCOPE -->
       <section id="s8" data-frame="s8" data-screen-label="Eco-Cash / Future Scope" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 08 · Future Scope</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 08 · Future Scope</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Scaling through schools and conservation partners</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #155DFC; margin-bottom: 10px;">01</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">01</div>
               <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">Institutional partnerships</h3>
               <p style="font-size: 14px; line-height: 1.7; color: #4A5565; margin: 0;">Collaborate with schools, universities, and conservation organizations to organize structured student trips and awareness campaigns at scale.</p>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #155DFC; margin-bottom: 10px;">02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">02</div>
               <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">EcoTour integration</h3>
               <p style="font-size: 14px; line-height: 1.7; color: #4A5565; margin: 0;">Formalize the AR partnership with EcoTour to expand technical capabilities and reach more forest areas without rebuilding the infrastructure from scratch.</p>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #155DFC; margin-bottom: 10px;">03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">03</div>
               <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">Expanded forest network</h3>
               <p style="font-size: 14px; line-height: 1.7; color: #4A5565; margin: 0;">Onboard more forest areas by coordinating with state authorities and conservation bodies, growing the task catalog and geographic reach across Indiana.</p>
             </div>
           </div>
           <div data-reveal="2" style="background: #15171C; border-radius: 10px; padding: 28px 32px; margin-bottom: 40px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #7AA5FF; margin-bottom: 10px;">REFLECTION</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #7AA5FF; margin-bottom: 10px;">REFLECTION</div>
             <p style="font-size: 15.5px; line-height: 1.75; color: #E7E9EE; margin: 0;">Eco-Cash was my first full design project under real constraints. We lacked direct access to part of our audience, relied on field research instead of lab sessions, and worked on a problem with no obvious technical answer. The project taught me to treat research, synthesis, ideation, testing, and iteration as working tools, not presentation steps.</p>
           </div>
           <a data-reveal="3" href="/gea" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #E2E4E9; border-radius: 12px; padding: 28px 32px; text-decoration: none; color: #101828;">
             <div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 6px;">NEXT · ACADEMIC WORK 02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B6577; margin-bottom: 6px;">NEXT · ACADEMIC WORK 02</div>
               <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.01em;">GEA-Spin: turning dorm laundry into a connected, revenue-sharing service</div>
             </div>
             <div style="font-size: 28px; color: #155DFC;">→</div>

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#15171C">
   <meta name="color-scheme" content="light">
   <style>*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}    [data-tip] { position: relative; }
-    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
+    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 <meta name="description" content="CPQ: I redesigned Zywave's quoting workflow around what brokers did to get around it. Average quote time for 500+ brokers fell from 18 to 10 minutes.">
@@ -71,14 +71,14 @@
       <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
-      <a href="/work" style="color: #6A7282; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
-      <span style="color: #444A56;">/</span>
+      <a href="/work" style="color: #9AA3B2; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
+      <span style="color: #7B8393;">/</span>
       <span style="color: #E7E9EE;">CPQ</span>
-      <span style="background: #4A1D96; color: #C4B5FD; font-size: 10px; padding: 2px 8px; border-radius: 999px;">research-led</span>
+      <span style="background: #4A1D96; color: #C4B5FD; font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;">research-led</span>
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -86,7 +86,7 @@
   <!-- ====================== LEFT PANEL: SECTIONS ====================== -->
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; padding: 4px 16px 8px;">SECTIONS</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
     <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
     <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · The numbers</div>
     <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · From, to</div>
@@ -99,25 +99,25 @@
   <!-- ====================== RIGHT PANEL: PROJECT META ====================== -->
   <div id="panel-right" style="position: fixed; top: 48px; right: 0; bottom: 0; width: 260px; background: #FFFFFF; border-left: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; box-sizing: border-box;">
     <div style="padding: 16px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 12px;">PROJECT</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">PROJECT</div>
       <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">CPQ · Configure, Price, Quote</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565; display: grid; gap: 8px;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">client</span><span>Zywave</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">role</span><span>UX Designer</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">users</span><span>Brokers + ops</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">domain</span><span>Insurance quoting</span></div>
-        <div style="display: flex; justify-content: space-between;"><span style="color: #9AA0AC;">status</span><span style="color: #009966; font-weight: 700;">● Shipped</span></div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">client</span><span>Zywave</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">role</span><span>UX Designer</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">users</span><span>Brokers + ops</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">domain</span><span>Insurance quoting</span></div>
+        <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">status</span><span style="color: #00704B; font-weight: 700;">● Shipped</span></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 12px;">OUTCOMES</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">OUTCOMES</div>
       <div style="display: grid; gap: 10px;">
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #009966;">18 → 10 min</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">avg. time per quote</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #00704B;">18 → 10 min</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">avg. time per quote</div></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 10px;">UP NEXT</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">UP NEXT</div>
       <a href="/dispute-workspace" style="display: block; border: 1px solid #ECEDF1; border-radius: 8px; padding: 12px; text-decoration: none; color: #101828;" style-hover="border-color: #155DFC;">
         <div style="font-size: 13px; font-weight: 800; margin-bottom: 2px;">Disputes Workspace →</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">AI-assisted dispute management</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">AI-assisted dispute management</div>
       </a>
     </div>
   </div>
@@ -128,37 +128,37 @@
 
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="CPQ / Cover">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 00 · Cover</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 40px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 03 · ZYWAVE</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
             </div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Quote time for 500+ brokers fell from 18 to 10 minutes</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0 0 28px; max-width: 64ch;">Everyone assumed the pricing screen was the problem. I watched brokers work and redesigned the quote workflow around what they did to get around the tool.</p>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">A standard quote took at least 12 clicks. Brokers kept variations in outside spreadsheets, and pricing errors came back because commission logic was unclear and validation was weak.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I rebuilt the quote around duplication, status and inline validation, using the existing design system, and made quote review work on desktop, tablet and mobile.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I planned to redesign the pricing screen. Interviews, contextual inquiry, six months of analytics and seven stakeholder workshops showed that duplication and validation cost more, so I changed course.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Average quote time fell from 18 to 10 minutes, 44% shorter. The other baselines (12 clicks, 82% spreadsheet use, 2 to 3 weeks to ramp up) have no recorded after.</span>
               </div>
             </div>
             <div data-reveal="2" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565;">
-              <span><span style="color: #9AA0AC;">role</span> Sole designer on CPQ</span>
-              <span><span style="color: #9AA0AC;">scope</span> Research, requirements, screens, design system contribution</span>
-              <span><span style="color: #9AA0AC;">with</span> Product owner, sales team, weekly design critique</span>
+              <span><span style="color: #6A7282;">role</span> Sole designer on CPQ</span>
+              <span><span style="color: #6A7282;">scope</span> Research, requirements, screens, design system contribution</span>
+              <span><span style="color: #6A7282;">with</span> Product owner, sales team, weekly design critique</span>
             </div>
           </div>
           <div data-reveal="2" style="padding: 0 64px 64px;">
@@ -169,12 +169,12 @@
 
       <!-- 01 · The numbers -->
       <section id="s1" data-frame="s1" data-screen-label="CPQ / 01 · The numbers" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 01 · The numbers</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · The numbers</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">One number moved. Three baselines came with it.</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">CPQ is Zywave's quoting product for insurance brokers. These are the numbers I can stand behind. Only quote time has a recorded after.</p>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 28px;">
-            <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; background: #F9FAFB;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282;">MEASURE</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282;">BEFORE</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282;">AFTER</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282;">CHANGE</div></div>
+            <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; background: #F9FAFB;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">MEASURE</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">BEFORE</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">AFTER</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">CHANGE</div></div>
             <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">Average quote completion time</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">18 min</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">10 min</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">44% shorter</p></div>
             <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">Clicks for a standard quote</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">At least 12</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">Not recorded</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">None stated</p></div>
             <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">Brokers keeping quote variations in outside spreadsheets</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">82%</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">Not recorded</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">None stated</p></div>
@@ -185,49 +185,49 @@
 
       <!-- 02 · From, to -->
       <section id="s2" data-frame="s2" data-screen-label="CPQ / 02 · From, to" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 02 · From, to</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 02 · From, to</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">From a quote tool brokers worked around to one they could work in</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #D92D20; margin-bottom: 10px;">BEFORE</div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #D92D20;">01</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">A standard quote took at least 12 clicks.</p></div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #D92D20;">02</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Details brokers needed were buried in unexpected places.</p></div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #D92D20;">03</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">No way to duplicate a quote, so variations lived in outside spreadsheets.</p></div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #D92D20;">04</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Commission logic was unclear and validation was weak, so pricing errors kept coming back.</p></div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #B42318; margin-bottom: 10px;">BEFORE</div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B42318;">01</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">A standard quote took at least 12 clicks.</p></div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B42318;">02</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Details brokers needed were buried in unexpected places.</p></div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B42318;">03</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">No way to duplicate a quote, so variations lived in outside spreadsheets.</p></div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #B42318;">04</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Commission logic was unclear and validation was weak, so pricing errors kept coming back.</p></div>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #009966; margin-bottom: 10px;">AFTER</div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #009966;">01</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Brokers duplicate a quote from the actions menu and edit the copy.</p></div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #009966;">02</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Quote status and pending actions lead the layout.</p></div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #009966;">03</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Inline validation explains commission logic where the error happens.</p></div>
-              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #009966;">04</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Quotes can be reviewed and edited on desktop, tablet, and mobile.</p></div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #00704B; margin-bottom: 10px;">AFTER</div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #00704B;">01</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Brokers duplicate a quote from the actions menu and edit the copy.</p></div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #00704B;">02</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Quote status and pending actions lead the layout.</p></div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #00704B;">03</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Inline validation explains commission logic where the error happens.</p></div>
+              <div style="display: grid; grid-template-columns: 28px 1fr; gap: 12px; margin-bottom: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #00704B;">04</div><p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Quotes can be reviewed and edited on desktop, tablet, and mobile.</p></div>
             </div>
           </div>
           <div data-reveal="2" style="margin-top: 36px;">
             <img src="assets/cpq-2.png" alt="CPQ quotes workspace, duplicate a quote from the actions menu" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; background: #fff;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-top: 10px;">the quotes workspace, recent quotes surfaced up front, duplicate available from the actions menu</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">the quotes workspace, recent quotes surfaced up front, duplicate available from the actions menu</div>
           </div>
         </div>
       </section>
 
       <!-- 03 · Evidence -->
       <section id="s3" data-frame="s3" data-screen-label="CPQ / 03 · Evidence" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 03 · Evidence</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · Evidence</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where the evidence came from</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">I was the only designer on CPQ, so I ran the research myself. I held interviews and contextual inquiry sessions with brokers and operations staff. I reviewed six months of product usage analytics. I ran seven stakeholder workshops with the product owner and sales team, and we agreed on how success would be measured before I designed any screens.</p>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 0px; max-width: 70ch;">That is a mix of broker and ops staff observation, usage data, and stakeholder input. I am not claiming a large primary research study.</p>
           <div data-reveal="2" style="margin-top: 36px;">
             <img src="assets/cpq-6.png" alt="Affinity synthesis board, interview notes tagged into shared opportunity themes across Zywave products" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; background: #fff;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-top: 10px;">synthesis from Zywave's cross-product navigation discovery. CPQ was included, but this board is not CPQ-only research</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">synthesis from Zywave's cross-product navigation discovery. CPQ was included, but this board is not CPQ-only research</div>
           </div>
         </div>
       </section>
 
       <!-- 04 · What I tried -->
       <section id="s4" data-frame="s4" data-screen-label="CPQ / 04 · What I tried" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 04 · What I tried</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · What I tried</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">What I tried before it worked</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">The plan I started with was to redesign the pricing screen. Everyone on the team believed it was the slow step, and I did too.</p>
@@ -238,11 +238,11 @@
 
       <!-- 05 · Constraints -->
       <section id="s5" data-frame="s5" data-screen-label="CPQ / 05 · Constraints" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 05 · Constraints</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Constraints</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 24px;">Constraints and what we did</h2>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 28px;">
-            <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; background: #F9FAFB;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282;">CONSTRAINT</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282;">WHAT WE DID</div></div>
+            <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; background: #F9FAFB;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">CONSTRAINT</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">WHAT WE DID</div></div>
             <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">The product already had a design system</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">I worked inside it and contributed reusable product patterns.</p></div>
             <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">Long-time users had built habits</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">We kept core workflows recognizable and changed the patterns around them.</p></div>
             <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">Brokers do not only work at desks</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">Quote review and editing work across desktop, tablet, and mobile.</p></div>
@@ -253,7 +253,7 @@
 
       <!-- 06 · System and close -->
       <section id="s6" data-frame="s6" data-screen-label="CPQ / 06 · System and close" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 06 · System and close</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · System and close</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where the design system took over</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">CPQ already had a design system, and I did not build it. Duplication, status, and validation were designed with its components, so they look and behave like the rest of the product. I added reusable patterns where it had gaps.</p>

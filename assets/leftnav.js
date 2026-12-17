@@ -110,7 +110,7 @@
   var previousOverflow = '';
 
   function drawerHtml() {
-    var color = file === 'index.html' ? '#6A7282' : '#9AA0AC';
+    var color = '#6A7282';
     return drawerHeader() + label('PAGES', color) + pageLinks.map(pageRow).join('') + divider() +
       label('CASE STUDIES', color) + caseLinks.map(function (l, i) { return caseRow(l, i + pageLinks.length); }).join('');
   }
@@ -205,7 +205,7 @@
 
   function render(mount) {
     var mode = mount.getAttribute('data-leftnav');
-    var color = file === 'index.html' ? '#6A7282' : '#9AA0AC';
+    var color = '#6A7282';
     var html = label('PAGES', color) + pageLinks.map(pageRow).join('');
     if (mode === 'case') {
       html += divider() + label('CASE STUDIES', color) + caseLinks.map(function (l, i) { return caseRow(l, i + pageLinks.length); }).join('') + divider();

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#15171C">
   <meta name="color-scheme" content="light">
   <style>*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}    [data-tip] { position: relative; }
-    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
+    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 <meta name="description" content="Disputes Workspace Design System: a 45+ component foundation built from scratch for Fiserv. WCAG 2.1 AA from day one, 65% faster design output.">
@@ -77,14 +77,14 @@
       <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
-      <a href="/work" style="color: #6A7282; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
-      <span style="color: #444A56;">/</span>
+      <a href="/work" style="color: #9AA3B2; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
+      <span style="color: #7B8393;">/</span>
       <span style="color: #E7E9EE;">Fiserv Design System</span>
-      <span style="background: #1A2C52; color: #93C5FD; font-size: 10px; padding: 2px 8px; border-radius: 999px;">design system</span>
+      <span style="background: #1A2C52; color: #93C5FD; font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;">design system</span>
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -92,7 +92,7 @@
   <!-- ====================== LEFT PANEL ====================== -->
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; padding: 4px 16px 8px;">SECTIONS</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
     <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
     <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Overview</div>
     <div data-nav="s8-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 30px; cursor: pointer; color: #155DFC; font-size: 12px; font-weight: 700;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 11px;">▸</span> 02 · AI and this system</div>
@@ -112,9 +112,9 @@
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px;">
         <div style="display: flex; align-items: center; gap: 6px;">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#155DFC" stroke-width="1.5"></circle><polygon points="6.5,5 12,8 6.5,11" fill="#155DFC"></polygon></svg>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #155DFC; font-weight: 600;">AUDIO OVERVIEW</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; font-weight: 600;">AUDIO OVERVIEW</span>
         </div>
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">~2 min</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">~2 min</span>
       </div>
       <div style="font-size: 12px; color: #6A7282; margin-bottom: 11px; line-height: 1.5;">Spoken walkthrough: problem, approach &amp; outcomes</div>
       <div style="display: flex; align-items: center; gap: 10px;">
@@ -126,35 +126,35 @@
             <div data-ap-bar style="height: 100%; background: #155DFC; border-radius: 999px; width: 0%; transition: width 0.5s linear;"></div>
           </div>
           <div style="display: flex; justify-content: space-between;">
-            <span data-ap-time style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">0:00</span>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">2:00</span>
+            <span data-ap-time style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">0:00</span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">2:00</span>
           </div>
         </div>
       </div>
     </div>
     <div style="padding: 16px;">
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 12px;">PROJECT</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">PROJECT</div>
       <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">Dispute Workspace DS</div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565; display: grid; gap: 8px;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">client</span><span>Fiserv</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">role</span><span>UX Designer</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">type</span><span>Design System</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">components</span><span>45+</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #9AA0AC;">workflows</span><span>12+ core</span></div>
-        <div style="display: flex; justify-content: space-between;"><span style="color: #9AA0AC;">status</span><span style="color: #009966; font-weight: 700;">● Shipped</span></div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">client</span><span>Fiserv</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">role</span><span>UX Designer</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">type</span><span>Design System</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">components</span><span>45+</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">workflows</span><span>12+ core</span></div>
+        <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">status</span><span style="color: #00704B; font-weight: 700;">● Shipped</span></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 10px;">OUTCOMES</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">OUTCOMES</div>
       <div style="display: grid; gap: 10px;">
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #009966;">65% faster</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">design output</div></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #009966;">40% faster</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">development</div></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">WCAG 2.1 AA</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">accessibility, day one</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #00704B;">65% faster</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">design output</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #00704B;">40% faster</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">development</div></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 8px; padding: 10px 12px;"><div style="font-size: 18px; font-weight: 800; color: #155DFC;">WCAG 2.1 AA</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">accessibility, day one</div></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 10px;">RELATED</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">RELATED</div>
       <a href="/dispute-workspace" style="display: block; border: 1px solid #ECEDF1; border-radius: 8px; padding: 12px; text-decoration: none; color: #101828; margin-bottom: 8px;" style-hover="border-color: #155DFC;">
         <div style="font-size: 13px; font-weight: 800; margin-bottom: 2px;">Disputes Workspace →</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC;">the product this DS powers</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">the product this DS powers</div>
       </a>
     </div>
   </div>
@@ -165,30 +165,30 @@
 
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="DS / Cover">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 00 · Cover</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 56px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 04 · FISERV · DESIGN SYSTEM</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
             </div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Disputes Workspace Design System: building the foundation first</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">I replaced 20 years of fragmented UI with a shared, accessible system. More than 45 components now cover 12 core workflows across Fiserv's internal platform.</p>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
-<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
+<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">For 20 years, rotating dev teams extended Fiserv's dispute platform with no designer. Buttons, spacing and status colors changed from screen to screen, and nothing met accessibility standards.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
+<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built a Figma design system of more than 45 components. It starts with spacing and color tokens, and every component meets WCAG 2.1 AA.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
+<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built each pattern from real roadmap work. Developers had no Storybook, so I annotated exact spacing and states in Figma, brought senior developers into naming, and won adoption by pull, not mandate.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
-<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
+<span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Teams across Issuer Solutions adopted it, covering 12 core workflows.</span>
 </div>
 </div>
@@ -198,8 +198,8 @@
               </div>
               <div style="flex: 1; min-width: 0;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; gap: 8px;">
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #155DFC; letter-spacing: 0.06em;">AUDIO OVERVIEW · ~2 MIN</span>
-                  <span data-ap-time style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A72C4;">0:00</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #155DFC; letter-spacing: 0.06em;">AUDIO OVERVIEW · ~2 MIN</span>
+                  <span data-ap-time style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3556A8;">0:00</span>
                 </div>
                 <div style="background: #C7DCFF; border-radius: 999px; height: 4px; overflow: hidden; margin-bottom: 8px;">
                   <div data-ap-bar style="height: 100%; background: #155DFC; border-radius: 999px; width: 0%; transition: width 0.5s linear;"></div>
@@ -218,19 +218,19 @@
           </div>
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #ECEDF1;">
             <div style="padding: 24px 28px; border-right: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">COMPANY</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">COMPANY</div>
               <div style="font-size: 15px; font-weight: 700;">Fiserv</div>
             </div>
             <div style="padding: 24px 28px; border-right: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">TYPE</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">TYPE</div>
               <div style="font-size: 15px; font-weight: 700;">Design System</div>
             </div>
             <div style="padding: 24px 28px; border-right: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">ROLE</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">ROLE</div>
               <div style="font-size: 15px; font-weight: 700;">UX Designer</div>
             </div>
             <div style="padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">COMPONENTS</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">COMPONENTS</div>
               <div style="font-size: 15px; font-weight: 700; color: #155DFC;">45+</div>
             </div>
           </div>
@@ -239,7 +239,7 @@
 
       <!-- 01 · OVERVIEW -->
       <section id="s1" data-frame="s1" data-screen-label="DS / Overview" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 01 · Overview</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · Overview</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Project overview</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
@@ -253,7 +253,7 @@
             </div>
           </div>
           <div data-reveal="3" style="margin-top: 40px; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 10px; padding: 24px 28px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">THE CORE INSIGHT</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">THE CORE INSIGHT</div>
             <p style="font-size: 16.5px; line-height: 1.6; font-weight: 600; color: #101828; margin: 0;">A design system isn't a component library. It's a set of decisions made once, so you never have to make them again under deadline pressure.</p>
           </div>
         </div>
@@ -261,19 +261,19 @@
         <!-- What We Shipped -->
         <div data-reveal="4" style="background: linear-gradient(107deg, #155DFC 0%, #1E3CB8 100%); border-radius: 12px; padding: 56px 64px; margin-top: 16px;">
           <h3 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-align: center; margin: 0 0 6px;">What we shipped</h3>
-          <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #93C5FD; text-align: center; margin: 0 0 36px; letter-spacing: 0.08em;">KEY METRICS FROM THE DESIGN SYSTEM IMPLEMENTATION</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; text-align: center; margin: 0 0 36px; letter-spacing: 0.08em;">KEY METRICS FROM THE DESIGN SYSTEM IMPLEMENTATION</p>
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
             <div style="text-align: center; padding: 28px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;">
               <div style="font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.03em;">45+</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #93C5FD; letter-spacing: 0.05em;">Components built</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; letter-spacing: 0.05em;">Components built</div>
             </div>
             <div style="text-align: center; padding: 28px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;">
               <div style="font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.03em;">1.8×</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #93C5FD; letter-spacing: 0.05em;">Faster sprint velocity</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; letter-spacing: 0.05em;">Faster sprint velocity</div>
             </div>
             <div style="text-align: center; padding: 28px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;">
               <div style="font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.03em;">12+</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #93C5FD; letter-spacing: 0.05em;">Core workflows covered</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; letter-spacing: 0.05em;">Core workflows covered</div>
             </div>
           </div>
         </div>
@@ -281,7 +281,7 @@
 
       <!-- 02 · AI AND THIS SYSTEM -->
       <section id="s8-5" data-frame="s8-5" data-screen-label="DS / AI and this system" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">▸ 02 · AI and this system</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">▸ 02 · AI and this system</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <div data-reveal="0" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">AI AND THIS SYSTEM</span>
@@ -291,8 +291,8 @@
 
           <div data-reveal="3" style="margin-bottom: 36px;">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 16px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #155DFC;">IN USE NOW</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span>LIVE</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">IN USE NOW</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span>LIVE</span>
             </div>
             <div style="display: grid; gap: 16px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Components in code</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">The components live in code, documented in Storybook, alongside the Figma library designers work from.</p></div>
@@ -302,7 +302,7 @@
           </div>
 
           <div data-reveal="3">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #155DFC; margin: 0px 0 16px;">HOW TEAMS ARE USING AI WITH DESIGN SYSTEMS</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin: 0px 0 16px;">HOW TEAMS ARE USING AI WITH DESIGN SYSTEMS</div>
             <div style="display: grid; gap: 16px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Agents read the real library</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Figma's MCP server and Code Connect let tools like Claude Code and Cursor pull the actual components, variables, and code mappings. Generated code uses the system instead of imitating a screenshot of it.</p></div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Rules written for machines</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Teams keep markdown rules files and agent skills that spell out token names, component choices, and conventions. The agent follows them the way a new designer follows the docs.</p></div>
@@ -312,13 +312,13 @@
           </div>
 
           <div data-reveal="3" style="background: #F8FAFF; border: 1px solid #D6E4FF; border-radius: 12px; padding: 26px 30px; margin: 36px 0;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 10px;">WHY JEV CAUGHT MY ATTENTION</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 10px;">WHY JEV CAUGHT MY ATTENTION</div>
             <p style="font-size: 15px; line-height: 1.7; color: #101828; margin: 0 0 10px;">Jev's contract is one I've already designed for. On the Disputes GPT pilot, the AI filled a fixed set of fields, said how sure it was about each one, and a person confirmed. Jev turns that pattern into a kind of model. My bet: the teams that get generative UI right will be the ones whose design systems define the choices clearly enough for a model to pick from, and whose interfaces show that confidence to the person who has to decide.</p>
             <p style="font-size: 13.5px; line-height: 1.6; color: #6A7282; margin: 0;">I haven&rsquo;t shipped anything with Jev yet. I&rsquo;m building a small live demo of it as a personal project, <a href="/ai-dispute-intake#s4-5" style="color: #155DFC; text-decoration-thickness: 1px; text-underline-offset: 2px;">coming soon to the AI Intake case study</a>.</p>
           </div>
 
           <div data-reveal="4">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #155DFC; margin: 0px 0 16px;">IN PROGRESS ON 360 CONTROL</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin: 0px 0 16px;">IN PROGRESS ON 360 CONTROL</div>
             <div style="display: grid; gap: 16px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Name things by meaning</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Components and layers get semantic names that say what they are for, not what they look like. A person sees a colored pill and gets it; an agent needs to be told it's a status.</p></div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Write the why down</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Design decisions go into structured documentation an agent can parse. It's also the fix for my own learning below: I didn't document enough of the reasoning the first time.</p></div>
@@ -327,16 +327,16 @@
           </div>
 
           <div data-reveal="4" style="border-left: 2px solid #155DFC; padding: 4px 0 4px 20px; margin-top: 36px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 8px;">THE GAP I'M DESIGNING FOR</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 8px;">THE GAP I'M DESIGNING FOR</div>
             <p style="font-size: 15px; line-height: 1.7; color: #101828; margin: 0;">AI tools often pick the right tokens and the right components, then assemble them the wrong way. They fall back to generic layouts and skip the system's composition rules. Correct parts don't add up to a correct screen, so this work documents how pieces combine, not only what each piece is.</p>
           </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-top: 24px; line-height: 1.7;">no measured results yet · sources: <a href="https://www.figma.com/blog/design-systems-ai-mcp/" target="_blank" rel="noopener" style="color: #6A7282;">Figma, design systems and MCP</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank" rel="noopener" style="color: #6A7282;">TypeSafe AI, introducing Jev</a></div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 24px; line-height: 1.7;">no measured results yet · sources: <a href="https://www.figma.com/blog/design-systems-ai-mcp/" target="_blank" rel="noopener" style="color: #6A7282;">Figma, design systems and MCP</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank" rel="noopener" style="color: #6A7282;">TypeSafe AI, introducing Jev</a></div>
         </div>
       </section>
 
       <!-- 03 · THE PROBLEM -->
       <section id="s2" data-frame="s2" data-screen-label="DS / The Problem" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 03 · The Problem</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · The Problem</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">20 years of UI, zero designers</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Rotating dev teams had extended the platform for 20 years with no designer involved. The result was a UI that looked and behaved differently across almost every workflow area.</p>
@@ -344,15 +344,15 @@
             <div>
               <h3 data-reveal="1" style="font-size: 17px; font-weight: 800; margin: 0 0 16px;">What the audit found:</h3>
               <div data-reveal="2" style="display: grid; gap: 10px;">
-                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #D92D20; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;">→</span>7 different button styles across the platform</div>
-                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #D92D20; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;">→</span>Spacing values ranging from 4px to 32px with no system logic</div>
-                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #D92D20; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;">→</span>Status colors that meant different things on different screens</div>
-                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #D92D20; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;">→</span>Zero accessibility compliance, no focus states, no contrast checking</div>
-                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #D92D20; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px;">→</span>No documentation for developers building new features</div>
+                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #B42318; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px;">→</span>7 different button styles across the platform</div>
+                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #B42318; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px;">→</span>Spacing values ranging from 4px to 32px with no system logic</div>
+                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #B42318; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px;">→</span>Status colors that meant different things on different screens</div>
+                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #B42318; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px;">→</span>Zero accessibility compliance, no focus states, no contrast checking</div>
+                <div style="display: flex; align-items: baseline; gap: 12px; font-size: 15px; line-height: 1.65; color: #364153;"><span style="color: #B42318; font-weight: 800; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px;">→</span>No documentation for developers building new features</div>
               </div>
             </div>
             <div data-reveal="3" style="background: #FEF2F2; border-left: 4px solid #D92D20; border-radius: 0 10px 10px 0; padding: 28px 28px 28px 24px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #D92D20; margin-bottom: 12px;">REAL CONSEQUENCES</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 12px;">REAL CONSEQUENCES</div>
               <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 12px; color: #101828;">The problem wasn't just visual</h3>
               <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0;">In a dispute management platform, inconsistency has real consequences. Status colors that contradict themselves affect how banks classify cases. Broken form accessibility means compliance risk. Without a shared system, every new feature required designers and developers to start from scratch.</p>
             </div>
@@ -362,44 +362,44 @@
 
       <!-- 04 · FOUNDATION -->
       <section id="s3" data-frame="s3" data-screen-label="DS / Foundation" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 04 · Foundation Setup</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Foundation Setup</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Tokens first. Everything else follows.</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Before building a single component, I established the token layer: the design decisions that flow through every element in the system. Tokens are what make a system resilient. When things inevitably change, one variable update replaces hundreds of component edits.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #9AA0AC; margin-bottom: 16px;">COLOUR TOKENS</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282; margin-bottom: 16px;">COLOUR TOKENS</div>
               <div style="display: grid; gap: 10px;">
-                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #155DFC; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">primary.blue</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #9AA0AC;">#155DFC</div></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #009966; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">semantic.success</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #9AA0AC;">#009966</div></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #D92D20; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">semantic.error</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #9AA0AC;">#D92D20</div></div></div>
-                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #F59E0B; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">semantic.warning</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #9AA0AC;">#F59E0B</div></div></div>
+                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #155DFC; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">primary.blue</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6A7282;">#155DFC</div></div></div>
+                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #009966; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">semantic.success</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6A7282;">#009966</div></div></div>
+                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #D92D20; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">semantic.error</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6A7282;">#D92D20</div></div></div>
+                <div style="display: flex; align-items: center; gap: 10px;"><div style="width: 28px; height: 28px; border-radius: 6px; background: #F59E0B; flex-shrink: 0;"></div><div><div style="font-size: 12.5px; font-weight: 600;">semantic.warning</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6A7282;">#F59E0B</div></div></div>
               </div>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #9AA0AC; margin-bottom: 16px;">8PT SPACING SCALE</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282; margin-bottom: 16px;">8PT SPACING SCALE</div>
               <div style="display: grid; gap: 12px;">
-                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #D6E4FF; border-radius: 3px; width: 8px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-1 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">8px</span></span></div>
-                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #93C5FD; border-radius: 3px; width: 16px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-2 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">16px</span></span></div>
-                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #60A5FA; border-radius: 3px; width: 24px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-3 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">24px</span></span></div>
-                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #3B82F6; border-radius: 3px; width: 32px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-4 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">32px</span></span></div>
-                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #2563EB; border-radius: 3px; width: 48px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-6 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC;">48px</span></span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #D6E4FF; border-radius: 3px; width: 8px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-1 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">8px</span></span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #93C5FD; border-radius: 3px; width: 16px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-2 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">16px</span></span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #60A5FA; border-radius: 3px; width: 24px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-3 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">24px</span></span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #3B82F6; border-radius: 3px; width: 32px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-4 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">32px</span></span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="height: 6px; background: #2563EB; border-radius: 3px; width: 48px; flex-shrink: 0;"></div><span style="font-size: 13px; color: #364153;">space-6 · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">48px</span></span></div>
               </div>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #9AA0AC; margin-bottom: 16px;">TYPE SCALE</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282; margin-bottom: 16px;">TYPE SCALE</div>
               <div style="display: grid; gap: 10px;">
                 <div style="font-size: 24px; font-weight: 800; color: #101828; line-height: 1.1;">Heading 1</div>
                 <div style="font-size: 18px; font-weight: 700; color: #101828;">Heading 2</div>
                 <div style="font-size: 15px; font-weight: 600; color: #364153;">Body · Regular</div>
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">mono · meta labels</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">mono · meta labels</div>
               </div>
             </div>
           </div>
           <div data-reveal="3" style="display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: stretch; margin-bottom: 40px;">
             <div style="background: #0F172A; border-radius: 10px; padding: 28px 30px; color: #E7E9EE; overflow: hidden;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #93C5FD; margin-bottom: 16px;">JAVASCRIPT TOKENS USED BY DEVELOPERS</div>
-              <pre style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.75; color: #D7E3FF; margin: 0; white-space: pre-wrap;">export const tokens = {
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #93C5FD; margin-bottom: 16px;">JAVASCRIPT TOKENS USED BY DEVELOPERS</div>
+              <pre style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.75; color: #D7E3FF; margin: 0; white-space: pre-wrap;">export const tokens = {
   color: {
     action: { primary: "#155DFC" },
     status: {
@@ -418,30 +418,30 @@
 };</pre>
             </div>
             <div style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px 30px; background: #FFFFFF;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 14px;">HOW THE TOKEN BECOMES UI</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 14px;">HOW THE TOKEN BECOMES UI</div>
               <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 12px;">One source, three surfaces</h3>
               <p style="font-size: 14.5px; line-height: 1.75; color: #4A5565; margin: 0 0 18px;">Developers were not expected to infer values from screenshots. The same semantic token drove the Figma component, the CSS variable, and the JavaScript theme object used in the application.</p>
               <div style="display: grid; gap: 10px;">
-                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;"><span style="font-size: 13px; font-weight: 700;">Figma</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC;">color.status.error</code></div>
-                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;"><span style="font-size: 13px; font-weight: 700;">CSS</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC;">--ds-status-error</code></div>
-                <div style="display: flex; justify-content: space-between; gap: 14px;"><span style="font-size: 13px; font-weight: 700;">JS</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC;">tokens.color.status.error</code></div>
+                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;"><span style="font-size: 13px; font-weight: 700;">Figma</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">color.status.error</code></div>
+                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;"><span style="font-size: 13px; font-weight: 700;">CSS</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">--ds-status-error</code></div>
+                <div style="display: flex; justify-content: space-between; gap: 14px;"><span style="font-size: 13px; font-weight: 700;">JS</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">tokens.color.status.error</code></div>
               </div>
             </div>
           </div>
           <img data-reveal="3" src="assets/dws-7.png" alt="Semantic colour palette" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA0AC; margin-top: 10px;">semantic colour palette: consistent status meaning across every workflow</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">semantic colour palette: consistent status meaning across every workflow</div>
         </div>
       </section>
 
       <!-- 05 · COMPONENT LIBRARY -->
       <section id="s4" data-frame="s4" data-screen-label="DS / Components" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 05 · Component Library</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Component Library</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">45+ components covering 12+ workflows</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Every component was built for the realities of a financial data platform: data-dense tables, multi-state forms, accessibility-first interaction patterns, and AI-transparency elements that had no off-the-shelf equivalent.</p>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 36px;">
             <div style="padding: 22px 28px; border-bottom: 1px solid #ECEDF1;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 8px;">COMPONENT COVERAGE MATRIX</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 8px;">COMPONENT COVERAGE MATRIX</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0;">What the system actually covered</h3>
             </div>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #ECEDF1;">
@@ -455,44 +455,44 @@
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">CORE COMPONENTS</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">CORE COMPONENTS</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Forms &amp; inputs</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Text fields, selects, date-pickers, radio groups, and checkboxes, all with focus states, error states, and ARIA labels baked in from day one.</p>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">CORE COMPONENTS</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">CORE COMPONENTS</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Data tables</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Sortable and filterable, with bulk-action selection, sticky headers, and status-badge integration. The backbone of every queue and list view.</p>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">AI PATTERNS</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">AI PATTERNS</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Confidence badges</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">High / Medium / Low labels replacing opaque percentages, designed so agents see <em>why</em> the system thinks something, not just a score.</p>
             </div>
             <div data-reveal="4" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC; margin-bottom: 10px;">FEEDBACK</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">FEEDBACK</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Alerts &amp; notifications</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Consistent patterns cover success, error, warning, and information states. Icons reinforce color, while ARIA roles announce each state to screen readers.</p>
             </div>
           </div>
           <div data-reveal="3" style="display: grid; gap: 24px; margin-bottom: 40px;">
             <div id="ds-table-deep-dive" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px; background: #FAFBFC;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">COMPONENT DEEP DIVE</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">COMPONENT DEEP DIVE</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 14px;">Dispute queue table</h3>
               <p style="font-size: 13.5px; line-height: 1.65; color: #4A5565; margin: 0 0 18px;">The table spec covered the conditions analysts actually handled: high-volume queues, batch selection, SLA urgency, sticky headers, long chargeback reasons, row actions, loading states, and keyboard focus.</p>
               <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;">
-                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">QUEUE SCALE</div><strong style="font-size: 18px;">1,000s / month</strong></div>
-                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">VARIANTS</div><strong style="font-size: 18px;">14 states</strong></div>
-                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">ACTIONS</div><strong style="font-size: 18px;">single + bulk</strong></div>
-                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9AA0AC; margin-bottom: 6px;">A11Y</div><strong style="font-size: 18px;">WCAG AA</strong></div>
+                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">QUEUE SCALE</div><strong style="font-size: 18px;">1,000s / month</strong></div>
+                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">VARIANTS</div><strong style="font-size: 18px;">14 states</strong></div>
+                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">ACTIONS</div><strong style="font-size: 18px;">single + bulk</strong></div>
+                <div style="border: 1px solid #E2E4E9; border-radius: 8px; background: #FFFFFF; padding: 14px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 6px;">A11Y</div><strong style="font-size: 18px;">WCAG AA</strong></div>
               </div>
               <div style="border: 1px solid #E2E4E9; border-radius: 8px; overflow: hidden; background: #FFFFFF; margin-bottom: 18px;">
                 <div>
-                <div style="display: grid; grid-template-columns: 32px 74px minmax(150px, 1fr) 72px 48px 70px 54px; background: #F4F6F8; border-bottom: 1px solid #E2E4E9; font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #6A7282; text-transform: uppercase; letter-spacing: 0.04em;">
+                <div style="display: grid; grid-template-columns: 32px 74px minmax(150px, 1fr) 72px 48px 70px 54px; background: #F4F6F8; border-bottom: 1px solid #E2E4E9; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; text-transform: uppercase; letter-spacing: 0.04em;">
                   <div style="padding: 10px 12px;">□</div><div style="padding: 10px;">case</div><div style="padding: 10px;">reason</div><div style="padding: 10px;">amount</div><div style="padding: 10px;">sla</div><div style="padding: 10px;">status</div><div style="padding: 10px;">action</div>
                 </div>
                 <div style="display: grid; grid-template-columns: 32px 74px minmax(150px, 1fr) 72px 48px 70px 54px; align-items: center; font-size: 11px; border-bottom: 1px solid #F1F2F5;">
-                  <div style="padding: 11px 12px;">□</div><div style="padding: 11px 10px; font-weight: 800;">CBK-1284</div><div style="padding: 11px 10px; color: #4A5565;">Duplicate charge · POS terminal batch</div><div style="padding: 11px 10px;">$247.90</div><div style="padding: 11px 10px; color: #D92D20; font-weight: 800;">4h</div><div style="padding: 11px 10px;"><span style="background: #FEF2F2; color: #D92D20; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800;">Urgent</span></div><div style="padding: 11px 10px; color: #155DFC; font-weight: 800;">Open</div>
+                  <div style="padding: 11px 12px;">□</div><div style="padding: 11px 10px; font-weight: 800;">CBK-1284</div><div style="padding: 11px 10px; color: #4A5565;">Duplicate charge · POS terminal batch</div><div style="padding: 11px 10px;">$247.90</div><div style="padding: 11px 10px; color: #B42318; font-weight: 800;">4h</div><div style="padding: 11px 10px;"><span style="background: #FEF2F2; color: #B42318; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800;">Urgent</span></div><div style="padding: 11px 10px; color: #155DFC; font-weight: 800;">Open</div>
                 </div>
                 <div style="display: grid; grid-template-columns: 32px 74px minmax(150px, 1fr) 72px 48px 70px 54px; align-items: center; font-size: 11px; background: #F8FAFF; outline: 2px solid #155DFC; outline-offset: -2px;">
                   <div style="padding: 11px 12px;">✓</div><div style="padding: 11px 10px; font-weight: 800;">CBK-1311</div><div style="padding: 11px 10px; color: #4A5565;">Services not received · travel evidence pending</div><div style="padding: 11px 10px;">$1,420.00</div><div style="padding: 11px 10px;">1d</div><div style="padding: 11px 10px;"><span style="background: #FFFAEB; color: #B54708; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800;">Review</span></div><div style="padding: 11px 10px; color: #155DFC; font-weight: 800;">Open</div>
@@ -503,34 +503,34 @@
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
             <div style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px; background: #FFFFFF;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">FORM STATES</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">FORM STATES</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 14px;">Validation written as implementation rules</h3>
               <p style="font-size: 13.5px; line-height: 1.65; color: #4A5565; margin: 0 0 18px;">Inputs covered labels, helper text, error copy, disabled values, required fields, and focus treatment, so engineers could ship consistent dispute forms.</p>
               <div style="display: grid; gap: 10px;">
                 <div style="border: 1px solid #D5D8DF; border-radius: 6px; padding: 12px;"><div style="font-size: 12px; font-weight: 800; margin-bottom: 6px;">Merchant descriptor</div><div style="font-size: 12px; color: #4A5565;">NOVA TRAVEL SERVICES</div></div>
-                <div style="border: 1px solid #D92D20; box-shadow: 0 0 0 3px rgba(217,45,32,0.08); border-radius: 6px; padding: 12px;"><div style="font-size: 12px; font-weight: 800; margin-bottom: 6px;">Disputed amount</div><div style="font-size: 12px; color: #4A5565;">$1,420.00</div><div style="font-size: 11px; color: #D92D20; margin-top: 6px;">Confirm partial dispute rules.</div></div>
+                <div style="border: 1px solid #D92D20; box-shadow: 0 0 0 3px rgba(217,45,32,0.08); border-radius: 6px; padding: 12px;"><div style="font-size: 12px; font-weight: 800; margin-bottom: 6px;">Disputed amount</div><div style="font-size: 12px; color: #4A5565;">$1,420.00</div><div style="font-size: 11px; color: #B42318; margin-top: 6px;">Confirm partial dispute rules.</div></div>
               </div>
             </div>
             <div style="border: 1px solid #D6E4FF; border-radius: 10px; padding: 28px; background: #F8FBFF;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">AI PATTERN LAYER</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">AI PATTERN LAYER</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 14px;">Rules for regulated AI suggestions</h3>
               <p style="font-size: 13.5px; line-height: 1.65; color: #4A5565; margin: 0 0 18px;">The system separated AI-generated recommendations from user-entered data, required confidence language, exposed source evidence, and kept override paths visible for auditability.</p>
               <div style="display: grid; gap: 9px; margin-bottom: 18px;">
-                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #D6E4FF; padding-bottom: 9px;"><span style="font-size: 13px; font-weight: 700;">AI surface</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC;">color.ai.surface</code></div>
-                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #D6E4FF; padding-bottom: 9px;"><span style="font-size: 13px; font-weight: 700;">Required evidence</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC;">merchant, amount, history</code></div>
-                <div style="display: flex; justify-content: space-between; gap: 14px;"><span style="font-size: 13px; font-weight: 700;">Required action</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #155DFC;">accept / override</code></div>
+                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #D6E4FF; padding-bottom: 9px;"><span style="font-size: 13px; font-weight: 700;">AI surface</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">color.ai.surface</code></div>
+                <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #D6E4FF; padding-bottom: 9px;"><span style="font-size: 13px; font-weight: 700;">Required evidence</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">merchant, amount, history</code></div>
+                <div style="display: flex; justify-content: space-between; gap: 14px;"><span style="font-size: 13px; font-weight: 700;">Required action</span><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">accept / override</code></div>
               </div>
             </div>
             </div>
           </div>
           <div data-reveal="4" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px; margin-bottom: 40px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 18px;">STATE MODEL</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 18px;">STATE MODEL</div>
             <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">
               <span style="text-align: center; border: 1px solid #D5D8DF; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Default</span>
               <span style="text-align: center; border: 1px solid #155DFC; background: #F8FAFF; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Hover</span>
               <span style="text-align: center; border: 2px solid #155DFC; border-radius: 6px; padding: 9px 7px; font-size: 11px; font-weight: 700;">Focus</span>
-              <span style="text-align: center; border: 1px solid #D5D8DF; background: #F1F2F5; color: #9AA0AC; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Disabled</span>
-              <span style="text-align: center; border: 1px solid #FECACA; color: #D92D20; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Error</span>
+              <span style="text-align: center; border: 1px solid #D5D8DF; background: #F1F2F5; color: #6A7282; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Disabled</span>
+              <span style="text-align: center; border: 1px solid #FECACA; color: #B42318; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Error</span>
               <span style="text-align: center; border: 1px dashed #93C5FD; color: #155DFC; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Loading</span>
               <span style="text-align: center; border: 1px solid #155DFC; background: #EFF6FF; color: #155DFC; border-radius: 6px; padding: 10px 8px; font-size: 11px; font-weight: 700;">Selected</span>
             </div>
@@ -542,7 +542,7 @@
         <div role="dialog" aria-modal="true" aria-labelledby="ds-spec-title" style="width: min(1040px, 100%); max-height: calc(100vh - 80px); overflow: auto; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 24px 80px rgba(16,24,40,0.25);">
           <div style="position: sticky; top: 0; z-index: 1; background: #FFFFFF; border-bottom: 1px solid #ECEDF1; padding: 22px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;">
             <div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 8px;">COMPONENT SPEC OVERLAY</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 8px;">COMPONENT SPEC OVERLAY</div>
               <h3 id="ds-spec-title" style="font-size: 22px; font-weight: 800; margin: 0 0 6px;">Design system proof: table, forms, AI, tokens</h3>
               <p style="font-size: 13.5px; line-height: 1.6; color: #4A5565; margin: 0; max-width: 72ch;">A compact view of the details a design manager would expect from a shipped enterprise design system.</p>
             </div>
@@ -551,16 +551,16 @@
           <div style="padding: 28px; display: grid; gap: 24px;">
             <div style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden;">
               <div style="padding: 18px 22px; border-bottom: 1px solid #ECEDF1; background: #FAFBFC; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
-                <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #155DFC; margin-bottom: 6px;">DATA TABLE SPEC</div><strong style="font-size: 16px;">Active dispute queue</strong></div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 999px; padding: 5px 9px;">12 selected</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 999px; padding: 5px 9px;">filter: SLA</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 999px; padding: 5px 9px;">sort: amount</span></div>
+                <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 6px;">DATA TABLE SPEC</div><strong style="font-size: 16px;">Active dispute queue</strong></div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 999px; padding: 5px 9px;">12 selected</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 999px; padding: 5px 9px;">filter: SLA</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 999px; padding: 5px 9px;">sort: amount</span></div>
               </div>
               <div style="overflow-x: auto;">
                 <div style="min-width: 830px;">
-                  <div style="display: grid; grid-template-columns: 40px 90px 1.4fr 90px 70px 96px 70px; background: #F4F6F8; border-bottom: 1px solid #E2E4E9; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #6A7282; text-transform: uppercase; letter-spacing: 0.04em;">
+                  <div style="display: grid; grid-template-columns: 40px 90px 1.4fr 90px 70px 96px 70px; background: #F4F6F8; border-bottom: 1px solid #E2E4E9; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; text-transform: uppercase; letter-spacing: 0.04em;">
                     <div style="padding: 11px 12px;">□</div><div style="padding: 11px 10px;">case</div><div style="padding: 11px 10px;">reason</div><div style="padding: 11px 10px;">amount</div><div style="padding: 11px 10px;">sla</div><div style="padding: 11px 10px;">status</div><div style="padding: 11px 10px;">action</div>
                   </div>
                   <div style="display: grid; grid-template-columns: 40px 90px 1.4fr 90px 70px 96px 70px; align-items: center; font-size: 12px; border-bottom: 1px solid #F1F2F5;">
-                    <div style="padding: 12px;">□</div><div style="padding: 12px 10px; font-weight: 800;">CBK-1284</div><div style="padding: 12px 10px; color: #4A5565;">Duplicate charge · POS terminal batch</div><div style="padding: 12px 10px;">$247.90</div><div style="padding: 12px 10px; color: #D92D20; font-weight: 800;">4h</div><div style="padding: 12px 10px;"><span style="background: #FEF2F2; color: #D92D20; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800;">Urgent</span></div><div style="padding: 12px 10px; color: #155DFC; font-weight: 800;">Open</div>
+                    <div style="padding: 12px;">□</div><div style="padding: 12px 10px; font-weight: 800;">CBK-1284</div><div style="padding: 12px 10px; color: #4A5565;">Duplicate charge · POS terminal batch</div><div style="padding: 12px 10px;">$247.90</div><div style="padding: 12px 10px; color: #B42318; font-weight: 800;">4h</div><div style="padding: 12px 10px;"><span style="background: #FEF2F2; color: #B42318; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800;">Urgent</span></div><div style="padding: 12px 10px; color: #155DFC; font-weight: 800;">Open</div>
                   </div>
                   <div style="display: grid; grid-template-columns: 40px 90px 1.4fr 90px 70px 96px 70px; align-items: center; font-size: 12px; border-bottom: 1px solid #F1F2F5; background: #F8FAFF; outline: 2px solid #155DFC; outline-offset: -2px;">
                     <div style="padding: 12px;">✓</div><div style="padding: 12px 10px; font-weight: 800;">CBK-1311</div><div style="padding: 12px 10px; color: #4A5565;">Services not received · travel evidence pending</div><div style="padding: 12px 10px;">$1,420.00</div><div style="padding: 12px 10px;">1d</div><div style="padding: 12px 10px;"><span style="background: #FFFAEB; color: #B54708; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800;">Review</span></div><div style="padding: 12px 10px; color: #155DFC; font-weight: 800;">Open</div>
@@ -573,14 +573,14 @@
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
               <div style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 22px;">
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #155DFC; margin-bottom: 12px;">FORM VALIDATION STATES</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">FORM VALIDATION STATES</div>
                 <div style="display: grid; gap: 14px;">
                   <div><label style="display: block; font-size: 12px; font-weight: 800; color: #364153; margin-bottom: 6px;">Merchant descriptor</label><div style="border: 1px solid #D5D8DF; border-radius: 4px; padding: 9px 10px; font-size: 13px; color: #364153;">NOVA TRAVEL SERVICES</div><div style="font-size: 11.5px; color: #6A7282; margin-top: 6px;">Match the authorization record.</div></div>
-                  <div><label style="display: block; font-size: 12px; font-weight: 800; color: #364153; margin-bottom: 6px;">Disputed amount</label><div style="border: 1px solid #D92D20; box-shadow: 0 0 0 3px rgba(217,45,32,0.08); border-radius: 4px; padding: 9px 10px; font-size: 13px; color: #364153;">$1,420.00</div><div style="font-size: 11.5px; color: #D92D20; margin-top: 6px;">Amount exceeds transaction total. Confirm partial dispute rules.</div></div>
+                  <div><label style="display: block; font-size: 12px; font-weight: 800; color: #364153; margin-bottom: 6px;">Disputed amount</label><div style="border: 1px solid #D92D20; box-shadow: 0 0 0 3px rgba(217,45,32,0.08); border-radius: 4px; padding: 9px 10px; font-size: 13px; color: #364153;">$1,420.00</div><div style="font-size: 11.5px; color: #B42318; margin-top: 6px;">Amount exceeds transaction total. Confirm partial dispute rules.</div></div>
                 </div>
               </div>
               <div style="border: 1px solid #D6E4FF; border-radius: 10px; padding: 22px; background: #F8FBFF;">
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #155DFC; margin-bottom: 12px;">AI SUGGESTION PATTERN</div>
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">AI SUGGESTION PATTERN</div>
                 <h4 style="font-size: 15px; font-weight: 800; margin: 0 0 8px;">Suggested classification: Services not received</h4>
                 <p style="font-size: 12.5px; line-height: 1.6; color: #4A5565; margin: 0 0 12px;">AI output is visually distinct, paired with evidence, and always includes an override path.</p>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;"><div style="background: #FFFFFF; border: 1px solid #D6E4FF; border-radius: 8px; padding: 10px;"><strong style="font-size: 11px;">Evidence</strong><div style="font-size: 11px; color: #6A7282; margin-top: 4px;">No fulfillment proof</div></div><div style="background: #FFFFFF; border: 1px solid #D6E4FF; border-radius: 8px; padding: 10px;"><strong style="font-size: 11px;">Confidence</strong><div style="font-size: 11px; color: #155DFC; margin-top: 4px;">High</div></div></div>
@@ -588,8 +588,8 @@
               </div>
             </div>
             <div style="background: #101828; color: #D7E3FF; border-radius: 10px; padding: 22px; overflow-x: auto;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #93C5FD; margin-bottom: 12px;">JAVASCRIPT TOKEN CONTRACT</div>
-              <pre style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.75; margin: 0; white-space: pre-wrap;">tokens.table.row.selected.background = "#F8FAFF";
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; margin-bottom: 12px;">JAVASCRIPT TOKEN CONTRACT</div>
+              <pre style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.75; margin: 0; white-space: pre-wrap;">tokens.table.row.selected.background = "#F8FAFF";
 tokens.table.row.focus.outline = "2px solid #155DFC";
 tokens.status.urgent = { bg: "#FEF2F2", text: "#D92D20" };
 tokens.ai.surface = "#F8FBFF";
@@ -601,28 +601,28 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
 
       <!-- 06 · DEVELOPER ADOPTION -->
       <section id="s5" data-frame="s5" data-screen-label="DS / Developer Adoption" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 06 · Developer Adoption</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Developer Adoption</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Making the system easier to use than not using it</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">No Storybook. No design token pipeline. Developers received Figma specs. Some had long habits of writing their own CSS. Getting adoption without mandating it was the critical challenge.</p>
           <div data-reveal="1" style="margin: 0 0 36px; background: #FFFBEB; border: 1px solid #FDE9C8; border-radius: 12px; padding: 22px 26px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #B54708; margin-bottom: 10px;">THE TRADE-OFF</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #B54708; margin-bottom: 10px;">THE TRADE-OFF</div>
             <h3 style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px;">Mandating the system would have killed it</h3>
             <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">The fastest path on paper was to enforce the system, lock the components and require its use. But the developers had years of writing their own CSS and no Storybook to lean on, so a mandate would have bought resistance, not adoption. I made the system easier to use than not using it, with drop-in components and real documentation, and won adoption by pull instead of decree. Slower to full coverage, but it actually stuck.</p>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">01</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">01</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 10px;">Clear annotations on every component</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Figma annotations documented exact spacing, CSS properties, and state conditions, which gave developers clear implementation guidance.</p>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">02</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 10px;">One-on-ones with senior devs</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">I involved senior developers in naming decisions early. Two became informal advocates who flagged off-system work during code review.</p>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">03</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 10px;">Acceptance criteria = delivery requirement</h3>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">WCAG compliance went into sprint acceptance criteria. I framed it as preventing future rework, not adding new work. That reframe changed the conversation.</p>
             </div>
@@ -632,28 +632,28 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
 
       <!-- 07 · BEFORE / AFTER -->
       <section id="s6" data-frame="s6" data-screen-label="DS / Before After" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 07 · Before / After</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 07 · Before / After</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">Before / After</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
             <div data-reveal="1" style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 28px 32px;">
-              <div style="font-size: 18px; font-weight: 800; color: #D92D20; margin-bottom: 20px;">Before</div>
+              <div style="font-size: 18px; font-weight: 800; color: #B42318; margin-bottom: 20px;">Before</div>
               <div style="display: grid; gap: 10px;">
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #D92D20; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✕</span> No shared spacing system</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #D92D20; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✕</span> Status colours used inconsistently</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #D92D20; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✕</span> No focus states on interactive elements</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #D92D20; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✕</span> No component documentation</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #D92D20; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✕</span> Every feature started from scratch</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✕</span> No shared spacing system</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✕</span> Status colours used inconsistently</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✕</span> No focus states on interactive elements</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✕</span> No component documentation</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✕</span> Every feature started from scratch</div>
               </div>
             </div>
             <div data-reveal="2" style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 28px 32px;">
-              <div style="font-size: 18px; font-weight: 800; color: #16A34A; margin-bottom: 20px;">After</div>
+              <div style="font-size: 18px; font-weight: 800; color: #15803D; margin-bottom: 20px;">After</div>
               <div style="display: grid; gap: 10px;">
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #16A34A; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✓</span> 8pt token-based spacing everywhere</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #16A34A; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✓</span> Semantic colour tokens, consistent status meaning</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #16A34A; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✓</span> WCAG 2.1 AA focus states on all interactive elements</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #16A34A; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✓</span> Figma annotation layer on every component</div>
-                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #16A34A; font-family: 'JetBrains Mono', monospace; font-size: 11px; flex-shrink: 0;">✓</span> New features assembled from existing tokens &amp; components</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #15803D; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✓</span> 8pt token-based spacing everywhere</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #15803D; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✓</span> Semantic colour tokens, consistent status meaning</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #15803D; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✓</span> WCAG 2.1 AA focus states on all interactive elements</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #15803D; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✓</span> Figma annotation layer on every component</div>
+                <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14.5px; color: #364153;"><span style="color: #15803D; font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0;">✓</span> New features assembled from existing tokens &amp; components</div>
               </div>
             </div>
           </div>
@@ -662,17 +662,17 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
 
       <!-- 08 · CHALLENGES -->
       <section id="s7" data-frame="s7" data-screen-label="DS / Challenges" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 08 · Challenges</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 08 · Challenges</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">What made this hard</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Building a design system is a political project as much as a design project. The system has to be easier to use than not using it, or it won't be used.</p>
           <div data-reveal="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
             <div style="background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #C2410C; margin-bottom: 10px;">⚡ TENSION</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C2410C; margin-bottom: 10px;">⚡ TENSION</div>
               <p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Mandate the system and developers resent it as imposed process; leave it optional and nobody adopts it. No Storybook, no token pipeline to lean on.</p>
             </div>
             <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #15803D; margin-bottom: 10px;">✅ DECISION</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #15803D; margin-bottom: 10px;">✅ DECISION</div>
               <p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Make the system easier to use than not: clear annotations, exact CSS values, and senior devs pulled into naming decisions. Adoption became a design problem, not a mandate.</p>
             </div>
           </div>
@@ -704,7 +704,7 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
 
       <!-- 09 · IMPACT -->
       <section id="s8" data-frame="s8" data-screen-label="DS / Impact" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 09 · Impact</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 09 · Impact</span></div>
         <div style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 64px; color: #fff;">
           <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7AA5FF; margin-bottom: 20px;">MEASURABLE IMPACT</div>
           <h2 data-reveal="1" style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">Results</h2>
@@ -731,38 +731,38 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
 
       <!-- 10 · LEARNINGS -->
       <section id="s9" data-frame="s9" data-screen-label="DS / Learnings" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">◇ 10 · Learnings</span></div>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 10 · Learnings</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">What I learned</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px;">
             <div data-reveal="1">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">01</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">01</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Tokens first, always</h3>
               <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">They're what made the system resilient to the changes that always come. One variable update instead of hundreds of component edits. I'd do this even earlier on the next project.</p>
             </div>
             <div data-reveal="2">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">02</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">02</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Ship V1, then improve it</h3>
               <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">Perfect doesn't get used. Components that ship and get used get better through real feedback. That feedback made the system better than any amount of upfront planning would have.</p>
             </div>
             <div data-reveal="3">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">03</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Adoption is a design problem</h3>
               <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">A design system only works when teams use it. I should have documented more of the reasoning behind each decision, which would have helped future designers more than adding components.</p>
             </div>
             <div data-reveal="4">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA0AC; margin-bottom: 12px;">04</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">04</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Engineering input earlier</h3>
               <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">Some component decisions I made unilaterally were harder to implement than necessary. A conversation with the tech lead at the token-naming stage would have saved two sprint cycles.</p>
             </div>
           </div>
           <div data-reveal="4" style="background: #F9FAFB; border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px 32px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #9AA0AC; margin-bottom: 12px;">PROCESS TOOLING</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">PROCESS TOOLING</div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Figma · annotated components</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Maze · usability testing</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Jira · acceptance criteria</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">AI-assisted research synthesis (−40% analysis time)</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Figma · annotated components</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Maze · usability testing</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Jira · acceptance criteria</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">AI-assisted research synthesis (−40% analysis time)</span>
             </div>
           </div>
           <div data-reveal="5" style="margin-top: 48px; padding-top: 40px; border-top: 1px solid #ECEDF1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
