@@ -36,6 +36,7 @@
 <script defer src="/assets/open-pill.js"></script>
 <script defer src="/assets/reveal.js"></script>
 <script defer src="/assets/countup.js"></script>
+<script defer src="/assets/stage-rail.js"></script>
 
 </head>
 <body>
@@ -181,6 +182,10 @@
             </div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Agents now work a dispute without leaving one workspace</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">I redesigned Fiserv's Disputes Workspace so its navigation follows the life of a dispute, and agents no longer move between tools to finish one case.</p>
+            <div style="margin-top: 24px;">
+              <img src="assets/hero-product.png" alt="The redesigned workspace home" width="2558" height="1908" loading="eager" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">the redesigned workspace home: action due, pended cases by date and reason, and a prioritized case queue</div>
+            </div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
@@ -193,6 +198,10 @@
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I had no direct access to agents. I walked SMEs and product managers through the legacy app and my designs, and checked every assumption against requirements, QA and release feedback.</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE CALL I MADE</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">One middle-ground workflow would have served no role well, so I rejected it. Each role gets its own navigation on one shared design language.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
@@ -250,8 +259,7 @@
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">From system boundaries to the dispute lifecycle</h2>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">Agents handle about 30 to 50 active cases at a time, each on a clock set by FCBA and Reg E. In the legacy setup they moved between separate tools for intake, authorization review, fraud and non-fraud work, and chargebacks. The navigation followed those system boundaries, so an agent had to know which tool held the next step.</p>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px;">
-            <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
+            <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px; margin-bottom: 20px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 12px;">BEFORE · BY SYSTEM</div>
               <ol style="margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.9; color: #4A5565;">
                 <li>Intake in one tool</li>
@@ -260,20 +268,39 @@
                 <li>Chargeback work in its own tool</li>
               </ol>
             </div>
-            <div data-reveal="2" style="border: 1px solid #D6E4FF; background: #EFF6FF; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">AFTER · BY LIFECYCLE</div>
-              <ol style="margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.9; color: #364153;">
-                <li>Intake</li>
-                <li>Transaction and authorization review</li>
-                <li>Validation</li>
-                <li>Pre-dispute or chargeback processing</li>
-                <li>Resolution and monitoring</li>
+          <div data-stage-rail style="border: 1px solid #D6E4FF; background: #EFF6FF; border-radius: 10px; padding: 24px 28px; margin-bottom: 32px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">AFTER · BY LIFECYCLE</div>
+            <div class="sr-grid">
+              <ol class="sr-list">
+                <li>
+                  <button type="button" data-stage="0">1. Intake</button>
+                  <div class="sr-inline"><img src="assets/dws-case-intake-panel.png" alt="Case intake details panel sliding in over the case workspace" width="1280" height="1279" loading="lazy"></div>
+                </li>
+                <li>
+                  <button type="button" data-stage="1">2. Transaction and authorization review</button>
+                  <div class="sr-inline"><img src="assets/dws-auth-match.png" alt="Matching pending fraud authorization charges to the posted transaction list inside a case" width="1280" height="1394" loading="lazy"></div>
+                </li>
+                <li>
+                  <button type="button" data-stage="2">3. Validation</button>
+                </li>
+                <li>
+                  <button type="button" data-stage="3">4. Pre-dispute or chargeback processing</button>
+                  <div class="sr-inline"><img src="assets/dws-chargeback.png" alt="The chargeback flow built into the case, with network stepper" width="1280" height="566" loading="lazy"></div>
+                </li>
+                <li>
+                  <button type="button" data-stage="4">5. Resolution and monitoring</button>
+                  <div class="sr-inline"><img src="assets/dws-dashboard.png" alt="Dashboard: All Account Summary with Open Pending Inventory by aging bucket, and Work Case Queues with agent status" width="1277" height="1912" loading="lazy"></div>
+                </li>
               </ol>
+              <div class="sr-screen">
+                <div class="sr-layer" data-for="0"><img src="assets/dws-case-intake-panel.png" alt="Case intake details panel sliding in over the case workspace" width="1280" height="1279" loading="lazy"></div>
+                <div class="sr-layer" data-for="1"><img src="assets/dws-auth-match.png" alt="Matching pending fraud authorization charges to the posted transaction list inside a case" width="1280" height="1394" loading="lazy"></div>
+                <div class="sr-layer" data-for="3"><img src="assets/dws-chargeback.png" alt="The chargeback flow built into the case, with network stepper" width="1280" height="566" loading="lazy"></div>
+                <div class="sr-layer" data-for="4"><img src="assets/dws-dashboard.png" alt="Dashboard: All Account Summary with Open Pending Inventory by aging bucket, and Work Case Queues with agent status" width="1277" height="1912" loading="lazy"></div>
+              </div>
             </div>
           </div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 28px; max-width: 70ch;">The top level became Cases, Work Queues, Reports and Admin. DWS did not retire every upstream system. ACSM, Document Manager and other products still do their own jobs, and DWS became the place the agent works from.</p>
-          <img data-reveal="2" src="assets/hero-product.png" alt="The redesigned workspace home" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin: 10px 0 32px;">the redesigned workspace home: action due, pended cases by date and reason, and a prioritized case queue</div>
           <div class="dws-cmp" style="margin: 0 0 12px;">
             <div>
               <img src="assets/dws-legacy-case-details.png" alt="Legacy case details" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
@@ -612,6 +639,27 @@ class Component extends DCLogic {
 
 <!-- before/after consistent sizing + image lightbox -->
 <style>
+  /* lifecycle stage rail: stacked by default; assets/stage-rail.js adds .sr-on for the pinned desktop view */
+  .sr-list { list-style: none; margin: 0; padding: 0; }
+  .sr-list li { margin: 0 0 14px; }
+  .sr-list button { display: block; width: 100%; text-align: left; font: inherit; font-size: 14.5px; line-height: 1.5; color: #364153; background: transparent; border: 0; border-left: 3px solid #D6E4FF; padding: 8px 12px; cursor: pointer; }
+  .sr-list button[aria-current] { border-left-color: #155DFC; background: #FFFFFF; color: #101828; font-weight: 700; }
+  .sr-list button:focus-visible { outline: 2px solid #155DFC; outline-offset: 2px; }
+  .sr-inline { margin-top: 8px; }
+  .sr-inline img { display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px; }
+  .sr-screen { display: none; }
+  @media (min-width: 1024px) {
+    .sr-on .sr-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; }
+    .sr-on .sr-list li { min-height: 30vh; margin: 0; }
+    .sr-on .sr-inline { display: none; }
+    .sr-on .sr-screen { display: block; position: sticky; top: max(80px, calc(50vh - 220px)); aspect-ratio: 1; max-height: calc(100vh - 100px); width: 100%; }
+    .sr-layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 180ms linear, visibility 0s 180ms; }
+    .sr-layer.is-shown { opacity: 1; visibility: visible; transition: opacity 180ms linear; }
+    .sr-layer .zoom-wrap, .sr-layer img { height: 100%; }
+    .sr-layer img { display: block; width: 100%; object-fit: contain; object-position: top center; }
+    .sr-layer img[src$="dws-dashboard.png"] { object-fit: cover; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sr-layer, .sr-layer.is-shown { transition: none; } }
   .dws-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
   .dws-cmp > div { min-width: 0; }
   .dws-cmp img { width: 100%; height: auto; display: block; }

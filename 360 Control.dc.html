@@ -132,7 +132,7 @@
       <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">360 Control</div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 8px;">
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">client</span><span>Fiserv</span></div>
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">launch client</span><span>A Canadian bank</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">launch client</span><span>Desjardins</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">role</span><span>UX + product owner</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">domain</span><span>Issuer admin</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">platforms</span><span>Web + iOS</span></div>
@@ -167,6 +167,9 @@
             </div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">I rebuilt a card admin console around four roles and delivered Phase 1 early</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">360 Control is the console banks use to run commercial card programs. I redesigned it for Desjardins against a fixed conversion deadline, and I kept AI out of the product on purpose.</p>
+            <div style="margin-top: 24px;">
+              <img src="assets/c360-5.png" alt="Unified grid pattern across modules" width="2880" height="2302" loading="eager" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
+            </div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
@@ -179,6 +182,10 @@
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
                 <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">With no direct access to admins, I ran a heuristic review, sessions with internal experts, requirements and support tickets. Then I checked the designs in weekly reviews and monthly CAT drops.</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
+                <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE CALL I MADE</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">The full program hierarchy could not fit the contract date. I shipped a complete Phase 1 without it and kept the fuller model for Phase 2, rather than ship half of it. I accepted a simpler hierarchy at launch to protect the date.</span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
@@ -275,7 +282,6 @@
           <p data-reveal="2" style="font-size: 15.5px; line-height: 1.75; color: #C5CAD3; margin: 0 0 16px; max-width: 70ch;">There is no AI inside 360 Control. Administrators define authorization strategies, spend controls, and permissions, and the product applies them the same way every time. The screens show the rule, its scope, and what changed. I made the opposite call on dispute intake, where AI suggests and a person reviews. That is in <a href="/dispute-workspace" style="color: #7AA5FF;">Disputes Workspace</a> and <a href="/ai-dispute-intake" style="color: #7AA5FF;">AI Dispute Intake</a>.</p>
           <p data-reveal="2" style="font-size: 15.5px; line-height: 1.75; color: #C5CAD3; margin: 0 0 16px; max-width: 70ch;">I did use AI to design it. I built interactive prototypes in VS Code with Claude Code, and subject-matter experts clicked through them before development. I mentored interns by writing prompts and design instructions, then reviewing their AI-generated screens with them. I also proposed a design pull-request workflow, which has not been adopted.</p>
           <p data-reveal="2" style="font-size: 15.5px; line-height: 1.75; color: #C5CAD3; margin: 0 0 28px; max-width: 70ch;">The screens sit on Fiserv's shared design foundation, which I extended with data-dense grids, form conventions, and confirmation patterns. One grid model runs across Users, Cards, Transactions, and Audit Logs, so you learn it once. The foundation is covered in the <a href="/design-system" style="color: #7AA5FF;">design system</a> study.</p>
-          <img data-reveal="3" src="assets/c360-5.png" alt="Unified grid pattern across modules" style="display: block; width: 100%; height: auto; border: 1px solid #3A3F4B; border-radius: 10px;">
         </div>
         <p data-reveal="1" style="font-size: 18px; line-height: 1.6; font-weight: 600; color: #101828; margin: 36px 0 0; max-width: 60ch;">In a product where one wrong click moves real money, a clear structure is part of the safety.</p>
         <div data-footer="case" data-next="/cpq" data-next-title="CPQ: from 18 minutes to 10 per quote"></div>
