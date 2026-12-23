@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- Source for assets/*-thumb-hero.webp. Open with ?k=dws and capture at 880x400, 2x.
+     Share images (assets/og-*.jpg): add &og=Title and capture at 880x462, scale 1.36364.
      The selected frame stays inside x 160 to 720 so the Work page's narrower crop keeps it. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Thumbnail source</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@600;700;800&display=block" rel="stylesheet">
@@ -18,6 +19,8 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(rgb
 .row{display:flex;align-items:center;justify-content:space-between;border:1px solid #E2E4E9;border-radius:10px;padding:11px 16px;margin-top:10px}
 .row small{display:block;font:500 11px 'JetBrains Mono',monospace;color:#5B6577}.row strong{font-size:19px}
 .p{font-size:14px;font-weight:800;border-radius:99px;padding:5px 13px}
+.og{position:absolute;left:0;top:400px;width:880px;height:62px;z-index:9;box-sizing:border-box;padding:0 28px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-top:1px solid #E2E4E9;font-size:25px;font-weight:800;letter-spacing:-.02em}
+.og span{font-size:17px;font-weight:700;letter-spacing:0;color:#4A5565}
 </style></head><body><script>
 const A='/assets/';
 // crop(src, natural width, x, y, width of the crop) fills the frame it sits in
@@ -38,6 +41,10 @@ engage:['#FFD057',L('interests',crop('engage-interest-survey.png',1366,60,150,30
 banfield:['#9ADBE6',L('report',crop('banfield-reco-report.png',1540,40,300,540))+R('filter',crop('banfield-reco-home.png',1799,290,200,900))+main('banfield / nutrition',crop('banfield-reco-home.png',1799,300,945,1400))+cur(560,250,'vet','#0F5E78')],
 citi:['#B9DDF7',L('in progress','','wip')+R('in progress','','wip')+main('citi / design-system',w=>'<div style="position:absolute;inset:0;background:#83D3F3"></div>'+crop('citi-hero.png',1600,250,-94,1200)(w))+cur(372,62,'work in progress','#B45309')],
 academic:['#FFAAA0',L('fieldwork',crop('gea/gea-cover.png',1751,300,0,430))+R('affinity map',crop('gea/gea-affinity-themes.png',899,0,60,390))+main('indiana-university / hci',w=>`<div style="position:absolute;inset:0;background:#FFF1EE"></div>${phone('A15_copy.png',18)}<div style="position:absolute;left:182px;top:26px;width:148px;height:300px;overflow:hidden">${crop('gea/gea-app-cycles.png',887,444,0,204)(148)}</div><div style="position:absolute;left:346px;top:26px;width:148px;height:300px;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #E2E4E9">${crop('studytable/st-main.png',1920,60,0,1400)(148)}</div>`)+cur(540,290,'3 projects','#990000')],
-ecocash:['#8FDDA8',L('field',crop('ecocash/4.jpeg',1599,200,0,580))+R('storyboard',crop('ecocash/Untitled.png',768,250,0,500))+main('eco-cash / quest',w=>`<div style="position:absolute;inset:0;background:#E9FAEE"></div>${phone('A15_copy.png',18)}${phone('A7.png',182)}${phone('Rewards.png',346)}`)+cur(560,270,'student','#0B6B3A')]};
+ecocash:['#8FDDA8',L('field',crop('ecocash/4.jpeg',1599,200,0,580))+R('storyboard',crop('ecocash/Untitled.png',768,250,0,500))+main('eco-cash / quest',w=>`<div style="position:absolute;inset:0;background:#E9FAEE"></div>${phone('A15_copy.png',18)}${phone('A7.png',182)}${phone('Rewards.png',346)}`)+cur(560,270,'student','#0B6B3A')],
+gea:['#A9C4F5',L('fieldwork',crop('gea/gea-cover.png',1751,300,0,430))+R('affinity map',crop('gea/gea-affinity-themes.png',899,0,60,390))+main('gea-spin / app',w=>'<div style="position:absolute;inset:0;background:#EEF3FF"></div>'+[['schedule.png',886,18],['schedule.png',886,244],['purchase.png',837,12]].map((p,i)=>`<div style="position:absolute;left:${18+i*164}px;top:26px;width:148px;height:310px;overflow:hidden">${crop('gea/gea-app-'+p[0],p[1],p[2],0,200)(148)}</div>`).join(''))+cur(560,270,'student','#1D3F8F')],
+studytable:['#FFD057',L('mentors',crop('studytable/st-mentors.png',1920,130,260,620))+R('call',crop('studytable/st-call.png',1920,130,100,900))+main('studytable / compare-majors',crop('studytable/st-compare.png',1920,90,0,1640))+cur(330,300,'student','#101828')],
+work:['#DDE3EE',['dws','c360','cpq','ds','fs','engage'].map((k,i)=>fr(28+(i%3)*280,44+(i/3|0)*184,264,150,['dispute-workspace','360-control','cpq','design-system','food-safety','engage'][i],crop(k+'-thumb-hero.webp',1760,176,0,1408),i?'':'sel')).join('')+cur(238,132,'start here','#101828')]};
 const t=T[new URLSearchParams(location.search).get('k')||'dws'];document.body.style.backgroundColor=t[0];document.body.insertAdjacentHTML('beforeend',t[1]);
+const og=new URLSearchParams(location.search).get('og');if(og){document.body.style.height='462px';const d=document.createElement('div');d.className='og';d.textContent=og;d.insertAdjacentHTML('beforeend','<span>Abhikant Nirbhavane</span>');document.body.append(d)}
 </script></body></html>
