@@ -35,6 +35,7 @@
 <script defer src="/assets/leftnav.js"></script>
 <script defer src="/assets/connect.js"></script>
 <script defer src="/assets/avatar.js"></script>
+<script defer src="/assets/vinyl.js"></script>
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/open-pill.js"></script>
 <script defer src="/assets/chatbot.js?v=20260927a"></script>
@@ -97,6 +98,13 @@
 	      stroke-linecap: round;
 	      stroke-linejoin: round;
 	    }
+    .pf-brand { position: absolute; width: 216px; height: 150px; }
+    .pf-brand::before { content: ""; position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); transform: rotate(var(--r)); background: #DDE1E8; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; } /* mark left on the canvas */
+    .pf-brand-fact { position: absolute; left: 0; right: 0; top: calc(var(--t) + var(--h) / 2); transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 16px; font-weight: 700; line-height: 1.1; color: #1F2937; }
+    .pf-brand-cap { position: absolute; left: -4px; right: -4px; top: 113px; text-align: center; font-size: 15px; line-height: 18px; font-weight: 600; color: #4A5565; white-space: nowrap; pointer-events: none; }
+    .pf-brand-cap strong { display: block; font-size: 18px; line-height: 20px; font-weight: 800; color: #101828; }
+    .pf-brand .pf-sticker { cursor: grab; border-radius: 24px; text-decoration: none; }
+    .pf-brand .pf-sticker:focus-visible { outline: 3px solid #155DFC; outline-offset: 4px; }
     .pf-sticker { position: absolute; z-index: 3; perspective: 700px; }
     .pf-sticker:hover { animation-play-state: paused; }
     .pf-sticker:focus-visible { outline: 2px solid #155DFC; outline-offset: 8px; border-radius: 18px; }
@@ -269,26 +277,6 @@
 	    .pf-sticker--hci:focus-within .pf-hci-logo {
 	      transform: translateY(-2px) rotate(-8deg) scale(1.08);
 	      box-shadow: 0 8px 18px rgba(153,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.98);
-	    }
-	    .pf-sticker--fiserv .pf-word-sticker { background: linear-gradient(145deg,#FF7A1A 0%,#E85A00 100%); border-radius: 18px 20px 16px 22px; color: #fff; }
-	    .pf-sticker--citi .pf-word-sticker { background: linear-gradient(145deg,#1E73C8 0%,#0A4C8A 100%); border-radius: 20px 16px 22px 18px; color: #fff; }
-	    .pf-sticker--desjardins .pf-word-sticker { background: linear-gradient(145deg,#0FA05F 0%,#006B3C 100%); border-radius: 16px 22px 18px 20px; color: #fff; }
-	    .pf-sticker--banfield .pf-word-sticker { background: linear-gradient(145deg,#1A7DB8 0%,#0A5282 100%); border-radius: 22px 16px 20px 18px; color: #fff; }
-	    .pf-sticker--fiserv .pf-word-sticker::before, .pf-sticker--citi .pf-word-sticker::before, .pf-sticker--desjardins .pf-word-sticker::before, .pf-sticker--banfield .pf-word-sticker::before { left: 46%; top: -13px; transform: translateX(-50%) rotate(-5deg); }
-	    .pf-sticker--citi .pf-logo-mark, .pf-sticker--banfield .pf-logo-mark, .pf-sticker--desjardins .pf-logo-mark, .pf-sticker--fiserv .pf-logo-mark { max-width: 22px; max-height: 22px; }
-	    .pf-sticker--target .pf-word-sticker {
-	      background: linear-gradient(145deg,#E5231B 0%,#CC0000 100%);
-	      border-radius: 18px 20px 16px 22px;
-	      color: #FFFFFF;
-	    }
-	    .pf-sticker--target .pf-word-sticker::before {
-	      left: 46%;
-	      top: -13px;
-	      transform: translateX(-50%) rotate(-5deg);
-	    }
-	    .pf-sticker--target .pf-logo-mark {
-	      max-width: 19px;
-	      max-height: 19px;
 	    }
 	    .pf-sticker--human .pf-word-sticker {
 	      background: linear-gradient(145deg,#F7FAFC 0%,#EAF0F7 100%);
@@ -658,8 +646,34 @@
         </div>
       </div>
 
+	      <!-- brand vinyl: peel one off to read the note underneath. assets/vinyl.js draws the peel -->
+	      <div class="pf-brand" style="left: 324px; top: 138px; --m: url('/assets/vinyl-fiserv.webp'); --w: 108px; --h: 108px; --l: 54px; --t: 4px; --r: -5deg;">
+	        <span class="pf-brand-fact" aria-hidden="true">33% fewer task steps</span>
+	        <a class="pf-sticker" href="/dispute-workspace" draggable="false" aria-label="Fiserv. Senior UX, 2023 to 2026. 33% fewer task steps. Opens Disputes Workspace." style="left: 54px; top: 4px;"><span class="pf-slap" style="display: block; --d: 1.10s;"><pf-vinyl data-edge="25 127"><img src="assets/vinyl-fiserv.webp" width="108" height="108" alt=""></pf-vinyl></span></a>
+	        <span class="pf-brand-cap" aria-hidden="true"><strong>Fiserv</strong>Senior UX, 2023 to 2026</span>
+	      </div>
+	      <div class="pf-brand" style="left: 548px; top: 138px; --m: url('/assets/vinyl-target.webp'); --w: 108px; --h: 108px; --l: 54px; --t: 4px; --r: 4deg;">
+	        <span class="pf-brand-fact" aria-hidden="true">Zero UX defects after launch</span>
+	        <a class="pf-sticker" href="/dispute-workspace" draggable="false" aria-label="Target. Disputes Workspace launch. Zero UX defects after launch. Opens Disputes Workspace." style="left: 54px; top: 4px;"><span class="pf-slap" style="display: block; --d: 1.19s;"><pf-vinyl data-edge="25 127"><img src="assets/vinyl-target.webp" width="108" height="108" alt=""></pf-vinyl></span></a>
+	        <span class="pf-brand-cap" aria-hidden="true"><strong>Target</strong>Disputes Workspace launch</span>
+	      </div>
+	      <div class="pf-brand" style="left: 772px; top: 138px; --m: url('/assets/vinyl-desjardins.webp'); --w: 98px; --h: 110px; --l: 59px; --t: 2px; --r: -3deg;">
+	        <span class="pf-brand-fact" aria-hidden="true">Phase 1 shipped early</span>
+	        <a class="pf-sticker" href="/360-control" draggable="false" aria-label="Desjardins. 360 Control rewrite. Phase 1 shipped early. Opens 360 Control." style="left: 59px; top: 2px;"><span class="pf-slap" style="display: block; --d: 1.28s;"><pf-vinyl data-edge="22 124"><img src="assets/vinyl-desjardins.webp" width="98" height="110" alt=""></pf-vinyl></span></a>
+	        <span class="pf-brand-cap" aria-hidden="true"><strong>Desjardins</strong>360 Control rewrite</span>
+	      </div>
+	      <div class="pf-brand" style="left: 996px; top: 138px; --m: url('/assets/vinyl-citi.webp'); --w: 166px; --h: 104px; --l: 25px; --t: 8px; --r: 3deg;">
+	        <span class="pf-brand-fact" aria-hidden="true">In progress. More soon.</span>
+	        <a class="pf-sticker" href="/work" draggable="false" aria-label="Citi. Design system, via Hexaware. In progress. More soon. Opens all work." style="left: 25px; top: 8px;"><span class="pf-slap" style="display: block; --d: 1.37s;"><pf-vinyl data-edge="14 158"><img src="assets/vinyl-citi.webp" width="166" height="104" alt=""></pf-vinyl></span></a>
+	        <span class="pf-brand-cap" aria-hidden="true"><strong>Citi</strong>Design system, via Hexaware</span>
+	      </div>
+	      <div class="pf-brand" style="left: 1220px; top: 138px; --m: url('/assets/vinyl-banfield.webp'); --w: 109px; --h: 110px; --l: 53px; --t: 2px; --r: -4deg;">
+	        <span class="pf-brand-fact" aria-hidden="true">Web and iOS for vet teams</span>
+	        <a class="pf-sticker" href="/banfield" draggable="false" aria-label="Banfield. Clinical tools, via Photon. Web and iOS for vet teams. Opens the Banfield case study." style="left: 53px; top: 2px;"><span class="pf-slap" style="display: block; --d: 1.46s;"><pf-vinyl data-edge="21 132"><img src="assets/vinyl-banfield.webp" width="109" height="110" alt=""></pf-vinyl></span></a>
+	        <span class="pf-brand-cap" aria-hidden="true"><strong>Banfield</strong>Clinical tools, via Photon</span>
+	      </div>
 	      <!-- ============ FLOATING STICKERS (quiet paper proof layer) ============ -->
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="tangle" aria-label="Sticker: Complicated work made clear. Eight years of enterprise UX." style="left: 300px; top: 150px; animation: stickerFloatA 7.5s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="tangle" aria-label="Sticker: Complicated work made clear. Eight years of enterprise UX." style="left: 2100px; top: 176px; animation: stickerFloatA 7.5s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.10s; --r: -5deg; --z: 6; background: #fff; border-radius: 14px; padding: 7px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #155DFC; border-radius: 9px; padding: 14px 18px; text-align: center;">
 	            <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 27px; color: #fff; line-height: 0.95; letter-spacing: -0.5px;">complicated<br>work</div>
@@ -673,7 +687,7 @@
 	      <div class="pf-sticker pf-sticker--parked" role="button" tabindex="0" aria-label="Sticker: Fintech. Disputes, cards, and quoting in regulated workflows." style="left: 1356px; top: 790px; animation: stickerFloatB 7s ease-in-out infinite;">
 	        <div class="pf-word-sticker" style="--r: 5deg; --z: 4; --accent: #0F766E; --ink: #fff;"><span class="pf-sticker-more">regulated financial workflows</span><strong>Fintech</strong><span>disputes, cards, quoting</span></div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="blocks" aria-label="Sticker: Systems first. Scale, roles, and compliance." style="left: 1275px; top: 155px; animation: stickerFloatC 7.2s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="blocks" aria-label="Sticker: Systems first. Scale, roles, and compliance." style="left: 2578px; top: 1640px; animation: stickerFloatC 7.2s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.42s; --r: 5deg; --z: 5; width: 150px; height: 132px; filter: drop-shadow(0 10px 18px rgba(21,23,28,0.28));">
 	          <div style="position: absolute; left: 19px; top: 62px; width: 102px; height: 55px; background: #fff; border-radius: 10px; transform: rotate(-4deg);"></div>
 	          <div style="position: absolute; left: 11px; top: 41px; width: 118px; height: 60px; background: #FFC931; border: 4px solid #fff; border-radius: 10px; transform: rotate(2deg); box-sizing: border-box;"></div>
@@ -682,7 +696,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="loop" aria-label="Sticker: Human in the loop. AI that explains itself." style="left: 296px; top: 968px; animation: stickerFloatA 7.8s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="loop" aria-label="Sticker: Human in the loop. AI that explains itself." style="left: 2652px; top: 935px; animation: stickerFloatA 7.8s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.50s; --r: 8deg; --z: 4; width: 128px; height: 128px; background: #fff; border-radius: 50%; box-shadow: 0 10px 22px rgba(21,23,28,0.22); display: flex; align-items: center; justify-content: center;">
 	          <div style="width: 110px; height: 110px; border-radius: 50%; background: #155DFC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;">
 	            <div style="font-size: 26px; color: #fff; line-height: 1;">↻</div>
@@ -690,10 +704,10 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hint" role="button" tabindex="0" aria-label="Hint: you have edit access on this canvas. Move the stickers, pan around, click a card to open the work." style="left: 440px; top: 975px; animation: stickerFloatA 7.4s ease-in-out infinite;">
-        <div class="pf-word-sticker" style="--r: -3deg; --z: 7;"><span class="pf-sticker-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M11 15V7.5a2 2 0 0 1 4 0V13m0-.5V6a2 2 0 0 1 4 0v7m0-1.5V9a2 2 0 0 1 4 0v8c0 4.4-3 8-8 8-3.3 0-5.4-1.6-7-4.5l-2.2-4a2 2 0 0 1 3.2-2.3L11 17" stroke-width="2"/></svg></span><span><strong>You have edit access</strong><span>Move the stickers, pan around, click a card to open it</span></span></div>
+	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hint" role="button" tabindex="0" aria-label="Hint: you have edit access on this canvas. Peel the stickers, pan around, click a card to open the work." style="left: 556px; top: 975px; animation: stickerFloatA 7.4s ease-in-out infinite;">
+        <div class="pf-word-sticker" style="--r: -3deg; --z: 7;"><span class="pf-sticker-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M11 15V7.5a2 2 0 0 1 4 0V13m0-.5V6a2 2 0 0 1 4 0v7m0-1.5V9a2 2 0 0 1 4 0v8c0 4.4-3 8-8 8-3.3 0-5.4-1.6-7-4.5l-2.2-4a2 2 0 0 1 3.2-2.3L11 17" stroke-width="2"/></svg></span><span><strong>You have edit access</strong><span>Peel the stickers, pan around, click a card to open it</span></span></div>
       </div>
-      <div class="pf-sticker" role="button" tabindex="0" data-look="headset" aria-label="Sticker: AI you can audit. Confidence, reasoning, override." style="left: 1050px; top: 195px; animation: stickerFloatB 7s ease-in-out infinite;">
+      <div class="pf-sticker" role="button" tabindex="0" data-look="headset" aria-label="Sticker: AI you can audit. Confidence, reasoning, override." style="left: 2590px; top: 1225px; animation: stickerFloatB 7s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.34s; --r: -7deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 12px 14px; width: 180px; box-sizing: border-box;">
 	            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -710,21 +724,6 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--fiserv" role="button" tabindex="0" aria-label="Sticker: Fiserv. Disputes Workspace and 360 Control." style="left: 2100px; top: 205px; animation: stickerFloatC 6.6s ease-in-out infinite;">
-	        <div class="pf-word-sticker pf-slap" style="--r: -5deg; --z: 5; --d: 1.24s;"><span class="pf-sticker-more">Disputes Workspace, 360 Control</span><span class="pf-logo-disc"><img class="pf-logo-mark" src="assets/logo-fiserv.png" alt=""></span><span><strong>Fiserv</strong><span>disputes, cards</span></span></div>
-	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--citi" role="button" tabindex="0" aria-label="Sticker: Citi. A design system AI can use, in progress." style="left: 3620px; top: 40px; animation: stickerFloatB 6.9s ease-in-out infinite;">
-	        <div class="pf-word-sticker pf-slap" style="--r: 3deg; --z: 5; --d: 1.1s;"><span class="pf-sticker-more">a design system AI can use</span><span class="pf-logo-disc"><img class="pf-logo-mark" src="assets/Citi_Logo.png" alt=""></span><span><strong>Citi</strong><span>in progress</span></span></div>
-	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--desjardins" role="button" tabindex="0" aria-label="Sticker: Desjardins. 360 Control, shipped." style="left: 3620px; top: 560px; animation: stickerFloatA 7.4s ease-in-out infinite;">
-	        <div class="pf-word-sticker pf-slap" style="--r: -4deg; --z: 5; --d: 1.48s;"><span class="pf-sticker-more">360 Control, shipped</span><span class="pf-logo-disc"><img class="pf-logo-mark" src="assets/logo-desjardins-mark.png" alt=""></span><span><strong>Desjardins</strong><span>card controls</span></span></div>
-	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--banfield" role="button" tabindex="0" aria-label="Sticker: Banfield. Clinical workflows, less friction for care teams." style="left: 2670px; top: 3230px; animation: stickerFloatA 7.2s ease-in-out infinite;">
-	        <div class="pf-word-sticker pf-slap" style="--r: 4deg; --z: 5; --d: 1.36s;"><span class="pf-sticker-more">clinical workflows</span><span class="pf-logo-disc"><img class="pf-logo-mark" src="assets/BanfieldPetLogo.png" alt=""></span><span><strong>Banfield</strong><span>pet hospital</span></span></div>
-	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--target" role="button" tabindex="0" aria-label="Sticker: Target. A Disputes Workspace client, converted onto DWS in 2025." style="left: 2360px; top: 205px; animation: stickerFloatC 6.4s ease-in-out infinite;">
-	        <div class="pf-word-sticker pf-slap" style="--r: -8deg; --z: 5; --d: 1.46s;"><span class="pf-sticker-more">converted onto Disputes Workspace</span><span class="pf-logo-disc"><img class="pf-logo-mark" src="assets/Target_logo.png" alt=""></span><span><strong>Target</strong><span>DWS client</span></span></div>
-	      </div>
 	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Components. 45 plus shipped, WCAG AA." style="left: 2200px; top: 1480px; animation: stickerFloatC 6.8s ease-in-out infinite;">
 	        <div class="pf-pack" style="--r: -6deg; --z: 4; background: #fff; border-radius: 12px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="border: 2px dashed #9747FF; border-radius: 7px; padding: 10px 14px; background: #F8F5FF; display: flex; align-items: center; gap: 10px;">
@@ -736,7 +735,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="lens" aria-label="Sticker: Edge case hunter. No surprises." style="left: 920px; top: 965px; animation: stickerFloatB 7.4s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="lens" aria-label="Sticker: Edge case hunter. No surprises." style="left: 1402px; top: 858px; animation: stickerFloatB 7.4s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.58s; --r: -8deg; --z: 4; width: 136px; height: 136px; background: #fff; border-radius: 50%; box-shadow: 0 10px 22px rgba(21,23,28,0.22); display: flex; align-items: center; justify-content: center;">
 	          <div style="width: 116px; height: 116px; border-radius: 50%; background: #FFC931; border: 2px dashed rgba(0,0,0,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box;">
 	            <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 16px; color: #15171C; line-height: 1.05;">edge case<br>hunter</div>
@@ -744,7 +743,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="shades" aria-label="Sticker: Design in code. Prototypes built in VS Code with Claude Code, a design system with do's and don'ts that AI agents follow, and design changes proposed as pull requests." style="left: 820px; top: 165px; animation: stickerFloatB 7.6s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="shades" aria-label="Sticker: Design in code. Prototypes built in VS Code with Claude Code, a design system with do's and don'ts that AI agents follow, and design changes proposed as pull requests." style="left: 2572px; top: 1870px; animation: stickerFloatB 7.6s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.26s; --r: 4deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 10px 12px 12px; width: 188px; box-sizing: border-box;">
 	            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 9px;">
@@ -763,7 +762,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hci" role="button" tabindex="0" data-look="cap" aria-label="Sticker: MS in HCI, Indiana University. Research, prototypes, fieldwork." style="left: 545px; top: 185px; animation: stickerFloatC 7s ease-in-out infinite;">
+	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hci" role="button" tabindex="0" data-look="cap" aria-label="Sticker: MS in HCI, Indiana University. Research, prototypes, fieldwork." style="left: 292px; top: 972px; animation: stickerFloatC 7s ease-in-out infinite;">
 	        <div class="pf-word-sticker pf-slap" style="--d: 1.18s; --r: -4deg; --z: 4;"><span class="pf-sticker-more">research, prototypes, fieldwork</span><span class="pf-hci-logo" aria-hidden="true"><img src="assets/IU_Logo.svg" alt=""></span><span><strong>MS in HCI</strong><span>Indiana University</span></span></div>
 	      </div>
 	      <!-- ============ macOS WRITING FOLDER ============ -->
@@ -875,7 +874,7 @@
           </div>
           <div style="padding: 28px 32px;">
             <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">360 Control: rebuilding an issuer console from the IA up</h3>
-            <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">A ground-up redesign of the admin console banks use to run commercial card programs: design system first, deliberately no AI, shipped for a major Canadian bank on a contractual deadline.</p>
+            <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">A ground-up redesign of the admin console banks use to run commercial card programs: design system first, deliberately no AI, shipped for Desjardins on a contractual deadline.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
@@ -1162,6 +1161,7 @@
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">ABHIKANT NIRBHAVANE · SENIOR UX DESIGNER</div>
         <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; color: #101828;">I design for complicated work in enterprise products and AI interfaces.</h1>
         <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 22px;">I bring order to software where the rules are complicated and mistakes are expensive. At Fiserv I unified four legacy dispute tools and built an AI intake pilot that shows its reasoning, so the person reviewing it can always overrule it. I also design with AI. I prototype with Claude Code in VS Code, and our design system gives AI agents do's and don'ts to follow.</p>
+        <p style="font-size: 14.5px; line-height: 1.6; font-weight: 700; color: #101828; margin: 0 0 22px;">Designed for Fiserv, Citi and Banfield, with launches for Target and Desjardins.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <a href="#m-work" style="display: inline-flex; align-items: center; min-height: 44px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 700; padding: 0 20px; border-radius: 7px; text-decoration: none;">View work</a>
           <a href="/about" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; border: 1px solid #155DFC; background: #fff; color: #155DFC; font-size: 13px; font-weight: 700; padding: 0 20px; border-radius: 7px; text-decoration: none;">About</a>
@@ -2033,7 +2033,7 @@ class Component extends DCLogic {
         });
       }, 2400));
     }
-    document.querySelectorAll(".pf-sticker").forEach((s) => {
+    document.querySelectorAll(".pf-sticker:not(a)").forEach((s) => {
       s.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -2245,7 +2245,7 @@ class Component extends DCLogic {
             el.setAttribute('aria-expanded', open ? 'true' : 'false');
             moved = 0; this.scheduleSpy(); return;
           }
-          if (el.classList.contains("pf-sticker")) { // tap on a sticker → wiggle, no nav
+          if (el.classList.contains("pf-sticker") && !clickTarget) { // tap on a sticker → wiggle, no nav
             el.classList.add("is-wiggling");
             setTimeout(() => el.classList.remove("is-wiggling"), 600);
             moved = 0; clickTarget = null; this.scheduleSpy(); return;
@@ -2302,6 +2302,7 @@ class Component extends DCLogic {
     // Always cancel the synthetic click because pointerup handles navigation.
     vp.addEventListener("click", (e) => {
       if (e.target.closest && e.target.closest("pf-avatar")) return;
+      if (e.detail === 0) return; // Enter on a focused link or button, not a mouse click
       e.stopPropagation();
       e.preventDefault();
     }, true);
