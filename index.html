@@ -34,6 +34,7 @@
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
 <script defer src="/assets/connect.js"></script>
+<script defer src="/assets/avatar.js"></script>
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/open-pill.js"></script>
 <script defer src="/assets/chatbot.js?v=20260927a"></script>
@@ -96,31 +97,6 @@
 	      stroke-linecap: round;
 	      stroke-linejoin: round;
 	    }
-    /* hero product loop: four real Disputes Workspace screens, 3s each, pausable */
-    .hero-loop { position: relative; }
-    .hero-loop > a { display: block; overflow: hidden; border: 1px solid #D5D8DF; border-radius: 12px; background: #fff; color: #101828; text-decoration: none; box-shadow: 0 18px 44px rgba(16,24,40,0.16); }
-    .hero-loop > a:focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
-    .hero-loop-screens { position: relative; aspect-ratio: 4 / 3; border-bottom: 1px solid #ECEDF1; }
-    .hero-loop-screens img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: heroLoopScreen 12s linear infinite both; animation-delay: calc(var(--i) * 3s - 12s); }
-    .hero-loop-screens img:first-child { opacity: 1; }
-    .hero-loop-steps { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 8px; padding: 12px 16px 0; font: 600 13px/1.3 'JetBrains Mono', monospace; color: #5B6577; }
-    .hero-loop-steps span { padding-bottom: 5px; border-bottom: 2px solid transparent; animation: heroLoopStep 12s linear infinite both; animation-delay: calc(var(--i) * 3s - 12s); }
-    .hero-loop-cap { display: grid; gap: 4px; padding: 12px 16px 16px; font-size: 15px; line-height: 1.45; color: #4A5565; }
-    .hero-loop-cap strong { font-size: 20px; letter-spacing: -0.02em; color: #101828; }
-    .hero-loop-cap b { color: #155DFC; }
-    .hero-loop-pause { position: absolute; left: 8px; top: 0; margin-top: calc(75% - 52px); width: 44px; height: 44px; cursor: pointer; }
-    .hero-loop-pause input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-    .hero-loop-pause i { position: absolute; inset: 4px; border-radius: 50%; background: rgba(21,23,28,0.82); pointer-events: none; }
-    .hero-loop-pause i::before { content: ""; position: absolute; left: 13px; top: 12px; width: 10px; height: 12px; box-sizing: border-box; border: solid #fff; border-width: 0 3px; }
-    .hero-loop-pause input:checked + i::before { left: 14px; width: 0; border-width: 6px 0 6px 11px; border-color: transparent transparent transparent #fff; }
-    .hero-loop-pause input:focus-visible + i { outline: 3px solid #155DFC; outline-offset: 2px; }
-    .hero-loop:has(input:checked) :is(img, span) { animation-play-state: paused; }
-    @keyframes heroLoopScreen { 0% { opacity: 0; } 3%, 25% { opacity: 1; } 28%, 100% { opacity: 0; } }
-    @keyframes heroLoopStep { 0%, 24.9% { color: #155DFC; border-color: #155DFC; } 25%, 100% { color: #5B6577; border-color: transparent; } }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-loop :is(img, span) { animation: none !important; }
-      .hero-loop-pause { display: none; }
-    }
     .pf-sticker { position: absolute; z-index: 3; perspective: 700px; }
     .pf-sticker:hover { animation-play-state: paused; }
     .pf-sticker:focus-visible { outline: 2px solid #155DFC; outline-offset: 8px; border-radius: 18px; }
@@ -664,7 +640,6 @@
 	          <div style="position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 32px; align-items: center;">
             <div>
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
-                <img src="assets/memoji-anim.gif" alt="" width="52" height="52" style="display: block; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #EEF3FF; border: 1px solid rgba(21,93,252,0.18);">
                 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5; letter-spacing: 0.1em; color: #155DFC;">ABHIKANT NIRBHAVANE<br>SENIOR UX DESIGNER</div>
               </div>
               <h1 aria-label="I design for complicated work in enterprise products, AI interfaces, workflow tools, and design systems." style="font-size: 46px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: pretty; color: #101828;">I design for<br>complicated work in<br><span id="hero-cycle-box" style="display: inline-block; text-align: left; vertical-align: bottom;"><span id="hero-cycle" aria-hidden="true" style="display: inline-block; color: #155DFC; border-bottom: 3px solid rgba(21,93,252,0.5); line-height: 1.05;">enterprise products</span></span></h1>
@@ -677,25 +652,13 @@
                 <span class="pf-chip" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Prototyping in code</span>
               </div>
             </div>
-            <div class="hero-loop">
-              <a href="/dispute-workspace" aria-label="Open the Disputes Workspace case study">
-                <div class="hero-loop-screens">
-                  <img src="assets/hero-loop-1.webp" alt="Disputes Workspace home with pended cases and the case queue" width="960" height="720" style="--i: 0;">
-                  <img src="assets/hero-loop-2.webp" alt="Case intake form" width="960" height="720" style="--i: 1;">
-                  <img src="assets/hero-loop-3.webp" alt="A dispute case with transactions and case actions" width="960" height="720" style="--i: 2;">
-                  <img src="assets/hero-loop-4.webp" alt="Processing a chargeback on a transaction" width="960" height="720" style="--i: 3;">
-                </div>
-                <div class="hero-loop-steps" aria-hidden="true"><span style="--i: 0;">Queue</span><span style="--i: 1;">Intake</span><span style="--i: 2;">Case review</span><span style="--i: 3;">Chargeback</span></div>
-                <div class="hero-loop-cap"><strong>Disputes Workspace</strong><span>Four legacy tools, one workspace. Task steps down 33%.</span><b>Open case study →</b></div>
-              </a>
-              <label class="hero-loop-pause"><input type="checkbox" aria-label="Pause the screen loop"><i aria-hidden="true"></i></label>
-            </div>
+            <pf-avatar></pf-avatar>
           </div>
         </div>
       </div>
 
 	      <!-- ============ FLOATING STICKERS (quiet paper proof layer) ============ -->
-	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Complicated work made clear. Eight years of enterprise UX." style="left: 300px; top: 150px; animation: stickerFloatA 7.5s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="tangle" aria-label="Sticker: Complicated work made clear. Eight years of enterprise UX." style="left: 300px; top: 150px; animation: stickerFloatA 7.5s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.10s; --r: -5deg; --z: 6; background: #fff; border-radius: 14px; padding: 7px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #155DFC; border-radius: 9px; padding: 14px 18px; text-align: center;">
 	            <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 27px; color: #fff; line-height: 0.95; letter-spacing: -0.5px;">complicated<br>work</div>
@@ -709,7 +672,7 @@
 	      <div class="pf-sticker pf-sticker--parked" role="button" tabindex="0" aria-label="Sticker: Fintech. Disputes, cards, and quoting in regulated workflows." style="left: 1356px; top: 790px; animation: stickerFloatB 7s ease-in-out infinite;">
 	        <div class="pf-word-sticker" style="--r: 5deg; --z: 4; --accent: #0F766E; --ink: #fff;"><span class="pf-sticker-more">regulated financial workflows</span><strong>Fintech</strong><span>disputes, cards, quoting</span></div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Systems first. Scale, roles, and compliance." style="left: 1275px; top: 155px; animation: stickerFloatC 7.2s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="blocks" aria-label="Sticker: Systems first. Scale, roles, and compliance." style="left: 1275px; top: 155px; animation: stickerFloatC 7.2s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.42s; --r: 5deg; --z: 5; width: 150px; height: 132px; filter: drop-shadow(0 10px 18px rgba(21,23,28,0.28));">
 	          <div style="position: absolute; left: 19px; top: 62px; width: 102px; height: 55px; background: #fff; border-radius: 10px; transform: rotate(-4deg);"></div>
 	          <div style="position: absolute; left: 11px; top: 41px; width: 118px; height: 60px; background: #FFC931; border: 4px solid #fff; border-radius: 10px; transform: rotate(2deg); box-sizing: border-box;"></div>
@@ -718,7 +681,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Human in the loop. AI that explains itself." style="left: 296px; top: 968px; animation: stickerFloatA 7.8s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="loop" aria-label="Sticker: Human in the loop. AI that explains itself." style="left: 296px; top: 968px; animation: stickerFloatA 7.8s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.50s; --r: 8deg; --z: 4; width: 128px; height: 128px; background: #fff; border-radius: 50%; box-shadow: 0 10px 22px rgba(21,23,28,0.22); display: flex; align-items: center; justify-content: center;">
 	          <div style="width: 110px; height: 110px; border-radius: 50%; background: #155DFC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;">
 	            <div style="font-size: 26px; color: #fff; line-height: 1;">↻</div>
@@ -729,7 +692,7 @@
 	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hint" role="button" tabindex="0" aria-label="Hint: you have edit access on this canvas. Move the stickers, pan around, click a card to open the work." style="left: 440px; top: 975px; animation: stickerFloatA 7.4s ease-in-out infinite;">
         <div class="pf-word-sticker" style="--r: -3deg; --z: 7;"><span class="pf-sticker-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M11 15V7.5a2 2 0 0 1 4 0V13m0-.5V6a2 2 0 0 1 4 0v7m0-1.5V9a2 2 0 0 1 4 0v8c0 4.4-3 8-8 8-3.3 0-5.4-1.6-7-4.5l-2.2-4a2 2 0 0 1 3.2-2.3L11 17" stroke-width="2"/></svg></span><span><strong>You have edit access</strong><span>Move the stickers, pan around, click a card to open it</span></span></div>
       </div>
-      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: AI you can audit. Confidence, reasoning, override." style="left: 1050px; top: 195px; animation: stickerFloatB 7s ease-in-out infinite;">
+      <div class="pf-sticker" role="button" tabindex="0" data-look="headset" aria-label="Sticker: AI you can audit. Confidence, reasoning, override." style="left: 1050px; top: 195px; animation: stickerFloatB 7s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.34s; --r: -7deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 12px 14px; width: 180px; box-sizing: border-box;">
 	            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -772,7 +735,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Edge case hunter. No surprises." style="left: 920px; top: 965px; animation: stickerFloatB 7.4s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="lens" aria-label="Sticker: Edge case hunter. No surprises." style="left: 920px; top: 965px; animation: stickerFloatB 7.4s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.58s; --r: -8deg; --z: 4; width: 136px; height: 136px; background: #fff; border-radius: 50%; box-shadow: 0 10px 22px rgba(21,23,28,0.22); display: flex; align-items: center; justify-content: center;">
 	          <div style="width: 116px; height: 116px; border-radius: 50%; background: #FFC931; border: 2px dashed rgba(0,0,0,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-sizing: border-box;">
 	            <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 16px; color: #15171C; line-height: 1.05;">edge case<br>hunter</div>
@@ -780,7 +743,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Design in code. Prototypes built in VS Code with Claude Code, a design system with do's and don'ts that AI agents follow, and design changes proposed as pull requests." style="left: 820px; top: 165px; animation: stickerFloatB 7.6s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="shades" aria-label="Sticker: Design in code. Prototypes built in VS Code with Claude Code, a design system with do's and don'ts that AI agents follow, and design changes proposed as pull requests." style="left: 820px; top: 165px; animation: stickerFloatB 7.6s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.26s; --r: 4deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 10px 12px 12px; width: 188px; box-sizing: border-box;">
 	            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 9px;">
@@ -799,11 +762,11 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hci" role="button" tabindex="0" aria-label="Sticker: MS in HCI, Indiana University. Research, prototypes, fieldwork." style="left: 545px; top: 185px; animation: stickerFloatC 7s ease-in-out infinite;">
+	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hci" role="button" tabindex="0" data-look="cap" aria-label="Sticker: MS in HCI, Indiana University. Research, prototypes, fieldwork." style="left: 545px; top: 185px; animation: stickerFloatC 7s ease-in-out infinite;">
 	        <div class="pf-word-sticker pf-slap" style="--d: 1.18s; --r: -4deg; --z: 4;"><span class="pf-sticker-more">research, prototypes, fieldwork</span><span class="pf-hci-logo" aria-hidden="true"><img src="assets/IU_Logo.svg" alt=""></span><span><strong>MS in HCI</strong><span>Indiana University</span></span></div>
 	      </div>
 	      <!-- ============ macOS WRITING FOLDER ============ -->
-	      <div class="pf-folder-sticker pf-writing-paper pf-sticker" id="pf-writing-folder"
+	      <div class="pf-folder-sticker pf-writing-paper pf-sticker" data-look="pencil" id="pf-writing-folder"
 	           role="button" tabindex="0" aria-expanded="false"
 	           aria-label="Writing folder — click to browse Medium articles"
 	           style="left: 1055px; top: 985px; --r: -3deg; animation: stickerFloatB 7.5s ease-in-out infinite;">
@@ -1193,12 +1156,7 @@
       <div style="position: absolute; right: -20%; top: -20%; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(21,93,252,0.10), rgba(21,93,252,0) 70%); pointer-events: none; z-index: 0;"></div>
       <div style="position: relative; z-index: 2;">
         <div style="display: flex; justify-content: center; margin-bottom: 22px;">
-          <div style="position: relative; animation: heroBob 4s 1s ease-in-out infinite;">
-            <span style="position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid rgba(21,93,252,0.35); animation: heroRing 3s ease-in-out infinite;"></span>
-            <div style="width: 132px; height: 132px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #EEF3FF, #DCE7FF); border: 1px solid rgba(21,93,252,0.18); box-shadow: inset 0 1px 2px rgba(255,255,255,0.6), 0 20px 50px rgba(21,93,252,0.18);">
-              <img src="assets/memoji-anim.gif" alt="Abhikant Nirbhavane memoji" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center center;">
-            </div>
-          </div>
+          <pf-avatar mini></pf-avatar>
         </div>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">ABHIKANT NIRBHAVANE · SENIOR UX DESIGNER</div>
         <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; color: #101828;">I design for complicated work in enterprise products and AI interfaces.</h1>
@@ -2079,7 +2037,9 @@ class Component extends DCLogic {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           s.classList.add("is-wiggling");
-          this._showToast("Sticker selected. Drag it with the select tool.");
+          const avatar = vp.querySelector("pf-avatar");
+          if (s.dataset.look && avatar && avatar.wear) avatar.wear(s.dataset.look); // keyboard version of dropping it on the avatar
+          else this._showToast("Sticker selected. Drag it with the select tool.");
           setTimeout(() => s.classList.remove("is-wiggling"), 600);
         }
       });
@@ -2126,7 +2086,7 @@ class Component extends DCLogic {
           const ghost = document.createElement("div");
           ghost.className = "pf-ghost-cursor";
           ghost.setAttribute("aria-hidden", "true");
-          ghost.innerHTML = '<svg viewBox="0 0 26 30" fill="none"><path d="M5 3l15 12.5-6.8 1.2 3.9 8.2-3.6 1.7-3.9-8.2L5 23.5V3Z" fill="#101828" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="pf-ghost-ring"></span><span class="pf-ghost-tip">you can drag these · pan anywhere</span>';
+          ghost.innerHTML = '<svg viewBox="0 0 26 30" fill="none"><path d="M5 3l15 12.5-6.8 1.2 3.9 8.2-3.6 1.7-3.9-8.2L5 23.5V3Z" fill="#101828" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="pf-ghost-ring"></span><span class="pf-ghost-tip">drop stickers on the avatar · pan anywhere</span>';
           vp.appendChild(ghost);
           ghostEl = ghost;
           const ring = ghost.querySelector(".pf-ghost-ring");
@@ -2139,13 +2099,18 @@ class Component extends DCLogic {
           const ease = (t) => 1 - Math.pow(1 - t, 3);
           // one rAF loop drives everything; sticker position re-read live each
           // frame so zoom/pan changes can't desync the cursor from the sticker
-          const FLY = 700, HOLD = 650, DRAG = 1250;
+          const FLY = 700, HOLD = 650, DRAG = 1900;
           const L0 = st.offsetLeft, T0 = st.offsetTop;
-          const arc = (t) => { const a = Math.sin(Math.PI * t); return { dx: -84 * a, dy: -46 * a }; };
+          const avatar = vp.querySelector("pf-avatar");
+          const sr = st.getBoundingClientRect(), ar = avatar.getBoundingClientRect();
+          const toX = ar.left + ar.width / 2 - sr.left - sr.width / 2, toY = ar.top + 60 - sr.top;
+          const arc = (t) => { const a = Math.sin(Math.PI * t); return { dx: toX * a, dy: toY * a }; };
+          let worn = false;
+          st.style.zIndex = "60";
           let phase = "fly", t0 = performance.now(), pulsed = false;
           ghost.style.opacity = "1";
           const step = (now) => {
-            if (demoCancelled) { st.style.left = L0 + "px"; st.style.top = T0 + "px"; return; }
+            if (demoCancelled) { st.style.zIndex = ""; st.style.left = L0 + "px"; st.style.top = T0 + "px"; return; }
             const p = place();
             if (phase === "fly") {
               const t = Math.min(1, (now - t0) / FLY), e = ease(t);
@@ -2159,12 +2124,13 @@ class Component extends DCLogic {
             } else if (phase === "drag") {
               const t = Math.min(1, (now - t0) / DRAG);
               const { dx, dy } = arc(t);
+              if (t >= 0.5 && !worn) { worn = true; avatar.wear?.("cap"); }
               st.style.left = (L0 + dx / this.view.s) + "px";
               st.style.top = (T0 + dy / this.view.s) + "px";
               const q = place();
               setPos(q.x, q.y);
               if (t >= 1) {
-                pulse(); // release click
+                st.style.zIndex = ""; pulse(); // release click
                 st.classList.add("is-wiggling");
                 setTimeout(() => st.classList.remove("is-wiggling"), 600);
                 ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 250, fill: "forwards" })
@@ -2203,7 +2169,7 @@ class Component extends DCLogic {
     let clickTarget = null;
     let samples = []; // recent pan positions {t,x,y} for release velocity
     vp.addEventListener("pointerdown", (e) => {
-      if (e.target.closest && e.target.closest(".hero-loop-pause")) return; // a real control: leave its click alone
+      if (e.target.closest && e.target.closest("pf-avatar")) return; // a real control: leave its click alone
       e.preventDefault(); // stop native text-selection drag while panning/dragging cards & stickers
       this.grab();
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2261,7 +2227,12 @@ class Component extends DCLogic {
         if (this._dragEl) {
           const el = this._dragEl; this._dragEl = null;
           el.style.zIndex = "";
-          if (moved > 12) { moved = 0; clickTarget = null; this.scheduleSpy(); return; } // it was a move, don't navigate
+          if (moved > 12) { // it was a move, don't navigate
+            const avatar = vp.querySelector("pf-avatar");
+            // dropped on the avatar: it wears the sticker, and the sticker goes back to its spot
+            if (avatar && avatar.catch && avatar.catch(el.dataset.look, e.clientX, e.clientY)) { el.style.left = this._dragL + "px"; el.style.top = this._dragT + "px"; }
+            moved = 0; clickTarget = null; this.scheduleSpy(); return;
+          }
           if (el.id === 'pf-writing-folder') {
             if (clickTarget) { // card link inside folder → open Medium article
               const href = clickTarget.getAttribute("href");
@@ -2329,7 +2300,7 @@ class Component extends DCLogic {
     vp.addEventListener("pointercancel", endDrag);
     // Always cancel the synthetic click because pointerup handles navigation.
     vp.addEventListener("click", (e) => {
-      if (e.target.closest && e.target.closest(".hero-loop-pause")) return;
+      if (e.target.closest && e.target.closest("pf-avatar")) return;
       e.stopPropagation();
       e.preventDefault();
     }, true);
