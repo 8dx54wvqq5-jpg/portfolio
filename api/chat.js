@@ -121,8 +121,9 @@ module.exports = async function handler(req, res) {
         'Authorization': 'Bearer ' + apiKey,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        max_tokens: 520,
+        model: 'openai/gpt-oss-120b',
+        reasoning_effort: 'low',
+        max_tokens: 1000, // includes reasoning tokens
         messages: [{ role: 'system', content: system }, ...messages.slice(-10)],
       }),
     });
