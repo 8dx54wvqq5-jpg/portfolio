@@ -10,14 +10,14 @@
     [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
-<meta name="description" content="Disputes Workspace Design System: a 45+ component foundation built from scratch for Fiserv. WCAG 2.1 AA from day one, 65% faster design output.">
+<meta name="description" content="Disputes Workspace Design System: a 45+ component foundation built from scratch for Fiserv. How I got developers to choose it without a mandate.">
 <link rel="icon" type="image/png" href="/assets/favicon-memoji.png">
 <link rel="apple-touch-icon" href="/assets/favicon-memoji.png">
 <link rel="canonical" href="https://abhikant.com/design-system">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://abhikant.com/design-system">
 <meta property="og:title" content="Disputes Workspace Design System">
-<meta property="og:description" content="Building the foundation first: 45+ components, WCAG 2.1 AA, and a token layer that turned 20 years of fragmented UI into one system.">
+<meta property="og:description" content="Twenty years of screens, no designer, and developers who wrote their own CSS. How I built 45+ components they chose to use.">
 <meta property="og:image" content="https://abhikant.com/assets/og-ds.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -167,8 +167,8 @@
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 04 · FISERV · DESIGN SYSTEM</span>
               <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
             </div>
-            <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Disputes Workspace Design System: building the foundation first</h1>
-            <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">I replaced 20 years of fragmented UI with a shared, accessible system. More than 45 components now cover 12 core workflows across Fiserv's internal platform.</p>
+            <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Disputes Workspace Design System: 45+ components developers chose to use</h1>
+            <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Nobody had designed this platform in 20 years. I built the shared system it was missing, then had to get developers with long habits of their own to use it.</p>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
@@ -180,7 +180,7 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
-<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built each pattern from real roadmap work. Developers had no Storybook, so I annotated exact spacing and states in Figma, brought senior developers into naming, and won adoption by pull, not mandate.</span>
+<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built each pattern from real roadmap work. There was no Storybook then, so I annotated exact spacing and states in Figma, and I asked senior developers to help name things.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
@@ -240,16 +240,16 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
             <div data-reveal="1">
               <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">My role</h3>
-              <p style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0;">I was the UX designer. Before touching a single new screen, I needed to build the foundation the entire platform would run on. That meant auditing what existed, defining the system architecture, building components from scratch, and getting a team that had never worked with a designer to actually use it.</p>
+              <p style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0;">I was the only UX designer. I audited what existed, decided how the system would be organized, and built the components. Then I had to get a team that had never worked with a designer to use them.</p>
             </div>
             <div data-reveal="2">
-              <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">The impact</h3>
-              <p style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0;">65% faster design output. 40% faster development. WCAG 2.1 AA compliance from day one, across 12+ core workflows.</p>
+              <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">What changed</h3>
+              <p style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0;">Design output got 65% faster and development 40% faster, because both started from parts that already existed. Teams across Issuer Solutions picked the system up.</p>
             </div>
           </div>
           <div data-reveal="3" style="margin-top: 40px; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 10px; padding: 24px 28px;">
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">THE CORE INSIGHT</div>
-            <p style="font-size: 16.5px; line-height: 1.6; font-weight: 600; color: #101828; margin: 0;">A design system isn't a component library. It's a set of decisions made once, so you never have to make them again under deadline pressure.</p>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">HOW I THINK ABOUT IT</div>
+            <p style="font-size: 16.5px; line-height: 1.6; font-weight: 600; color: #101828; margin: 0;">I think of a design system as decisions you make once, so nobody has to make them again under a deadline.</p>
           </div>
         </div>
 
@@ -282,7 +282,7 @@
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">AI AND THIS SYSTEM</span>
           </div>
           <h2 data-reveal="1" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 24ch;">A design system that AI can read too</h2>
-          <p data-reveal="2" style="font-size: 16px; line-height: 1.7; color: #4A5565; margin: 0 0 40px; max-width: 64ch;">A design system used to have two audiences: designers and engineers. Now it has a third, the AI tools that generate screens from it. Before changing anything, I looked at how teams are actually using AI with their systems this year, then started restructuring the 360 Control Figma library, built on this same foundation, so an agent can read it directly instead of guessing from pixels.</p>
+          <p data-reveal="2" style="font-size: 16px; line-height: 1.7; color: #4A5565; margin: 0 0 40px; max-width: 64ch;">I used to design a system for designers and engineers. Now AI tools build screens from it too. So I looked at how other teams use AI with their systems this year, then started restructuring the 360 Control Figma library, which sits on this same foundation, so an agent can read it.</p>
 
           <div data-reveal="3" style="margin-bottom: 36px;">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 16px;">
@@ -290,7 +290,7 @@
               <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span>LIVE</span>
             </div>
             <div style="display: grid; gap: 16px;">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Components in code</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">The components live in code, documented in Storybook, alongside the Figma library designers work from.</p></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Components in code</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Components now live in code and are documented in Storybook, next to the Figma library designers work from.</p></div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Do's and don'ts for each one</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Each component has written do's and don'ts: when to use it and when not to. AI agents read those rules the same way a new designer reads the docs.</p></div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">In use today</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Engineers and the AI agents they work with build from this setup now.</p></div>
             </div>
@@ -300,30 +300,30 @@
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin: 0px 0 16px;">HOW TEAMS ARE USING AI WITH DESIGN SYSTEMS</div>
             <div style="display: grid; gap: 16px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Agents read the real library</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Figma's MCP server and Code Connect let tools like Claude Code and Cursor pull the actual components, variables, and code mappings. Generated code uses the system instead of imitating a screenshot of it.</p></div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Rules written for machines</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Teams keep markdown rules files and agent skills that spell out token names, component choices, and conventions. The agent follows them the way a new designer follows the docs.</p></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Rules written for machines</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Teams keep markdown rules files and agent skills that spell out token names, component choices, and conventions. The agent reads them before it builds.</p></div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Drift checks</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Agents compare design against code, flag hard-coded values where a token belongs, and suggest layer names that match the code components.</p></div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Decision models for generative UI</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Newer models like TypeSafe AI's Jev, in early access since September 2026, don't write text. They pick from a fixed set of typed options and return a calibrated confidence. The design system becomes the answer space: the model chooses which component or state fits, and it can only choose what the system allows.</p></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Decision models for generative UI</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Newer models like TypeSafe AI's Jev, in early access since September 2026, don't write text. They pick from a fixed set of typed options and return a calibrated confidence. The design system supplies the options, so the model can only choose a component or state that exists.</p></div>
             </div>
           </div>
 
           <div data-reveal="3" style="background: #F8FAFF; border: 1px solid #D6E4FF; border-radius: 12px; padding: 26px 30px; margin: 36px 0;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 10px;">WHY JEV CAUGHT MY ATTENTION</div>
-            <p style="font-size: 15px; line-height: 1.7; color: #101828; margin: 0 0 10px;">Jev's contract is one I've already designed for. On the Disputes GPT pilot, the AI filled a fixed set of fields, said how sure it was about each one, and a person confirmed. Jev turns that pattern into a kind of model. My bet: the teams that get generative UI right will be the ones whose design systems define the choices clearly enough for a model to pick from, and whose interfaces show that confidence to the person who has to decide.</p>
+            <p style="font-size: 15px; line-height: 1.7; color: #101828; margin: 0 0 10px;">I had already designed for something like this. On the Disputes GPT pilot, the AI filled a fixed set of fields, said how sure it was about each one, and a person confirmed. Jev works the same way. I think generative UI will go better for teams whose systems spell out the choices clearly, and who show the person deciding how sure the model is.</p>
             <p style="font-size: 13.5px; line-height: 1.6; color: #6A7282; margin: 0;">I haven&rsquo;t shipped anything with Jev yet. I&rsquo;m building a small live demo of it as a personal project, <a href="/ai-dispute-intake#s4-5" style="color: #155DFC; text-decoration-thickness: 1px; text-underline-offset: 2px;">coming soon to the AI Intake case study</a>.</p>
           </div>
 
           <div data-reveal="4">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin: 0px 0 16px;">IN PROGRESS ON 360 CONTROL</div>
             <div style="display: grid; gap: 16px;">
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Name things by meaning</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Components and layers get semantic names that say what they are for, not what they look like. A person sees a colored pill and gets it; an agent needs to be told it's a status.</p></div>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Write the why down</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Design decisions go into structured documentation an agent can parse. It's also the fix for my own learning below: I didn't document enough of the reasoning the first time.</p></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Name things by meaning</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Components and layers get names that say what they are for. A person sees a colored pill and gets it. An agent needs to be told it's a status.</p></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Write the why down</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">I'm writing design decisions into documentation an agent can parse. I didn't write enough of that down the first time.</p></div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #ECEDF1; padding-top: 16px;"><div style="flex: 0 0 170px; font-size: 14px; font-weight: 800; color: #101828;">Give tools a direct line</div><p style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">I'm evaluating Figma Dev Mode, the API, and MCP access so tools like Claude Code can read the system programmatically, instead of Figma being a human-only source of truth.</p></div>
             </div>
           </div>
 
           <div data-reveal="4" style="border-left: 2px solid #155DFC; padding: 4px 0 4px 20px; margin-top: 36px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 8px;">THE GAP I'M DESIGNING FOR</div>
-            <p style="font-size: 15px; line-height: 1.7; color: #101828; margin: 0;">AI tools often pick the right tokens and the right components, then assemble them the wrong way. They fall back to generic layouts and skip the system's composition rules. Correct parts don't add up to a correct screen, so this work documents how pieces combine, not only what each piece is.</p>
+            <p style="font-size: 15px; line-height: 1.7; color: #101828; margin: 0;">AI tools often pick the right tokens and the right components, then assemble them the wrong way. They fall back to generic layouts and skip the rules for how pieces go together. So I'm documenting those rules along with the pieces.</p>
           </div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 24px; line-height: 1.7;">no measured results yet · sources: <a href="https://www.figma.com/blog/design-systems-ai-mcp/" target="_blank" rel="noopener" style="color: #6A7282;">Figma, design systems and MCP</a> · <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev" target="_blank" rel="noopener" style="color: #6A7282;">TypeSafe AI, introducing Jev</a></div>
         </div>
@@ -348,8 +348,8 @@
             </div>
             <div data-reveal="3" style="background: #FEF2F2; border-left: 4px solid #D92D20; border-radius: 0 10px 10px 0; padding: 28px 28px 28px 24px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318; margin-bottom: 12px;">REAL CONSEQUENCES</div>
-              <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 12px; color: #101828;">The problem wasn't just visual</h3>
-              <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0;">In a dispute management platform, inconsistency has real consequences. Status colors that contradict themselves affect how banks classify cases. Broken form accessibility means compliance risk. Without a shared system, every new feature required designers and developers to start from scratch.</p>
+              <h3 style="font-size: 17px; font-weight: 800; margin: 0 0 12px; color: #101828;">What it did to the work</h3>
+              <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0;">Let's say an agent sees the same color on two screens and it means two different things. That can affect how a case gets classified. Forms without focus states are a compliance risk. And each new feature started from scratch.</p>
             </div>
           </div>
         </div>
@@ -359,8 +359,8 @@
       <section id="s3" data-frame="s3" data-screen-label="DS / Foundation" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Foundation Setup</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Tokens first. Everything else follows.</h2>
-          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Before building a single component, I established the token layer: the design decisions that flow through every element in the system. Tokens are what make a system resilient. When things inevitably change, one variable update replaces hundreds of component edits.</p>
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">I started with tokens</h2>
+          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Before any component, I set the tokens for color, spacing, and type. When a color has to change later, you update one variable, and you don't have to open hundreds of components.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282; margin-bottom: 16px;">COLOUR TOKENS</div>
@@ -433,11 +433,11 @@
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Component Library</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">45+ components covering 12+ workflows</h2>
-          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Every component was built for the realities of a financial data platform: data-dense tables, multi-state forms, accessibility-first interaction patterns, and AI-transparency elements that had no off-the-shelf equivalent.</p>
+          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Dispute work means dense tables and long forms, so most of the effort went there. The AI patterns had nothing ready-made to borrow from, so I designed those from the intake pilot.</p>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 36px;">
             <div style="padding: 22px 28px; border-bottom: 1px solid #ECEDF1;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 8px;">COMPONENT COVERAGE MATRIX</div>
-              <h3 style="font-size: 18px; font-weight: 800; margin: 0;">What the system actually covered</h3>
+              <h3 style="font-size: 18px; font-weight: 800; margin: 0;">What the system covered</h3>
             </div>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #ECEDF1;">
               <div style="background: #FFFFFF; padding: 22px;"><h4 style="font-size: 13px; font-weight: 800; margin: 0 0 10px;">Inputs</h4><p style="font-size: 12.5px; line-height: 1.6; color: #4A5565; margin: 0;">Text field, select, date picker, checkbox, radio, search, amount input</p></div>
@@ -452,17 +452,17 @@
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">CORE COMPONENTS</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Forms &amp; inputs</h3>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Text fields, selects, date-pickers, radio groups, and checkboxes, all with focus states, error states, and ARIA labels baked in from day one.</p>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Text fields, selects, date-pickers, radio groups, and checkboxes, each with focus states, error states, and ARIA labels.</p>
             </div>
             <div data-reveal="2" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">CORE COMPONENTS</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Data tables</h3>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Sortable and filterable, with bulk-action selection, sticky headers, and status-badge integration. The backbone of every queue and list view.</p>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">Sortable and filterable, with bulk-action selection, sticky headers, and status-badge integration. Queues and list views all use this table.</p>
             </div>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">AI PATTERNS</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 8px;">Confidence badges</h3>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">High / Medium / Low labels replacing opaque percentages, designed so agents see <em>why</em> the system thinks something, not just a score.</p>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">High, Medium, and Low labels in place of percentages, with the evidence behind each one<em></em>.</p>
             </div>
             <div data-reveal="4" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">FEEDBACK</div>
@@ -538,8 +538,8 @@
           <div style="position: sticky; top: 0; z-index: 1; background: #FFFFFF; border-bottom: 1px solid #ECEDF1; padding: 22px 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;">
             <div>
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 8px;">COMPONENT SPEC OVERLAY</div>
-              <h3 id="ds-spec-title" style="font-size: 22px; font-weight: 800; margin: 0 0 6px;">Design system proof: table, forms, AI, tokens</h3>
-              <p style="font-size: 13.5px; line-height: 1.6; color: #4A5565; margin: 0; max-width: 72ch;">A compact view of the details a design manager would expect from a shipped enterprise design system.</p>
+              <h3 id="ds-spec-title" style="font-size: 22px; font-weight: 800; margin: 0 0 6px;">Inside the spec: table, forms, AI, tokens</h3>
+              <p style="font-size: 13.5px; line-height: 1.6; color: #4A5565; margin: 0; max-width: 72ch;">The details an engineer needed before building.</p>
             </div>
             <button data-spec-close aria-label="Close component spec" style="width: 32px; height: 32px; border-radius: 6px; border: 1px solid #D5D8DF; background: #FFFFFF; color: #364153; font-size: 18px; line-height: 1;">×</button>
           </div>
@@ -599,11 +599,11 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Developer Adoption</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Making the system easier to use than not using it</h2>
-          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">No Storybook. No design token pipeline. Developers received Figma specs. Some had long habits of writing their own CSS. Getting adoption without mandating it was the critical challenge.</p>
+          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">At the time there was no Storybook and no token pipeline, only Figma specs. Some developers had been writing their own CSS for years.</p>
           <div data-reveal="1" style="margin: 0 0 36px; background: #FFFBEB; border: 1px solid #FDE9C8; border-radius: 12px; padding: 22px 26px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #B54708; margin-bottom: 10px;">THE TRADE-OFF</div>
-            <h3 style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px;">Mandating the system would have killed it</h3>
-            <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">The fastest path on paper was to enforce the system, lock the components and require its use. But the developers had years of writing their own CSS and no Storybook to lean on, so a mandate would have bought resistance, not adoption. I made the system easier to use than not using it, with drop-in components and real documentation, and won adoption by pull instead of decree. Slower to full coverage, but it actually stuck.</p>
+            <h3 style="font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px;">I decided not to mandate it</h3>
+            <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">On paper, the fast way was to lock the components and require them. But they had their own habits and no Storybook to lean on, so I expected a mandate to get me resistance. I worked on making the system the easier option, with real documentation and exact values to copy. It took longer to reach full coverage, and people kept using it.</p>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
@@ -619,7 +619,7 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
             <div data-reveal="3" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">03</div>
               <h3 style="font-size: 15.5px; font-weight: 800; margin: 0 0 10px;">Acceptance criteria = delivery requirement</h3>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">WCAG compliance went into sprint acceptance criteria. I framed it as preventing future rework, not adding new work. That reframe changed the conversation.</p>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">WCAG compliance went into sprint acceptance criteria. That way it was checked with the story, like any other requirement.</p>
             </div>
           </div>
         </div>
@@ -659,38 +659,21 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       <section id="s7" data-frame="s7" data-screen-label="DS / Challenges" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 08 · Challenges</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">What made this hard</h2>
-          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Building a design system is a political project as much as a design project. The system has to be easier to use than not using it, or it won't be used.</p>
-          <div data-reveal="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
-            <div style="background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C2410C; margin-bottom: 10px;">⚡ TENSION</div>
-              <p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Mandate the system and developers resent it as imposed process; leave it optional and nobody adopts it. No Storybook, no token pipeline to lean on.</p>
-            </div>
-            <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 24px 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #15803D; margin-bottom: 10px;">✅ DECISION</div>
-              <p style="font-size: 14.5px; line-height: 1.65; color: #364153; margin: 0;">Make the system easier to use than not: clear annotations, exact CSS values, and senior devs pulled into naming decisions. Adoption became a design problem, not a mandate.</p>
-            </div>
-          </div>
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">The hard conversations</h2>
+          <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Two things were harder than drawing components: accessibility in an old codebase, and a team with no design process.</p>
           <div style="display: grid; gap: 20px;">
-            <div data-reveal="1" style="display: grid; grid-template-columns: 44px 1fr; gap: 24px; border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: #D5D8DF; padding-top: 2px;">02</div>
-              <div>
-                <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 8px;">Getting developer adoption without mandating it</h3>
-                <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">No Storybook, no token pipeline. I made the system easier to use than not: clear annotations, one-on-ones with senior devs, involving them in naming decisions. Two became informal advocates who flagged off-system work in code review.</p>
-              </div>
-            </div>
             <div data-reveal="2" style="display: grid; grid-template-columns: 44px 1fr; gap: 24px; border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: #D5D8DF; padding-top: 2px;">03</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: #D5D8DF; padding-top: 2px;">01</div>
               <div>
                 <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 8px;">WCAG compliance in a legacy codebase</h3>
-                <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">When I introduced accessibility requirements, some developers saw it as scope creep. I reframed it: we're preventing future rework, not adding new work. I ran contrast checks, wrote specific WCAG criteria per component, provided exact CSS values. The ask to developers was small.</p>
+                <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">When I brought in accessibility requirements, some developers saw scope creep. I told them it would save us rework later. Then I did my share first: I ran the contrast checks, wrote the WCAG criteria for each component, and handed over exact CSS values, so what I was asking for was small.</p>
               </div>
             </div>
             <div data-reveal="3" style="display: grid; grid-template-columns: 44px 1fr; gap: 24px; border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: #D5D8DF; padding-top: 2px;">04</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: #D5D8DF; padding-top: 2px;">02</div>
               <div>
                 <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 8px;">Introducing design practice to a team that had never worked with a designer</h3>
-                <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">No design reviews, no shared Figma workspace, no established process. I made the process lightweight: async Figma comments instead of scheduled reviews, acceptance criteria written in developer language. The system had to fit the team's workflow or it wouldn't get used.</p>
+                <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0;">No design reviews, no shared Figma workspace, no established process. So I kept it light. Reviews happened in Figma comments, on their own time, and I wrote acceptance criteria the way developers write them.</p>
               </div>
             </div>
           </div>
@@ -703,7 +686,7 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
         <div style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 64px; color: #fff;">
           <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7AA5FF; margin-bottom: 20px;">MEASURABLE IMPACT</div>
           <h2 data-reveal="1" style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">Results</h2>
-          <p data-reveal="2" style="font-size: 15.5px; line-height: 1.7; color: #AEB4C0; margin: 0 0 40px;">Measurable impact across design velocity, development efficiency, and product quality.</p>
+          <p data-reveal="2" style="font-size: 15.5px; line-height: 1.7; color: #AEB4C0; margin: 0 0 40px;">Two time savings and one standard we held from launch.</p>
           <div data-reveal="3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
             <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px 24px;">
               <div style="font-size: 36px; font-weight: 800; color: #34D399; margin-bottom: 8px; letter-spacing: -0.02em;">65%</div>
@@ -732,23 +715,23 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px;">
             <div data-reveal="1">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">01</div>
-              <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Tokens first, always</h3>
-              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">They're what made the system resilient to the changes that always come. One variable update instead of hundreds of component edits. I'd do this even earlier on the next project.</p>
+              <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">I'd do tokens even earlier</h3>
+              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">Changes always come, and the tokens kept them small. I'd set them even earlier on the next project.</p>
             </div>
             <div data-reveal="2">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">02</div>
-              <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Ship V1, then improve it</h3>
-              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">Perfect doesn't get used. Components that ship and get used get better through real feedback. That feedback made the system better than any amount of upfront planning would have.</p>
+              <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">A first version people use beats a finished one</h3>
+              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">The feedback on components people were already using improved the system more than upfront planning would have.</p>
             </div>
             <div data-reveal="3">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">03</div>
-              <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Adoption is a design problem</h3>
-              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">A design system only works when teams use it. I should have documented more of the reasoning behind each decision, which would have helped future designers more than adding components.</p>
+              <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Write down the why</h3>
+              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">I should have documented more of the reasoning behind each decision. The next designer would get more from that than from another component.</p>
             </div>
             <div data-reveal="4">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">04</div>
               <h3 style="font-size: 18px; font-weight: 800; margin: 0 0 10px;">Engineering input earlier</h3>
-              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">Some component decisions I made unilaterally were harder to implement than necessary. A conversation with the tech lead at the token-naming stage would have saved two sprint cycles.</p>
+              <p style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0;">Some component decisions I made alone were harder to build than they needed to be. A conversation with the tech lead at the token-naming stage would have saved two sprint cycles.</p>
             </div>
           </div>
           <div data-reveal="4" style="background: #F9FAFB; border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px 32px;">
@@ -757,7 +740,7 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Figma · annotated components</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Maze · usability testing</span>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">Jira · acceptance criteria</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">AI-assisted research synthesis (−40% analysis time)</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 6px 12px;">AI-assisted research synthesis</span>
             </div>
           </div>
           <div data-reveal="5" style="margin-top: 48px; padding-top: 40px; border-top: 1px solid #ECEDF1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">

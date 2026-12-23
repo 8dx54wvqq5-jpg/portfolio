@@ -247,15 +247,15 @@
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Confidence</span></div>
         <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Confidence that tells the agent what to do</h2>
-          <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">The agent describes the dispute in plain language and the model fills in the fields. Each field carries its own chip, so the agent can see which values to accept and which to check. Nothing is committed until the agent decides.</p>
+          <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">A label only helps if the agent knows what to do with it. So each chip sits beside the field it describes, with the next step written next to it.</p>
           <!-- RECREATED SCREEN 1: AI intake form with per-field confidence chips -->
           <div data-reveal="1" style="border-top: 1px solid #ECEDF1; padding-top: 36px;">
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">RECREATED SCREEN</div>
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #6A7282; background: #F4F5F7; border: 1px solid #E2E4E9; border-radius: 999px; padding: 2px 8px;">illustrative rebuild</span>
             </div>
-            <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">The intake screen: every AI field wears its confidence</h3>
-            <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The agent describes the dispute in plain language. The model pre-fills the attributes, and each one carries its own confidence chip, so the agent knows at a glance which values to accept and which to check. Nothing is committed until the agent decides.</p>
+            <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">The intake screen: a label on every AI field</h3>
+            <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The agent describes the dispute in plain language. The model pre-fills the attributes, and each one carries its own confidence chip, so the agent knows which values to accept and which to check.</p>
 
             <!-- mockup frame -->
             <div style="border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px -16px rgba(16,24,40,0.22); background: #F7F8FA;">
@@ -406,7 +406,7 @@
           <div class="pt-mobile" data-reveal="1">
             <div style="border: 1px solid #E2E4E9; border-radius: 12px; background: #F7F8FA; padding: 24px 20px;">
               <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 21px; color: #101828; line-height: 1.2; margin-bottom: 10px;">For the next minute, you're the bank agent.</div>
-              <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 16px;">A guided 90-second walkthrough of the AI intake: accept what the AI nailed, verify what it is unsure of, and catch the one thing it got wrong. Every decision you make writes itself into a live audit log.</p>
+              <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 16px;">A guided 90-second walkthrough of the AI intake: accept what the AI got right, check what it is unsure of, and catch the one thing it got wrong. Every decision you make writes itself into a live audit log.</p>
               <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
                 <div style="border: 1px solid #E5E7EB; border-radius: 6px; background: #fff; padding: 9px 12px;"><span style="font-size: 13px; font-weight: 700; color: #1A56DB;">AI classifies</span> <span style="font-size: 12px; color: #6B7280;">pre-fills the fields</span></div>
                 <div style="border: 1px solid #E5E7EB; border-radius: 6px; background: #fff; padding: 9px 12px;"><span style="font-size: 13px; font-weight: 700; color: #1A56DB;">You confirm</span> <span style="font-size: 12px; color: #6B7280;">every single field</span></div>
@@ -521,7 +521,7 @@
                       </div>
                       <sc-if value="{{ acceptAllNote }}" hint-placeholder-val="{{ false }}">
                         <div style="background: #FFFBEB; border: 1px solid #FACA15; border-radius: 4px; padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: #723B13; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                          <b>Tempting, right?</b> That one-click urge is called <b>automation bias</b>, so the design only lets “Accept all” touch the green fields. The amber and red ones still need your eyes.
+                          <b><b>Tempting, right?</b> That urge is called <b>automation bias</b>, so “Accept all” only works on the green fields. You still have to look at the amber and red ones.
                         </div>
                       </sc-if>
 
@@ -640,8 +640,8 @@
                               <div style="margin-top: 10px; background: #FDF2F2; border: 1px solid #F8B4B4; border-radius: 4px; padding: 8px 12px; font-size: 13px; color: #9B1C1C; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">Re-read the cardholder: “charged <b>twice</b> for <b>one</b> ride.” One real charge, billed twice. That is <b>duplicate processing</b>.</div>
                             </sc-if>
                             <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px;">
-                              <button onClick="{{ saveSub }}" style="height: 36px; padding: 8px 16px; border-radius: 4px; border: none; background: {{ saveSubBg }}; color: #fff; font-size: 14px; font-weight: 600; cursor: {{ saveSubCursor }}; font-family: inherit;">Save correction</button>
-                              <div style="font-size: 12px; color: #6B7280;">your correction is logged with a reason. It becomes training signal</div>
+                              <button onClick="{{ saveSub }}" style="flex-shrink: 0; white-space: nowrap; height: 36px; padding: 8px 16px; border-radius: 4px; border: none; background: {{ saveSubBg }}; color: #fff; font-size: 14px; font-weight: 600; cursor: {{ saveSubCursor }}; font-family: inherit;">Save correction</button>
+                              <div style="font-size: 12px; color: #6B7280;">your correction is logged with a reason, so the team can see it</div>
                             </div>
                           </div>
                         </sc-if>
@@ -662,15 +662,15 @@
                         <div style="background: #fff; border: 1px solid #E5E7EB; border-radius: 6px; padding: 18px 20px; margin-bottom: 14px;">
                           <div style="font-size: 10px; letter-spacing: 1.5px; color: #9CA3AF; font-weight: 700; margin-bottom: 12px;">YOUR SESSION, READ BACK</div>
                           <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #111928;">
-                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;">3 HIGH</span> accepted as-is. The AI earned trust on the easy calls.</div>
+                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;"><strong>3 HIGH</strong> accepted as they were.</div>
                             <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #92400E; background: #FEF3C7; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;">1 MEDIUM</span> verified, but only after you opened the evidence and agreed.</div>
-                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #9B1C1C; background: #FDE8E8; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;">1 LOW</span> overridden, 10.4 → 12.6.1. The strongest signal of all.</div>
+                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #9B1C1C; background: #FDE8E8; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;">1 LOW</span> overridden, 10.4 → 12.6.1. This is the one the team most needs to see.</div>
                           </div>
                         </div>
 
                         <div style="background: #15171C; border-radius: 6px; padding: 18px 20px; margin-bottom: 14px;">
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #9FB6F9; margin-bottom: 10px;">★ WHY THIS IS THE HERO IDEA</div>
-                          <div style="font-size: 14px; color: #E5E7EB; line-height: 1.6;">The log you just wrote satisfies a <b style="color: #fff;">compliance reviewer</b> (who decided what, when, on what basis) and it teaches the <b style="color: #fff;">product team</b>. A thousand agents making your same 10.4 → 12.6.1 correction is not a thousand errors. It is a precise instruction for what to fix next. <span style="color: #9FB6F9;">The record built for the regulator is the same record that makes the AI better.</span></div>
+                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #9FB6F9; margin-bottom: 10px;">★ WHY THE LOG MATTERS</div>
+                          <div style="font-size: 14px; color: #E5E7EB; line-height: 1.6;">A <b style="color: #fff;">compliance reviewer</b> can read the log you just wrote and see who decided what, when, and why. The <b style="color: #fff;">product team</b> can read the same log another way. If many agents make your 10.4 → 12.6.1 correction, the team knows which field to look at first.</span></div>
                         </div>
 
                         <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
@@ -692,7 +692,7 @@
                         <div style="width: 24px; height: 6px; border-radius: 3px; background: {{ dot5 }};"></div>
                       </div>
                       <div style="font-size: 13px; color: #6B7280;">{{ footerHint }}</div>
-                      <button onClick="{{ confirmIntake }}" style="margin-left: auto; height: 36px; padding: 8px 20px; border-radius: 4px; border: none; background: {{ confirmBg }}; color: #fff; font-size: 14px; font-weight: 600; cursor: {{ confirmCursor }}; font-family: inherit; animation: {{ confirmAnim }};">Confirm intake</button>
+                      <button onClick="{{ confirmIntake }}" style="flex-shrink: 0; white-space: nowrap; margin-left: auto; height: 36px; padding: 8px 20px; border-radius: 4px; border: none; background: {{ confirmBg }}; color: #fff; font-size: 14px; font-weight: 600; cursor: {{ confirmCursor }}; font-family: inherit; animation: {{ confirmAnim }};">Confirm intake</button>
                     </div>
                   </sc-if>
 
@@ -703,7 +703,7 @@
                         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #1A56DB; font-weight: 700; margin-bottom: 10px;">▶ DRIVE IT YOURSELF · ~90 SECONDS</div>
                         <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 28px; color: #111928; line-height: 1.15; margin-bottom: 12px;">For the next minute, you're the bank agent.</div>
                         <div style="font-size: 14px; color: #4B5563; line-height: 1.65; margin-bottom: 10px;"><b style="color: #111928;">New to disputes?</b> When you spot a charge on your card that's wrong (billed twice, never received, fraud) you call your bank. That call is a <b style="color: #111928;">dispute</b>. The person answering has a customer on the line, 30 to 50 other open cases, and federal deadlines ticking.</div>
-                        <div style="font-size: 14px; color: #4B5563; line-height: 1.65; margin-bottom: 18px;">A cardholder just said: <i>“charged twice for one Uber ride.”</i> The AI already read their words and filled the form, <b style="color: #111928;">but it decides nothing.</b> Your job: accept what it nailed, verify what it's unsure of, and catch the one thing it got wrong.</div>
+                        <div style="font-size: 14px; color: #4B5563; line-height: 1.65; margin-bottom: 18px;">A cardholder just said: <i>“charged twice for one Uber ride.”</i> The AI already read their words and filled the form, <b style="color: #111928;">but it decides nothing.</b> Your job: accept what it got right, check what it's unsure of, and catch the one thing it got wrong.</div>
                         <div style="display: flex; gap: 8px; margin-bottom: 20px;">
                           <div style="flex: 1; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 10px; text-align: center;"><div style="font-size: 13px; font-weight: 700; color: #1A56DB;">AI classifies</div><div style="font-size: 11px; color: #6B7280;">pre-fills the fields</div></div>
                           <div style="flex: 1; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 10px; text-align: center;"><div style="font-size: 13px; font-weight: 700; color: #1A56DB;">You confirm</div><div style="font-size: 11px; color: #6B7280;">every single field</div></div>
@@ -724,7 +724,7 @@
                       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #fff; font-weight: 700;">AUDIT LOG · LIVE</div>
                       <div style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8F99;">{{ logCount }} / 5</div>
                     </div>
-                    <div style="font-size: 11px; color: #8A8F99; margin-top: 5px;">every decision is recorded the moment you make it. This is what makes the AI defensible</div>
+                    <div style="font-size: 11px; color: #8A8F99; margin-top: 5px;">every decision is recorded the moment you make it</div>
                   </div>
                   <div style="flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;">
                     <sc-if value="{{ logEmpty }}" hint-placeholder-val="{{ true }}">
@@ -752,7 +752,7 @@
                     <sc-if value="{{ showOverrideInsight }}" hint-placeholder-val="{{ false }}">
                       <div style="background: #1E2A45; border: 1px solid #2F4A85; border-radius: 5px; padding: 12px; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
                         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #9FB6F9; font-weight: 700; margin-bottom: 6px;">✦ SIGNAL DETECTED</div>
-                        <div style="font-size: 12px; color: #C9D6F5; line-height: 1.6;">Your override is exactly what the team learns from. One agent correcting 10.4 → 12.6.1 is a data point. A thousand doing it is proof the extraction rule is wrong, and a to-do list for the next model.</div>
+                        <div style="font-size: 12px; color: #C9D6F5; line-height: 1.6;">One agent correcting 10.4 → 12.6.1 could be a one-off. If the same correction keeps showing up, the team has a good reason to check how this field gets filled.</div>
                       </div>
                     </sc-if>
                   </div>
@@ -764,7 +764,7 @@
             <!-- below-frame caption -->
             <div style="display: flex; gap: 14px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8F99;">
               <div>↑ recreated in the DWS design system: semantic color, per-field confidence, explicit human boundary</div>
-              <div style="margin-left: auto;">AI suggests · human decides · audit log remembers</div>
+              <div style="margin-left: auto;">simulated screen · no real data</div>
             </div>
           </div>
           <!-- Coming soon: live version on Jev (personal project, parked until prototype usage is known) -->
@@ -881,7 +881,7 @@
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">AI helps at one moment: reading a plain-language description and pre-filling the intake fields. It stops there. Everything after that is a person making a decision or a rule a person wrote.</p>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The Virtual Analyst, the Match Index, and the advanced search in the workspace use no AI. Administrators define the rules, and the system runs them. I cover those in <a href="/dispute-workspace" style="color: #155DFC; font-weight: 700; text-decoration: none;">Disputes Workspace</a>, and the shared components in the <a href="/design-system" style="color: #155DFC; font-weight: 700; text-decoration: none;">design system</a> case study.</p>
           <div data-reveal="2" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 24px;">
-            <p style="font-size: 19px; line-height: 1.55; font-weight: 600; color: #101828; margin: 0;">The AI classifies, the agent confirms, and the log keeps the record.</p>
+            <p style="font-size: 19px; line-height: 1.55; font-weight: 600; color: #101828; margin: 0;">The next thing I would want is real usage. Until agents work with this for a while, I can show how the design should behave, and I can't tell you how well it does.</p>
           </div>
         </div>
         <div data-footer="case" data-next="/360-control" data-next-title="360 Control: rebuilding an issuer console from the IA up"></div>
@@ -1135,19 +1135,19 @@ class Component extends DCLogic {
 
     let g = { n: 1, title: "", body: "", note: "" };
     if (st.ptConfirmed) {
-      g = { n: 6, title: "The record is the product's memory", body: "Your override (10.4 to 12.6.1) is now a data point. Compliance gets its trail; the AI gets its homework. Read the summary, then replay if you like.", note: "In regulated AI, auditability is not overhead. It is how the product learns. I designed the compliance record and the learning loop as the same artifact." };
+      g = { n: 6, title: "You're done. Here's what you left behind", body: "Your override (10.4 to 12.6.1) is now a data point. It's in the log with your reason. Read the summary, then replay if you like.", note: "Compliance needed a record of each decision anyway. I designed that record so the product team could use it to spot fields the AI keeps getting wrong." };
     } else if (all) {
-      g = { n: 6, title: "Nothing happened without you", body: "Six fields, six human decisions, all logged on the right. Now press Confirm intake. This is the only moment anything is actually committed.", note: "The AI never submits. Keeping the commit as an explicit human act is what makes the workflow defensible under FCBA and Reg E." };
+      g = { n: 6, title: "Nothing happened without you", body: "Six fields, six human decisions, all logged on the right. Now press Confirm intake. This is the only moment anything is actually committed.", note: "The AI never submits. The agent is the one accountable under FCBA and Reg E, so the agent presses the button." };
     } else if (st.ptSubOpen) {
-      g = { n: 5, title: "Pick the right code", body: "The cardholder said “charged twice for one ride.” One real charge, billed twice. That is duplicate processing, code 12.6.1. Select it and save your correction.", note: "Overrides require a choice plus a logged reason. That friction is deliberate: it turns a correction into evidence the team can count." };
+      g = { n: 5, title: "Pick the right code", body: "The cardholder said “charged twice for one ride.” One real charge, billed twice. That is duplicate processing, code 12.6.1. Select it and save your correction.", note: "Overrides require a choice plus a logged reason. The extra step is deliberate, because a correction without a reason is hard to learn from." };
     } else if (highsLeft === 0 && f.merchant === "done" && f.sub === "pending") {
-      g = { n: 4, title: "The red one: the AI guessed wrong", body: "LOW means the AI is guessing between codes, and this code decides which card-network rules the case follows. Press Override and fix it yourself.", note: "The model proposes; it never disposes. Step 3 of the loop, a human deciding, is the boundary the whole design protects." };
+      g = { n: 4, title: "The red one: the AI guessed wrong", body: "LOW means the AI is guessing between codes, and this code decides which card-network rules the case follows. Press Override and fix it yourself.", note: "The model can suggest a code, but it can't submit one. A person has to pick." };
     } else if (highsLeft === 0 && f.merchant === "pending" && st.ptEvidenceOpen) {
-      g = { n: 3, title: "Judge the evidence yourself", body: "The statement descriptor is messy, but it maps to Uber. If you agree, press Verify. You just did the thing the AI can't: took responsibility for the call.", note: "Headline first, evidence next, raw score last. Agents engage the reasoning before they ever see a number, the opposite of automation bias." };
+      g = { n: 3, title: "Judge the evidence yourself", body: "The statement descriptor is messy, but it maps to Uber. If you agree, press Verify. Now the call is yours, and the log says so.", note: "The evidence comes first and the raw score last, so the agent reads the reason before seeing a number." };
     } else if (highsLeft === 0 && f.merchant === "pending") {
-      g = { n: 2, title: "This one's a maybe", body: "MEDIUM means the AI is only partly sure. Don't take its word for it. Press “Why MEDIUM?” and look at the evidence it found.", note: "V1 showed “64% confident”. Agents didn't know what to do with a number, so I replaced it with a label plus a next step: verify before continuing." };
+      g = { n: 2, title: "This one's a maybe", body: "MEDIUM means the AI is only partly sure. Don't take its word for it. Press “Why MEDIUM?” and look at the evidence it found.", note: "V1 showed “64% confident”. Stakeholders pointed out that a number didn't tell the agent what to do, so I replaced it with a label and a next step: verify before continuing." };
     } else {
-      g = { n: 1, title: "Start with the green fields", body: "HIGH means the AI found this exact information in the cardholder's own words. The label already tells you what to do: review and accept. Accept the three green fields.", note: "Early versions showed raw percentages like “91%”. Precise-looking, useless in practice: a probability gives no instruction. High / Medium / Low paired with an action changed behavior." };
+      g = { n: 1, title: "Start with the green fields", body: "HIGH means the AI found this exact information in the cardholder's own words. The label already tells you what to do: review and accept. Accept the three green fields.", note: "Early versions showed raw percentages like “91%”. They looked precise, but a percentage doesn't tell you what to do. So each label comes with a next step." };
     }
 
     const border = (k) => (f[k] === "done" ? "#84E1BC" : "#E5E7EB");

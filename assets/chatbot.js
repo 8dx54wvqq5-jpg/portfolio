@@ -20,7 +20,7 @@
     ],
     '/ai-dispute-intake': [
       "Why does a confidence label beat a raw number?",
-      "How did the audit log become the product's memory?",
+      "What does the audit log keep, and who reads it?",
       "Where does the AI get corrected most?"
     ],
     '/360-control': [
@@ -39,7 +39,7 @@
       "Why tokens first?"
     ],
     '/food-safety': [
-      "How do you design compliance for the floor, not the demo?",
+      "How do you design a food-safety log for a busy associate?",
       "What does \"a clipboard that fits a phone\" mean here?",
       "How would you predict a lapse before the score slips?"
     ],
@@ -51,21 +51,21 @@
     '/ecocash': [
       "What did the research keep saying?",
       "How'd you turn 50 ideas into one?",
-      "Why is awareness not the same as action?"
+      "Why put the rewards on the student card?"
     ],
     '/engage': [
-      "Why is motivation a design material here?",
+      "How did you use badges without making reading a chore?",
       "What's the friction a young user won't push through?",
       "What were the three moves that fixed this?"
     ],
     '/gea': [
-      "Why is maintenance invisible until it fails?",
+      "How did facilities find out a machine was broken?",
       "What made payment such a friction point?",
       "What are the three jobs different users needed done?"
     ],
     '/studytable': [
-      "What's the six-figure decision students make on gut feel?",
-      "What was the one question that saved a dozen wrong-fit steps?",
+      "What do students miss when they pick a major?",
+      "Why does it start by asking which student you are?",
       "Why give a mentor a face?"
     ]
   };
