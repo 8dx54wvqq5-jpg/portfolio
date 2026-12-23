@@ -1,4 +1,4 @@
-// <pf-avatar>: the interactive self-portrait on the home page. Add `mini` for the face only.
+// <pf-avatar>: the interactive self-portrait on the home page. Add `mini` for the face only, and `quiet` to hide its speech bubble.
 // A custom element, so support.js can rebuild the page around it and it sets itself up again.
 (function () {
   if (customElements.get('pf-avatar')) return;
@@ -125,6 +125,7 @@
     :host([mini]) .poke { inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 50%; }
     :host([mini]) :is(.swap, .desk) { display: none; }
     :host([mini]) .say { left: 88%; right: auto; top: -4px; width: max-content; max-width: 98px; font-size: 14px; }
+    :host([quiet]) .say { display: none; }
     @media (hover: hover) { .go:hover { background: #0F4AD0; } .go.alt:hover { background: #EEF3FF; } .swap:hover { transform: rotate(0); } .link:hover b { text-decoration: underline; } }
     @media (prefers-reduced-motion: reduce) { *, .hand { animation: none !important; transition: none !important; } }`;
 

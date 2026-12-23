@@ -10,6 +10,7 @@ This user keeps a shared Notion "second brain" across all AI tools. Before doing
 - Homepage = `index.html` (the only home page; old `Home*.dc.html` archives were removed).
 - Preserve `assets/` folder structure exactly.
 - Case studies are `*.dc.html`, rendered by `support.js` (custom x-dc framework).
+- Chatbot: everything it knows (facts, questions, project cards, models) is in `api/_content.js`. After a case study changes, update it there and run `node scripts/check-chat.js`; after deploy, run it with `--live`.
 
 ## Before changes
 - Show summary of planned changes. Wait for approval.
