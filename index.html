@@ -37,7 +37,7 @@
 <script defer src="/assets/avatar.js"></script>
 <script defer src="/assets/vinyl.js"></script>
 <script defer src="/assets/footer.js"></script>
-<script defer src="/assets/open-pill.js"></script>
+<script defer src="/assets/cursor.js"></script>
 <script defer src="/assets/chatbot.js?v=20260927a"></script>
 
 </head>
@@ -56,7 +56,7 @@
     @keyframes heroDrift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-50px,30px) scale(1.1); } }
     @keyframes heroDrift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-40px) scale(1.2); } }
     @keyframes heroBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    .pf-ghost-cursor { position: absolute; z-index: 80; width: 26px; height: 30px; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 6px rgba(16,24,40,0.35)); }
+    .pf-ghost-cursor { position: absolute; z-index: 80; width: 28px; height: 28px; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 6px rgba(16,24,40,0.35)); }
     .pf-ghost-cursor svg { display: block; width: 100%; height: 100%; }
     .pf-ghost-ring { position: absolute; left: -9px; top: -7px; width: 40px; height: 40px; border-radius: 50%; border: 2.5px solid #155DFC; opacity: 0; transform: scale(.4); pointer-events: none; }
     .pf-ghost-ring.is-pulsing { animation: pfGhostPulse .55s ease-out; }
@@ -126,7 +126,7 @@
     .pf-sticker:hover { animation-play-state: paused; }
     .pf-sticker:focus-visible { outline: 2px solid #155DFC; outline-offset: 8px; border-radius: 18px; }
     /* interaction-design skill: 150ms hover lift, ease-out, transform+shadow only */
-    .pf-card { transition: transform .15s cubic-bezier(0.16,1,0.3,1), box-shadow .15s cubic-bezier(0.16,1,0.3,1); cursor: default; }
+    .pf-card { transition: transform .15s cubic-bezier(0.16,1,0.3,1), box-shadow .15s cubic-bezier(0.16,1,0.3,1); cursor: var(--cur-arrow); }
     .pf-sticker:hover .pf-card { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(16,24,40,0.16); }
     .pf-sticker:hover .pf-zoom { transform: scale(1.06); }
     .pf-real-sticker, .pf-word-sticker { position: relative; z-index: var(--z); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 1px solid rgba(16,24,40,0.13); background: radial-gradient(circle at 25% 8%,rgba(255,255,255,0.98),rgba(255,255,255,0) 28%), linear-gradient(145deg,#FFFFFF 0%,#F8FAFD 68%,#E9EEF7 100%); box-shadow: 0 0 0 4px #fff, 0 0 0 4.5px rgba(16,24,40,0.08), 0 12px 20px rgba(16,24,40,0.16), 0 2px 0 rgba(16,24,40,0.06), inset 0 1px 0 rgba(255,255,255,0.94); transform: rotate(var(--r)); transform-origin: 50% 52%; transition: transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, filter .22s ease; will-change: transform; }
@@ -332,7 +332,7 @@
     .pf-cta:active { transform: scale(0.98); }
     @media (prefers-reduced-motion: reduce) { .pf-cta { transition: border-color .15s ease, color .15s ease; } .pf-cta:hover, .pf-cta:active { transform: none; } }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    .pf-chip { transition: background .15s cubic-bezier(0.16,1,0.3,1), border-color .15s cubic-bezier(0.16,1,0.3,1), color .15s cubic-bezier(0.16,1,0.3,1), transform .15s cubic-bezier(0.16,1,0.3,1); cursor: default; }
+    .pf-chip { transition: background .15s cubic-bezier(0.16,1,0.3,1), border-color .15s cubic-bezier(0.16,1,0.3,1), color .15s cubic-bezier(0.16,1,0.3,1), transform .15s cubic-bezier(0.16,1,0.3,1); cursor: var(--cur-arrow); }
     .pf-chip, span[style*="border: 1px solid #D5D8DF"][style*="border-radius: 999px"] { background: #FFFFFF !important; border-color: #B8C0CC !important; color: #243044 !important; font-weight: 650; }
     /* chips are decorative topic labels, not buttons — no hover state (was reading as clickable) */
     /* hint is now a canvas sticker (pf-sticker--hint), not a pill — poppy blue->purple so it grabs the eye among the neutral proof stickers */
@@ -373,17 +373,11 @@
     .presence-av:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
     ::selection { background: #CFE0FF; }
     a:focus-visible, [tabindex]:focus-visible, button:focus-visible { outline: 2px solid #155DFC; outline-offset: 2px; }
-    * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 4 3, auto; }
-    a, button, [role="button"], [data-nav], [onclick], summary, label[for], [data-toolmsg], [data-toolfit] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2721.5%27%20cy%3D%2721.5%27%20r%3D%275%27%20fill%3D%27%23155DFC%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27%2F%3E%3C%2Fsvg%3E") 4 3, pointer !important; }
-    a[target="_blank"]:not([href*="resumego"]) { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2721.5%27%20cy%3D%2721.5%27%20r%3D%276.6%27%20fill%3D%27%23155DFC%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M19%2024%20L24%2019%27%2F%3E%3Cpath%20d%3D%27M20.4%2019%20H24%20V22.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 4 3, pointer !important; }
-    a[href*="resumego"], a[download], [data-download] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2721.5%27%20cy%3D%2721.5%27%20r%3D%276.6%27%20fill%3D%27%23155DFC%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21.5%2018%20V24.4%27%2F%3E%3Cpath%20d%3D%27M19%2021.7%20L21.5%2024.4%20L24%2021.7%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 4 3, pointer !important; }
-    [data-copy-email] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2721.5%27%20cy%3D%2721.5%27%20r%3D%276.6%27%20fill%3D%27%23155DFC%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%2021.3%20H24.2%20V25.2%20H20%20Z%27%2F%3E%3Cpath%20d%3D%27M21.4%2021.3%20V19.4%20H25.2%20V23.2%20H24.2%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 4 3, pointer !important; }
-    [data-copy-email].copied { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2721.5%27%20cy%3D%2721.5%27%20r%3D%276.6%27%20fill%3D%27%23155DFC%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.3%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M18.7%2021.5%20L20.6%2023.4%20L24.3%2019.2%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 4 3, pointer !important; }
-    a[data-frame], [data-open] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2730%27%20height%3D%2730%27%20viewBox%3D%270%200%2030%2030%27%3E%3Cpath%20d%3D%27M4%203%20L4%2021%20L9%2016.3%20L12.4%2023%20L15.4%2021.5%20L12%2014.9%20L18.4%2014.9%20Z%27%20fill%3D%27%2315171C%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.4%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 4 3, pointer !important; }
-    /* Figma-style grab affordance on the empty canvas surface (id beats the global * arrow; grabbing set inline on drag). Brand arrow stays over cards/links. */
+    /* Grab hand on the empty canvas and on stickers, arrow over cards and links. The Hand tool shows the grab hand everywhere, because it always pans. */
     #viewport, #plane { cursor: grab; }
-    #open-pill { position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none; display: flex; align-items: center; gap: 5px; background: #155DFC; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 8px; box-shadow: 0 6px 20px rgba(21,93,252,0.4); opacity: 0; transform: translate(-200px,-200px) scale(0.85); transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.16,1,0.3,1); white-space: nowrap; }
-    #open-pill.on { opacity: 1; }
+    [data-frame], pf-avatar { cursor: var(--cur-arrow); }
+    .pf-sticker { cursor: grab !important; }
+    #viewport[data-mode="hand"] [data-frame], #viewport[data-mode="hand"] a { cursor: grab !important; }
     .cFlow { animation: dashFlow 0.9s linear infinite; }
     @keyframes dashFlow { to { stroke-dashoffset: -14; } }
     .hero-motif .hmd { fill: #C2C6CF; transform-box: fill-box; transform-origin: center; animation: hmsh 4.6s ease-in-out infinite; }
@@ -572,7 +566,7 @@
     <div class="ln-hover" data-layer="engage" onClick="{{ goEngage }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Engage</div>
     <div class="ln-hover" data-layer="banfield" onClick="{{ goBanfield }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Banfield</div>
     <div class="ln-hover" data-layer="ecocash" onClick="{{ goEcoCash }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Academic Work</div>
-    <div class="ln-hover" data-layer="citi" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: default; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Citi (in progress)</div>
+    <div class="ln-hover" data-layer="citi" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: var(--cur-arrow); color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Citi (in progress)</div>
     <div class="ln-hover" data-layer="principles" onClick="{{ goPrinciples }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · Principles</div>
     <div class="ln-hover" data-layer="contact" onClick="{{ goContact }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Contact</div>
     <div style="height: 1px; background: #ECEDF1; margin: 14px 16px;"></div>
@@ -1141,19 +1135,19 @@
 
       <!-- drifting cursors live on the plane -->
       <div data-cursor="1" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
-        <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="2,1 16,9 9.5,10.5 7,17" fill="#009966" stroke="#FFFFFF" stroke-width="1.5"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#009966" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
         <div style="background: #009966; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">you, probably</div>
       </div>
       <div data-cursor="2" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
-        <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="2,1 16,9 9.5,10.5 7,17" fill="#155DFC" stroke="#FFFFFF" stroke-width="1.5"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#155DFC" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
         <div style="background: #155DFC; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">abhikant</div>
       </div>
       <div data-cursor="3" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
-        <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="2,1 16,9 9.5,10.5 7,17" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#7C3AED" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
         <div style="background: #7C3AED; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">design lead</div>
       </div>
       <div data-cursor="4" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
-        <svg width="18" height="18" viewBox="0 0 18 18"><polygon points="2,1 16,9 9.5,10.5 7,17" fill="#E8590C" stroke="#FFFFFF" stroke-width="1.5"></polygon></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#E8590C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
         <div style="background: #E8590C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">recruiter</div>
       </div>
 
@@ -1913,7 +1907,7 @@ class Component extends DCLogic {
     const setTool = (t) => {
       this.tool = t;
       const vp = document.getElementById("viewport");
-      if (vp) vp.style.cursor = t === "hand" ? "grab" : "default";
+      if (vp) vp.dataset.mode = t;
       document.querySelectorAll("[data-tool]").forEach((b) => {
         const on = b.getAttribute("data-tool") === t;
         b.style.background = on ? "#2A2E37" : "transparent";
@@ -2110,7 +2104,7 @@ class Component extends DCLogic {
           const ghost = document.createElement("div");
           ghost.className = "pf-ghost-cursor";
           ghost.setAttribute("aria-hidden", "true");
-          ghost.innerHTML = '<svg viewBox="0 0 26 30" fill="none"><path d="M5 3l15 12.5-6.8 1.2 3.9 8.2-3.6 1.7-3.9-8.2L5 23.5V3Z" fill="#101828" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="pf-ghost-ring"></span><span class="pf-ghost-tip">drop stickers on the avatar · pan anywhere</span>';
+          ghost.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 4 L20 9.6 L12.9 12.9 L9.6 20 Z" fill="#15171C" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/></svg><span class="pf-ghost-ring"></span><span class="pf-ghost-tip">drop stickers on the avatar · pan anywhere</span>';
           vp.appendChild(ghost);
           ghostEl = ghost;
           const ring = ghost.querySelector(".pf-ghost-ring");
@@ -2249,7 +2243,7 @@ class Component extends DCLogic {
       pointers.delete(e.pointerId);
       pinchD = 0;
       if (pointers.size === 0) {
-        vp.style.cursor = this.tool === "hand" ? "grab" : "default";
+        vp.style.cursor = "grab";
         if (this._dragEl) {
           const el = this._dragEl; this._dragEl = null;
           el.style.zIndex = "";
@@ -2356,39 +2350,30 @@ class Component extends DCLogic {
     }, { passive: false });
 
     // ---- drifting cursors (plane coordinates, slow) ----
-    const c1 = document.querySelector('[data-cursor="1"]');
-    const c2 = document.querySelector('[data-cursor="2"]');
-    const c3 = document.querySelector('[data-cursor="3"]');
-    const c4 = document.querySelector('[data-cursor="4"]');
-    if (this.reduce) {
-      if (c1) c1.style.transform = "translate(2050px,1050px)";
-      if (c2) c2.style.transform = "translate(1150px,1450px)";
-      if (c3) c3.style.transform = "translate(2680px,1820px)";
-      if (c4) c4.style.transform = "translate(1780px,760px)";
-    } else {
-      const t0 = performance.now();
+    // Each one glides to a spot, rests, then moves on, the way people do in a shared file.
+    const crew = [[2050, 1050, 310, 240], [1150, 1450, 360, 230], [2680, 1820, 375, 265], [1780, 760, 290, 208]] // centre x, y, reach x, y
+      .map(([cx, cy, rx, ry], i) => ({ el: document.querySelector('[data-cursor="' + (i + 1) + '"]'), cx, cy, rx, ry, x: cx, y: cy, t0: 0, dur: 0 }))
+      .filter((c) => c.el);
+    crew.forEach((c) => { c.el.style.transform = "translate(" + c.cx + "px," + c.cy + "px)"; });
+    if (!this.reduce) {
+      const plan = (c, now, rest) => {
+        c.fx = c.x; c.fy = c.y;
+        c.tx = c.cx + (Math.random() * 2 - 1) * c.rx; c.ty = c.cy + (Math.random() * 2 - 1) * c.ry;
+        const d = Math.hypot(c.tx - c.fx, c.ty - c.fy);
+        c.bow = (Math.random() - 0.5) * 0.3; // hands move in slight arcs
+        c.dur = 700 + d * 2.2; c.t0 = now + rest;
+      };
+      crew.forEach((c, i) => plan(c, performance.now(), 600 + i * 700));
       const drift = (now) => {
-        const t = (now - t0) / 1000;
-        if (c1) {
-          const x = 2050 + Math.sin(t * 0.22) * 260 + Math.sin(t * 0.6) * 50;
-          const y = 1050 + Math.cos(t * 0.18) * 200 + Math.sin(t * 0.45) * 40;
-          c1.style.transform = "translate(" + x + "px," + y + "px)";
-        }
-        if (c2) {
-          const x = 1150 + Math.cos(t * 0.16) * 300 + Math.sin(t * 0.4) * 60;
-          const y = 1450 + Math.sin(t * 0.2) * 180 + Math.cos(t * 0.36) * 50;
-          c2.style.transform = "translate(" + x + "px," + y + "px)";
-        }
-        if (c3) {
-          const x = 2680 + Math.sin(t * 0.14) * 320 + Math.cos(t * 0.5) * 55;
-          const y = 1820 + Math.cos(t * 0.19) * 220 + Math.sin(t * 0.42) * 45;
-          c3.style.transform = "translate(" + x + "px," + y + "px)";
-        }
-        if (c4) {
-          const x = 1780 + Math.cos(t * 0.21) * 240 + Math.sin(t * 0.55) * 50;
-          const y = 760 + Math.sin(t * 0.17) * 170 + Math.cos(t * 0.38) * 38;
-          c4.style.transform = "translate(" + x + "px," + y + "px)";
-        }
+        crew.forEach((c) => {
+          const t = (now - c.t0) / c.dur;
+          if (t < 0) return;
+          const k = Math.min(1, t), e = k * k * k * (k * (k * 6 - 15) + 10), a = Math.sin(Math.PI * e) * c.bow;
+          const dx = c.tx - c.fx, dy = c.ty - c.fy;
+          c.x = c.fx + dx * e - dy * a; c.y = c.fy + dy * e + dx * a;
+          c.el.style.transform = "translate(" + c.x.toFixed(1) + "px," + c.y.toFixed(1) + "px)";
+          if (k === 1) plan(c, now, 1200 + Math.random() * 3200);
+        });
         this._raf = requestAnimationFrame(drift);
       };
       this._raf = requestAnimationFrame(drift);

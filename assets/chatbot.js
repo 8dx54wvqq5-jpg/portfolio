@@ -1,5 +1,5 @@
 /* Talk to Abhikant — AI chat widget.
-   Self-injects floating pill + chat panel. Matches connect.js/open-pill.js pattern.
+   Self-injects floating pill + chat panel. Matches connect.js/cursor.js pattern.
    Calls /api/chat (Vercel serverless fn). */
 (function () {
   'use strict';

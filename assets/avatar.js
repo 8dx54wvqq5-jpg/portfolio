@@ -77,7 +77,7 @@
     .card { border: 1px solid #D5D8DF; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(16,24,40,.16); }
     .stage { position: relative; height: 256px; border-radius: 17px 17px 0 0; background: #F9CD4B radial-gradient(rgba(23,25,31,.13) 1.6px, transparent 1.7px) 0 0 / 18px 18px; border-bottom: 4px solid ${INK}; }
     svg { display: block; position: absolute; left: 50%; bottom: 0; width: 345px; height: 256px; margin-left: -172px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
-    .poke { position: absolute; left: 50%; top: 14px; width: 132px; height: 194px; margin-left: -66px; padding: 0; border: 0; border-radius: 60px; background: none; cursor: pointer; }
+    .poke { position: absolute; left: 50%; top: 14px; width: 132px; height: 194px; margin-left: -66px; padding: 0; border: 0; border-radius: 60px; background: none; cursor: var(--cur-link, pointer); }
     button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
     button:focus-visible, a:focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     .head, .face, .pupils, .body { will-change: transform; }
@@ -103,7 +103,7 @@
     .mood-sleep .zzz { animation: zzz 2.4s ease-in-out infinite; }
     @keyframes zzz { 50% { transform: translate(5px,-7px); } }
     .say { position: absolute; right: 12px; top: 14px; max-width: 136px; margin: 0; padding: 9px 12px; border: 3px solid ${INK}; border-radius: 16px 16px 16px 3px; background: #fff; font-size: 15px; font-weight: 700; line-height: 1.28; }
-    .swap { position: absolute; left: 12px; top: 14px; min-height: 44px; white-space: nowrap; padding: 6px 11px; border: 3px solid ${INK}; border-radius: 14px; background: #fff; color: #101828; font-size: 15px; font-weight: 800; line-height: 1.2; cursor: pointer; transform: rotate(-3deg); transition: transform 140ms ease-out; }
+    .swap { position: absolute; left: 12px; top: 14px; min-height: 44px; white-space: nowrap; padding: 6px 11px; border: 3px solid ${INK}; border-radius: 14px; background: #fff; color: #101828; font-size: 15px; font-weight: 800; line-height: 1.2; cursor: var(--cur-link, pointer); transform: rotate(-3deg); transition: transform 140ms ease-out; }
     .swap:active, .go:active { transform: scale(.96); }
     .desk { padding: 14px 18px 0; }
     .top { display: flex; justify-content: space-between; gap: 10px; font: 600 13px/1.4 'JetBrains Mono', monospace; color: #5B6577; }
@@ -113,7 +113,7 @@
     .lv { padding: 2px 9px; border-radius: 99px; font: 700 13px/1.5 'JetBrains Mono', monospace; background: #DDF5E6; color: #0B5C32; }
     .lv.Medium { background: #FFF0C2; color: #6B4700; } .lv.Low { background: #FFE0DD; color: #8F1D14; }
     .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .go { min-height: 48px; border: 2px solid #155DFC; border-radius: 12px; background: #155DFC; color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; transition: transform 140ms ease-out; }
+    .go { min-height: 48px; border: 2px solid #155DFC; border-radius: 12px; background: #155DFC; color: #fff; font-size: 17px; font-weight: 800; cursor: var(--cur-link, pointer); transition: transform 140ms ease-out; }
     .go.alt { background: #fff; color: #155DFC; }
     .btns.one { grid-template-columns: 1fr; }
     .link { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; margin: 12px -18px 0; padding: 8px 18px; border-top: 1px solid #ECEDF1; border-radius: 0 0 17px 17px; color: #4A5565; text-decoration: none; font-size: 15px; line-height: 1.3; }
