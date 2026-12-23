@@ -3,16 +3,16 @@
 (function () {
   if (customElements.get('pf-avatar')) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const INK = '#17191F', SKIN = '#D29A6E', SHADE = '#B97F55';
+  const INK = '#17191F', SKIN = '#EBBE98', SHADE = '#D39F77';
 
-  // Sample cases, written for this page. No real customer or bank data.
+  // Sample design decisions, written for this page. Not from a real project.
   const CASES = [
-    { quote: 'I never bought this.', meta: '$44.25, Corner Cafe', why: 'The card was used in two cities within an hour.', ai: 'Fraud', level: 'High', right: 'agree',
-      yes: 'Agreed. The evidence backs it up.', no: 'Two cities in one hour? I would trust the AI on this one.' },
-    { quote: 'It never arrived.', meta: '$99.00, Window Shop', why: 'The cardholder placed this order themselves.', ai: 'Fraud', level: 'Medium', right: 'overrule',
-      yes: 'Good catch. They ordered it, so it is a delivery problem.', no: 'Look again. They placed the order, so it is not fraud.' },
-    { quote: 'I cancelled this.', meta: '$12.99, Stream Plus', why: 'The cardholder has a cancellation email.', ai: 'Close the case', level: 'Low', right: 'overrule',
-      yes: 'Yes. Low confidence means a person should look.', no: 'Careful. They have proof, and the AI was not sure.' },
+    { quote: 'Users want more filters.', meta: 'Research', why: 'One person out of eight asked for them.', ai: 'Add filters', level: 'Medium', right: 'overrule',
+      yes: 'Same here. One request is not a pattern yet.', no: 'I would go back to the notes. Only one person asked.' },
+    { quote: 'Here are three layouts.', meta: 'Prototype', why: 'They use our components and cover the empty state.', ai: 'Test all three', level: 'High', right: 'agree',
+      yes: 'Yes. Let people try them, then pick.', no: 'I would test these. They follow the system.' },
+    { quote: 'This screen looks done.', meta: 'Design review', why: 'Nobody has designed the error state yet.', ai: 'Hand it off', level: 'Low', right: 'overrule',
+      yes: 'Good catch. The error state needs design too.', no: 'Not yet. What happens when it fails?' },
   ];
   const LOOKS = {
     cap: 'Grad cap on. MS in HCI.', lens: 'Found an edge case.', loop: 'Human, still in the loop.', tangle: 'This is what the brief looked like.',
@@ -20,34 +20,38 @@
   };
   const POKES = ['Hey!', 'That tickles.', 'I bruise easily.', 'OK, back to work.'];
 
-  const rose = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 6C-38 2-40-12-34-18-22-18-16-8-16 0ZM22 8C38 8 42-6 36-14 24-16 16-6 14 2Z" fill="#1F9E93"/><path d="M0-22C13-26 25-14 22-2 28 10 16 23 3 20-10 26-24 14-21 1-26-12-13-25 0-22Z" fill="#E5283C"/><path d="M-10-2C-10-13 10-14 11-2 12 9-5 11-5 2-5-4 4-5 5 0M-16 6C-10 17 8 18 16 7" fill="none" stroke-width="3.5"/></g>`;
+  const flames = 'M156 296V276Q164 268 160 254 174 262 172 276 180 266 176 248 194 260 190 280 198 272 196 260 210 270 208 296ZM348 296V276Q340 268 344 254 330 262 332 276 324 266 328 248 310 260 314 280 306 272 308 260 294 270 296 296Z';
   const pearls = [[219, 208], [223, 218], [230, 227], [239, 234], [249, 237], [259, 236], [269, 231], [277, 223], [283, 213]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.6" fill="#FFFDF4" stroke-width="2"/>`).join('');
 
   const ART = `<svg viewBox="70 0 364 270" aria-hidden="true"><g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
     <g class="body">
-      <path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z" fill="#2447E6"/>
-      ${rose(136, 250, 1)}${rose(374, 252, 1)}${rose(178, 274, .8)}${rose(330, 276, .8)}
+      <clipPath id="shirt"><path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z"/></clipPath><path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z" fill="#DD8094" stroke="none"/>
+      <g stroke="none" fill="#FFF6F3" clip-path="url(#shirt)"><path d="M80 232 210 219V241L80 252ZM424 232 294 219V241L424 252Z"/><path d="${flames}"/></g>
+      <g stroke="none" fill="#C4607A" font-family="Manrope, sans-serif" font-weight="800" font-size="18"><text transform="translate(126 245) rotate(-5)">WORLD</text><text transform="translate(315 239) rotate(5)">SPORTS</text></g>
+      <path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z" fill="none"/>
       <path d="M212 206 252 284 292 206Z" fill="${SKIN}"/>
       <path d="M226 176V214Q252 236 278 214V176Z" fill="${SHADE}"/>
+      <path d="M233 247Q252 256 271 247L252 284Z" fill="#fff" stroke-width="3"/>
       ${pearls}
-      <path d="M212 203 190 222 222 252 250 284ZM292 203 314 222 282 252 254 284Z" fill="#3358F5"/>
+      <path d="M212 203 190 222 222 252 250 284ZM292 203 314 222 282 252 254 284Z" fill="#E893A5"/>
     </g>
     <g class="head">
       <g class="prop loop back"><ellipse cx="252" cy="70" rx="90" ry="22" fill="none" stroke="#155DFC" stroke-width="10"/></g>
       <ellipse cx="193" cy="124" rx="13" ry="18" fill="${SKIN}"/><ellipse cx="311" cy="124" rx="13" ry="18" fill="${SKIN}"/>
       <path d="M190 122q5 1 6 9M314 122q-5 1-6 9" fill="none" stroke-width="3"/>
-      <path d="M197 96C194 154 206 196 252 202 298 196 310 154 307 96 306 52 198 52 197 96Z" fill="${SKIN}"/>
-      <path d="M197 108C196 158 208 199 252 204 296 199 308 158 307 108 304 136 298 150 284 154 272 146 262 148 252 151 242 148 232 146 220 154 206 150 200 136 197 108Z" fill="#241D1D"/>
+      <path d="M197 96C194 152 202 198 252 203 302 198 310 152 307 96 306 52 198 52 197 96Z" fill="${SKIN}"/>
+      <path d="M197 110C195 156 203 201 252 206 301 201 309 156 307 110 306 138 304 160 291 171 283 154 266 149 252 153 238 149 221 154 213 171 200 160 198 138 197 110Z" fill="#241D1D"/>
       <path d="M195 112C186 72 194 46 214 40 216 24 238 18 250 24 264 12 288 18 294 32 314 38 318 74 309 112L302 86C300 74 292 70 280 72 262 78 238 66 218 74 206 78 203 92 201 106Z" fill="#241D1D"/>
       <path d="M220 48Q232 36 246 42M256 36Q274 30 284 44" fill="none" stroke="#5A4A47" stroke-width="4"/>
       <g class="face">
         <g class="eyes"><ellipse cx="229" cy="116" rx="14" ry="13" fill="#fff" stroke-width="3.5"/><ellipse cx="275" cy="116" rx="14" ry="13" fill="#fff" stroke-width="3.5"/>
           <g class="pupils" stroke="none"><circle cx="229" cy="116" r="8" fill="#3B2417"/><circle cx="275" cy="116" r="8" fill="#3B2417"/><circle cx="232" cy="113" r="2.8" fill="#fff"/><circle cx="278" cy="113" r="2.8" fill="#fff"/></g><path class="lids" d="M215 109Q229 95 243 109ZM261 109Q275 95 289 109Z" fill="${SKIN}" stroke-width="3.5"/></g>
         <path class="shut" d="M216 117q13 10 26 0M262 117q13 10 26 0" fill="none"/>
+        <g class="specs" stroke-width="3.5"><path d="M212 102H242Q249 102 248 111L246 122Q244 131 235 131H222Q212 131 210 121L207 109Q206 102 212 102ZM292 102H262Q255 102 256 111L258 122Q260 131 269 131H282Q292 131 294 121L297 109Q298 102 292 102Z" fill="#8E2450" fill-opacity=".42"/><path d="M248 109Q252 105 256 109M207 107 196 110M297 107 308 110" fill="none"/><path d="M215 109 224 107M264 109 273 107" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/></g>
         <g class="brows" fill="none" stroke="#241D1D" stroke-width="8"><path class="bl" d="M213 96Q227 87 242 94"/><path class="br" d="M262 94Q277 87 291 96"/></g>
-        <path d="M252 118C249 130 242 137 246 141 250 145 256 145 259 141" fill="none" stroke="#8E5A38" stroke-width="4"/>
-        <path class="mouth smile" d="M228 162Q252 187 276 162Q252 169 228 162Z" fill="#fff" stroke-width="3.5"/>
-        <path class="mouth grin" d="M227 163Q252 168 277 163 274 191 252 191 230 191 227 163Z" fill="#fff" stroke-width="3.5"/>
+        <path d="M252 118C249 130 242 137 246 141 250 145 256 145 259 141" fill="none" stroke="#A9714C" stroke-width="4"/>
+        <g class="mouth smile"><path d="M225 161Q252 170 279 161 275 187 252 187 229 187 225 161Z" fill="#fff" stroke-width="3.5"/><path d="M231 174Q252 180 273 174" fill="none" stroke="#C9BDB4" stroke-width="2"/></g>
+        <g class="mouth grin"><path d="M222 160Q252 169 282 160 279 195 252 195 225 195 222 160Z" fill="#8C2F39" stroke-width="3.5"/><path d="M225 163Q252 171 279 163L276 175Q252 181 228 175Z" fill="#fff" stroke="none"/></g>
         <ellipse class="mouth oh" cx="252" cy="176" rx="9" ry="11" fill="#8C2F39" stroke-width="3.5"/>
         <path class="mouth hmm" d="M236 177Q250 169 268 172" fill="none" stroke="#E9B493" stroke-width="5"/>
       </g>
@@ -84,6 +88,7 @@
     .shut, .zzz, .mouth, .prop { visibility: hidden; }
     .mood-smile .smile, .mood-grin .grin, .mood-oh .oh, .mood-hmm .hmm, .mood-sleep .hmm, .mood-sleep .shut, .mood-sleep .zzz, .mood-dizzy .oh { visibility: visible; }
     .mood-sleep :is(.eyes, .lids), .mood-oh .lids { visibility: hidden; }
+    .look-shades .specs, .look-lens .specs { visibility: hidden; }
     .brows path { transition: transform 180ms cubic-bezier(.23,1,.32,1); transform-box: fill-box; transform-origin: center; }
     .mood-oh .brows path, .mood-grin .brows path { transform: translateY(-7px); }
     .mood-hmm .bl { transform: translateY(4px) rotate(9deg); } .mood-hmm .br { transform: translateY(-7px); }
@@ -176,10 +181,10 @@
     }
     deal() {
       const d = this.el.desk, c = CASES[this.i];
-      const link = '<a class="link" href="/dispute-workspace"><span>Disputes Workspace: four legacy tools, one workspace, 33% fewer task steps.</span><b>Case study →</b></a>';
-      d.innerHTML = c ? `<div class="top"><span>Sample case ${this.i + 1} of ${CASES.length}</span><span>${c.meta}</span></div><p class="quote">“${c.quote}”</p><p class="why">${c.why}</p>
-          <div class="ai">AI suggests: ${c.ai} <span class="lv ${c.level}">${c.level}</span></div><div class="btns"><button class="go" type="button">Agree</button><button class="go alt" type="button">Overrule</button></div>${link}`
-        : `<div class="top"><span>All ${CASES.length} cases closed</span></div><p class="quote">AI suggests. A person decides.</p><p class="why">That is how I designed the AI intake pilot at Fiserv.</p><div class="ai">You made the final call every time.</div><div class="btns one"><button class="go alt" type="button">Play again</button></div>${link}`;
+      const link = '<a class="link" href="/work"><span>I prototype in code with Claude, and I make the final call.</span><b>See my work →</b></a>';
+      d.innerHTML = c ? `<div class="top"><span>Sample decision ${this.i + 1} of ${CASES.length}</span><span>${c.meta}</span></div><p class="quote">“${c.quote}”</p><p class="why">${c.why}</p>
+          <div class="ai">AI suggests: ${c.ai} <span class="lv ${c.level}">${c.level} confidence</span></div><div class="btns"><button class="go" type="button">Agree</button><button class="go alt" type="button">Overrule</button></div>${link}`
+        : `<div class="top"><span>All ${CASES.length} decisions made</span></div><p class="quote">AI suggests. A person decides.</p><p class="why">That is how I design with AI. It drafts, and I check the work.</p><div class="ai">You made the final call every time.</div><div class="btns one"><button class="go alt" type="button">Play again</button></div>${link}`;
       const [a, b] = d.querySelectorAll('.go');
       if (c) { a.onclick = () => this.decide('agree'); b.onclick = () => this.decide('overrule'); }
       else a.onclick = () => { this.i = 0; this.deal(); this.focusDesk(); this.speak('Round two.'); };
@@ -192,7 +197,7 @@
       this.el.stage.classList.add(ok ? 'do-thumb' : 'do-palm');
       this.mood(ok ? 'grin' : 'hmm', 2600);
       const done = this.el.desk.querySelector('.btns');
-      done.className = 'btns one'; done.innerHTML = `<button class="go" type="button">${this.i + 1 < CASES.length ? 'Next case' : 'See the point'}</button>`;
+      done.className = 'btns one'; done.innerHTML = `<button class="go" type="button">${this.i + 1 < CASES.length ? 'Next decision' : 'See the point'}</button>`;
       done.firstChild.onclick = () => { this.i++; this.deal(); this.focusDesk(); if (this.i >= CASES.length) { this.mood('grin', 1800); this.speak('Thanks for the help!'); } else this.speak('What do you think?'); };
       this.focusDesk();
     }
