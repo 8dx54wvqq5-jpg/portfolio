@@ -51,6 +51,8 @@
     ['#pf-writing-folder a', '', OUT],
     ['#pf-writing-folder', 'Open', ''],
     ['.pf-brand .pf-sticker', 'Peel', ''],
+    ['.fg-stk', 'Drag', ''],
+    ['.fg-lanes', 'Scrub', ''],
     ['.pf-sticker', 'Drag', ''],
     ['a[data-frame][href],[data-open]', 'Open', OUT],
     ['[data-copy-email].copied', '', icon('M2.5 6.4 5 8.8 9.5 3.6')],

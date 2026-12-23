@@ -33,6 +33,9 @@
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
 <script defer src="/assets/cursor.js"></script>
 <script defer src="/assets/reveal.js"></script>
+<script defer src="/assets/avatar.js"></script>
+<script defer src="/assets/vinyl.js"></script>
+<script defer src="/assets/about.js"></script>
 
 </head>
 <body>
@@ -46,38 +49,25 @@
     html, body { margin: 0; padding: 0; }
     body { background: #EDEEF0; -webkit-font-smoothing: antialiased; }
     @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes toolsMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    [data-tools-track] { display: flex; gap: 12px; width: max-content; animation: toolsMarquee 28s linear infinite; }
-    [data-tools-viewport]:hover [data-tools-track] { animation-play-state: paused; }
-    [data-tools-viewport] { overflow: hidden; position: relative; margin: 0 -64px; padding: 0 64px; }
-    @media (max-width: 879px) { [data-tools-viewport] { margin: 0 -22px; padding: 0 22px; } }
-    [data-tools-viewport]::before, [data-tools-viewport]::after { content: ""; position: absolute; top: 0; bottom: 0; width: 96px; z-index: 2; pointer-events: none; }
-    [data-tools-viewport]::before { left: 0; background: linear-gradient(90deg, #FFFFFF, rgba(255,255,255,0)); }
-    [data-tools-viewport]::after { right: 0; background: linear-gradient(270deg, #FFFFFF, rgba(255,255,255,0)); }
-    [data-tool-chip] { display: inline-flex; align-items: center; gap: 10px; background: #FAFAFB; border: 1px solid #ECEDF1; border-radius: 11px; padding: 11px 18px 11px 12px; white-space: nowrap; transition: border-color 160ms ease, transform 160ms ease; }
-    [data-tool-chip]:hover { border-color: #D7DAE1; transform: translateY(-1px); }
+    [data-tool-chip] { display: inline-flex; align-items: center; gap: 10px; background: #FAFAFB; border: 1px solid #ECEDF1; border-radius: 11px; padding: 11px 18px 11px 12px; white-space: nowrap; transition: border-color 160ms ease; }
+    [data-tool-chip]:hover { border-color: #9DBDFF; }
     [data-tool-chip] span { font-size: 14px; font-weight: 700; color: #364153; }
     [data-tool-chip-text] { background: transparent; border: 1px dashed #D7DAE1; }
     [data-tool-chip-text] span { color: #6A7282; font-weight: 600; }
-    @media (prefers-reduced-motion: reduce) { [data-tools-track] { animation: none; } }
     ::selection { background: #CFE0FF; }
     a:focus-visible, [tabindex]:focus-visible, button:focus-visible { outline: 2px solid #155DFC; outline-offset: 2px; }
     [data-text-focus] { position: relative; transition: transform 150ms ease, color 150ms ease; }
     [data-text-focus]::before { content: ""; position: absolute; left: -14px; top: 0.45em; width: 3px; height: 0; border-radius: 999px; background: #155DFC; opacity: 0; transition: height 150ms ease, opacity 150ms ease; }
-    [data-about-photo] { outline: 1px solid rgba(0,0,0,0.10); transition: transform 180ms cubic-bezier(0.2,0,0,1), box-shadow 180ms cubic-bezier(0.2,0,0,1); will-change: transform; }
-    [data-about-photo] img { transition: transform 240ms cubic-bezier(0.2,0,0,1); }
     [data-motion-pill] { transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
     @media (hover: hover) and (pointer: fine) {
       [data-text-focus]:hover { transform: translateX(2px); color: #202938 !important; }
       [data-text-focus]:hover::before { height: 1.2em; opacity: 1; }
-      [data-about-photo]:hover { transform: perspective(900px) rotateX(1.4deg) rotateY(-2.2deg) translateY(-3px); box-shadow: 0 12px 34px rgba(16,24,40,0.15) !important; }
-      [data-about-photo]:hover img { transform: scale(1.025); }
-      [data-motion-pill]:hover { transform: translateY(-2px); background: #EFF6FF !important; border-color: #BCD2FF !important; color: #155DFC !important; }
+          [data-motion-pill]:hover { transform: translateY(-2px); background: #EFF6FF !important; border-color: #BCD2FF !important; color: #155DFC !important; }
     }
     [data-nav] { transition: transform 140ms ease; }
     [data-nav]:active { transform: scale(0.97); }
     @media (prefers-reduced-motion: reduce) {
-      [data-text-focus], [data-text-focus]::before, [data-about-photo], [data-about-photo] img, [data-motion-pill] { transition: none; transform: none; }
+      [data-text-focus], [data-text-focus]::before, [data-motion-pill] { transition: none; transform: none; }
       [data-copy-email].copied { animation: none; opacity: 1; transform: none; }
       [data-nav]:active { transform: none; }
     }
@@ -93,10 +83,10 @@
   <div style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
     <div style="display: flex; align-items: center; gap: 4px;">
       <a href="index.html" style="width: 30px; height: 30px; border-radius: 6px; background: #155DFC; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; margin-right: 6px; text-decoration: none;" data-tip="Home">A</a>
-      <div data-toolmsg="Select tool ✦ already active. Scroll to explore." data-tip="Move" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
+      <button type="button" data-fg-tool="move" aria-label="Move tool" aria-pressed="true" data-tip="Move" class="fg-tool">
         <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
-      </div>
-      <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      </button>
+      <button type="button" data-fg-tool="comment" aria-label="Comment tool" aria-pressed="false" data-tip="Comment" class="fg-tool"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14V8a6 6 0 1 1 6 6Z"></path></svg></button>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
       <span style="color: #9AA3B2;">Drafts</span>
@@ -105,7 +95,6 @@
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
 
@@ -117,8 +106,9 @@
     <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Intro</div>
     <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · Experience</div>
     <div data-nav="s1b" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · Beyond work</div>
-    <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Capabilities</div>
-    <div data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Contact</div>
+    <div data-nav="s1c" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · AI setup</div>
+    <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Capabilities</div>
+    <div data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Contact</div>
   </div>
 
   <!-- ====================== CANVAS ====================== -->
@@ -128,7 +118,7 @@
       <!-- 01 · INTRO -->
       <section id="s0" data-frame="s0" data-screen-label="About / Intro">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · Intro</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 72px 64px;">
+        <div data-fg-sel="Intro" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 72px 64px;">
           <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start;">
             <div>
               <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 20px;">ABOUT · SENIOR UX DESIGNER</div>
@@ -138,9 +128,22 @@
               <p data-reveal="2" data-text-focus style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0; max-width: 58ch;">At Fiserv I was also the product owner on 360 Control, and I started restructuring its Figma library so AI tools could read it as well as people. Now I'm doing that kind of work at Citi, with Storybook and an npm package. I think design systems are headed there.</p>
             </div>
             <div data-reveal="2">
-              <div data-about-photo style="width: 100%; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(16,24,40,0.10);">
-                <img src="assets/profile.jpg" alt="Abhikant Nirbhavane" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;">
+              <div class="fg-frame" data-fg-sel="Portrait">
+                <div class="fg-photo" id="fg-photo" data-variant="photo">
+                  <img src="/assets/profile-900.webp" width="900" height="1600" alt="Abhikant Nirbhavane standing on the floor of a stadium before a concert">
+                  <div class="fg-toon"><pf-avatar bust></pf-avatar></div>
+                </div>
               </div>
+              <div class="fg-prop"><span>Variant</span>
+                <div class="fg-seg" role="group" aria-label="Portrait variant"><button type="button" data-fg-variant="photo" aria-pressed="true">Photo</button><button type="button" data-fg-variant="cartoon" aria-pressed="false">Cartoon</button></div>
+              </div>
+              <div class="fg-tray">
+                <span class="fg-slot"><button type="button" class="fg-stk k1" data-look="cap" aria-label="Sticker: MS in HCI. Put it on the cartoon.">MS in<b>HCI</b></button></span>
+                <span class="fg-slot"><button type="button" class="fg-stk k2" data-look="lens" aria-label="Sticker: edge case hunter. Put it on the cartoon.">edge<br>case<br>hunter</button></span>
+                <span class="fg-slot"><button type="button" class="fg-stk k3" data-look="shades" aria-label="Sticker: I code too. Put it on the cartoon.">&lt;/&gt;<b>I code too</b></button></span>
+                <span class="fg-slot"><button type="button" class="fg-stk k4" data-look="blocks" aria-label="Sticker: systems first. Put it on the cartoon.">systems<br>first</button></span>
+              </div>
+              <p class="fg-hint">Drag a sticker onto the portrait, or tap one.</p>
             </div>
           </div>
         </div>
@@ -149,10 +152,20 @@
       <!-- 02 · EXPERIENCE -->
       <section id="s1" data-frame="s1" data-screen-label="About / Experience" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 02 · Experience</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">Experience</h2>
+        <div data-fg-sel="Experience" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <div class="fg-exp-head">
+            <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Experience</h2>
+            <div class="fg-brands">
+              <div class="pf-brand" style="--m: url('/assets/vinyl-citi.webp'); --w: 166px; --h: 104px; --r: 3deg;"><span class="pf-brand-fact" aria-hidden="true">In progress. More soon.</span><a class="pf-sticker" href="/work" draggable="false" aria-label="Citi. Design system, via Hexaware. In progress. Opens all work."><pf-vinyl data-edge="14 158"><img src="/assets/vinyl-citi.webp" width="166" height="104" alt=""></pf-vinyl></a></div>
+              <div class="pf-brand" style="--m: url('/assets/vinyl-fiserv.webp'); --w: 108px; --h: 108px; --r: -5deg;"><span class="pf-brand-fact" aria-hidden="true">33% fewer task steps</span><a class="pf-sticker" href="/dispute-workspace" draggable="false" aria-label="Fiserv. Senior UX, 2023 to 2026. 33% fewer task steps. Opens Disputes Workspace."><pf-vinyl data-edge="25 127"><img src="/assets/vinyl-fiserv.webp" width="108" height="108" alt=""></pf-vinyl></a></div>
+              <div class="pf-brand" style="--m: url('/assets/vinyl-target.webp'); --w: 108px; --h: 108px; --r: 4deg;"><span class="pf-brand-fact" aria-hidden="true">Zero UX defects after launch</span><a class="pf-sticker" href="/dispute-workspace" draggable="false" aria-label="Target. Disputes Workspace launch. Zero UX defects after launch. Opens Disputes Workspace."><pf-vinyl data-edge="25 127"><img src="/assets/vinyl-target.webp" width="108" height="108" alt=""></pf-vinyl></a></div>
+              <div class="pf-brand" style="--m: url('/assets/vinyl-desjardins.webp'); --w: 98px; --h: 110px; --r: -3deg;"><span class="pf-brand-fact" aria-hidden="true">Phase 1 shipped early</span><a class="pf-sticker" href="/360-control" draggable="false" aria-label="Desjardins. 360 Control rewrite. Phase 1 shipped early. Opens 360 Control."><pf-vinyl data-edge="22 124"><img src="/assets/vinyl-desjardins.webp" width="98" height="110" alt=""></pf-vinyl></a></div>
+              <div class="pf-brand" style="--m: url('/assets/vinyl-banfield.webp'); --w: 109px; --h: 110px; --r: 5deg;"><span class="pf-brand-fact" aria-hidden="true">Web and iOS for vet teams</span><a class="pf-sticker" href="/banfield" draggable="false" aria-label="Banfield. Clinical tools, via Photon. Opens the Banfield case study."><pf-vinyl data-edge="21 132"><img src="/assets/vinyl-banfield.webp" width="109" height="110" alt=""></pf-vinyl></a></div>
+            </div>
+          </div>
+          <div id="fg-tl" class="fg-tl"></div>
           <div style="display: grid; gap: 0;">
-            <div data-reveal="1" style="display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid #ECEDF1; align-items: start;">
+            <div data-org="Citi" data-from="2026" data-to="2026" data-reveal="1" style="display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid #ECEDF1; align-items: start;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; padding-top: 3px;">2026 – Present</div>
               <div>
                 <h3 style="font-size: 19px; font-weight: 800; margin: 0 0 6px;">UX Designer · Hexaware, for Citi</h3>
@@ -160,7 +173,7 @@
               </div>
               <div></div>
             </div>
-            <div data-reveal="1" style="display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid #ECEDF1; align-items: start;">
+            <div data-org="Fiserv" data-from="2023" data-to="2026" data-reveal="1" style="display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid #ECEDF1; align-items: start;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; padding-top: 3px;">2023 – 2026</div>
               <div>
                 <h3 style="font-size: 19px; font-weight: 800; margin: 0 0 6px;">Senior UX Designer · Fiserv</h3>
@@ -172,7 +185,7 @@
                 <a href="/360-control" data-motion-pill style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; border: 1px solid #D6E4FF; border-radius: 999px; padding: 5px 12px; text-decoration: none;" style-hover="background: #EFF6FF;">360 →</a>
               </div>
             </div>
-            <div data-reveal="2" style="display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid #ECEDF1; border-bottom: 1px solid #ECEDF1; align-items: start;">
+            <div data-org="Zywave" data-from="2022" data-to="2022" data-reveal="2" style="display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid #ECEDF1; border-bottom: 1px solid #ECEDF1; align-items: start;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; padding-top: 3px;">2022</div>
               <div>
                 <h3 style="font-size: 19px; font-weight: 800; margin: 0 0 6px;">UX Designer · Zywave</h3>
@@ -184,21 +197,21 @@
             </div>
           </div>
           <div style="display: grid; gap: 0;">
-            <div data-reveal="3" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #ECEDF1; align-items: start;">
+            <div data-org="Photon" data-from="2021" data-to="2022" data-reveal="3" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #ECEDF1; align-items: start;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; padding-top: 2px;">2021 – 2022</div>
               <div>
                 <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 5px;">UX Designer · Photon</h3>
                 <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0; max-width: 60ch;">Clinical workflows for Banfield veterinary hospitals on web and iOS, and iPad reading features for Follett's school library app. I also designed and A/B tested an educational tablet experience for children.</p>
               </div>
             </div>
-            <div data-reveal="3" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #ECEDF1; align-items: start;">
+            <div data-org="Logile" data-from="2018" data-to="2019" data-reveal="3" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #ECEDF1; align-items: start;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; padding-top: 2px;">2018 – 2019</div>
               <div>
                 <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 5px;">UI/UX Designer · Logile</h3>
                 <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0; max-width: 60ch;">Workforce management interfaces and a configurable retail food safety platform, from the logs a frontline worker fills in to the KPI dashboards above them.</p>
               </div>
             </div>
-            <div data-reveal="3" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; align-items: start;">
+            <div data-org="Dzynestudio" data-from="2017" data-to="2018" data-reveal="3" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; align-items: start;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; padding-top: 2px;">2017 – 2018</div>
               <div>
                 <h3 style="font-size: 16px; font-weight: 700; margin: 0 0 5px;">Product and Brand Designer · Dzynestudio</h3>
@@ -208,7 +221,7 @@
           </div>
           <div style="display: grid; gap: 0; margin-top: 32px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding-bottom: 12px; border-bottom: 1px solid #ECEDF1;">EDUCATION</div>
-            <div data-reveal="4" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #ECEDF1; align-items: baseline;">
+            <div data-org="MS in HCI" data-from="2019" data-to="2021" data-reveal="4" style="display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #ECEDF1; align-items: baseline;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">M.S.</div>
               <h3 style="font-size: 16px; font-weight: 700; margin: 0;">Human–Computer Interaction · Indiana University</h3>
             </div>
@@ -223,46 +236,91 @@
       <!-- 03 · 3D PRINTING WITH CLAUDE -->
       <section id="s1b" data-frame="s1b" data-screen-label="About / 3D printing" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · Beyond work</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Beyond work" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px;">Off the clock, I make things with AI</h2>
           <p data-reveal="0" style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0 0 36px; max-width: 62ch;">I love making physical things. I design and print objects on a 3D printer, and I built and flashed the firmware for a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.</p>
-          <figure data-reveal="1" data-about-photo style="margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(16,24,40,0.10);">
-            <img src="assets/build-bench.svg" alt="Illustration of a 3D printer building a layered object next to a small round touchscreen gadget" style="display: block; width: 100%; height: auto;">
-          </figure>
+          <div class="fg-bench" data-fg-sel="Workbench">
+            <div id="fg-bench-art"><img src="/assets/build-bench.svg" alt="Illustration of a 3D printer building a vase next to a small round touchscreen gadget" style="display: block; width: 100%; height: auto;"></div>
+            <div class="fg-bench-bar">
+              <button type="button" id="fg-send" class="fg-btn">Send it</button>
+              <input id="fg-layer" type="range" min="0" max="24" step="1" aria-label="Print layer">
+              <output id="fg-layer-out" for="fg-layer">Layer 0 of 24</output>
+            </div>
+          </div>
+          <p class="fg-hint">Claude checks the file. Nothing prints until I say send it.</p>
+        </div>
+      </section>
+
+      <section id="s1c" data-frame="s1c" data-screen-label="About / AI setup" style="margin-top: 64px;">
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · AI setup</span></div>
+        <div data-fg-sel="AI setup" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px;">I run my own AI setup, and I decide what it can do</h2>
+          <p data-reveal="0" style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0 0 36px; max-width: 62ch;">This is my personal setup. I pick the tools, set the limits, and check the work. It keeps asking me the same questions I design for at work: how sure is the AI, and who decides?</p>
+
+          <div class="fg-label">ONE RULE, UP CLOSE</div>
+          <p class="fg-kit-lead">I built an inbox sorter that tries my own written rules first. When none of them fit, it asks Jev, a TypeSafe model that picks one answer and says how sure it is. It started in shadow mode, where its answers are only logged next to my rules so I can compare them.</p>
+          <div class="fg-flow" id="fg-flow" data-fg-sel="Inbox sorter">
+            <div class="fg-nodes">
+              <div class="fg-node"><span>Input</span><b>New email</b></div>
+              <div class="fg-node"><span>My rules</span><b>No match</b></div>
+              <div class="fg-node fg-jev"><span>Jev is this sure</span><b id="fg-sure">0.62</b></div>
+              <div class="fg-node fg-out"><span>Result</span><b id="fg-verdict" aria-live="polite">Waits for me</b></div>
+            </div>
+            <div class="fg-bench-bar">
+              <label for="fg-conf">Confidence</label>
+              <input id="fg-conf" type="range" min="0.5" max="1" step="0.01">
+              <output for="fg-conf">My cutoff is 0.75</output>
+            </div>
+          </div>
+          <p class="fg-hint">Drag the slider. The cutoff is the real one, the email is made up.</p>
+
+          <div class="fg-label" style="margin-top: 44px;">WHAT EACH TOOL IS ALLOWED TO DO</div>
+          <div class="fg-kit">
+            <div class="fg-kit-row"><div><b>Claude Code</b><span>Builds with me</span></div><p>It writes most of the code for this site. I give the direction, review what comes back, and say when it ships.</p></div>
+            <div class="fg-kit-row"><div><b>treg</b><span>Finds live data</span></div><p>My agents search one catalog when a job needs outside data. They see the price before the call, and the keys stay on the server.</p></div>
+            <div class="fg-kit-row"><div><b>Hindsight</b><span>Remembers</span></div><p>Claude, ChatGPT, Cursor and Codex share one memory, so I don't explain a decision four times. In Claude Code, a check I run blocks a save that looks like a password or a card number.</p></div>
+            <div class="fg-kit-row"><div><b>SkillSpector</b><span>Checks new skills</span></div><p>Before a new skill is installed, it gets scanned. I see the result, then I say yes or no.</p></div>
+          </div>
+
+          <div class="fg-label" style="margin-top: 44px;">WHEN IT GOES WRONG</div>
+          <div class="fg-kit">
+            <div class="fg-kit-row"><div><b>A wrong answer</b><span>This site's chatbot</span></div><p>In testing, it said my Banfield screens were child-friendly. They aren't. It had mixed up two projects, so its rules now keep each fact with its own project.</p></div>
+            <div class="fg-kit-row"><div><b>A restart loop</b><span>Muse gadget</span></div><p>The gadget kept restarting because its microphone answered at a different address than the code expected. I worked through it with Claude, and the fix is public. <a href="https://github.com/8dx54wvqq5-jpg/muse-gadget-sdk/commit/2ea7fa3" target="_blank" rel="noopener">See the code change →</a></p></div>
+          </div>
         </div>
       </section>
 
       <!-- 04 · CAPABILITIES -->
       <section id="s2" data-frame="s2" data-screen-label="About / Capabilities" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Capabilities</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Capabilities</span></div>
+        <div data-fg-sel="Capabilities" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">What I bring</h2>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;">
             <div data-reveal="1">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">PRODUCT DESIGN</div>
-              <div style="display: grid; gap: 10px; font-size: 14.5px; color: #364153; line-height: 1.5;">
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">End-to-end enterprise UX</div>
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Information architecture</div>
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Data-dense interface design</div>
-                <div>Prototyping, including with Claude Code and Copilot</div>
+              <div class="fg-caps">
+                <a class="fg-cap" href="/dispute-workspace">End-to-end enterprise UX<span>Disputes →</span></a>
+                <a class="fg-cap" href="/360-control">Information architecture<span>360 Control →</span></a>
+                <a class="fg-cap" href="/food-safety">Data-dense interface design<span>Food Safety →</span></a>
+                <a class="fg-cap" href="/ai-dispute-intake#s4-5">Prototyping, including with Claude Code and Copilot<span>AI Intake →</span></a>
               </div>
             </div>
             <div data-reveal="2">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">SYSTEMS</div>
-              <div style="display: grid; gap: 10px; font-size: 14.5px; color: #364153; line-height: 1.5;">
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Design systems from scratch</div>
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Extending established languages</div>
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Component libraries (45+ comps)</div>
-                <div>Accessibility-minded patterns</div>
+              <div class="fg-caps">
+                <a class="fg-cap" href="/design-system">Design systems from scratch<span>Design System →</span></a>
+                <a class="fg-cap" href="/cpq">Extending established languages<span>CPQ →</span></a>
+                <a class="fg-cap" href="/design-system">Component libraries (45+ comps)<span>Design System →</span></a>
+                <a class="fg-cap" href="/design-system">Accessibility-minded patterns<span>Design System →</span></a>
               </div>
             </div>
             <div data-reveal="3">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 12px;">HIGH-STAKES DOMAINS</div>
-              <div style="display: grid; gap: 10px; font-size: 14.5px; color: #364153; line-height: 1.5;">
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">AI workflows &amp; explainability</div>
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Compliance &amp; auditability</div>
-                <div style="border-bottom: 1px solid #F1F2F5; padding-bottom: 10px;">Fintech operations</div>
-                <div>Product ownership</div>
+              <div class="fg-caps">
+                <a class="fg-cap" href="/ai-dispute-intake">AI workflows &amp; explainability<span>AI Intake →</span></a>
+                <a class="fg-cap" href="/food-safety">Compliance &amp; auditability<span>Food Safety →</span></a>
+                <a class="fg-cap" href="/dispute-workspace">Fintech operations<span>Disputes →</span></a>
+                <a class="fg-cap" href="/360-control">Product ownership<span>360 Control →</span></a>
               </div>
             </div>
           </div>
@@ -293,21 +351,24 @@
             </div>
 
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 16px; letter-spacing: 0.02em;">TOOLS</div>
-            <div data-tools-viewport>
-              <div data-tools-track>
+            <div class="fg-al">
+              <div class="fg-al-stage"><div id="fg-al" class="fg-al-frame">
                 <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#F24E1E"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></g></svg><span>Figma</span></div>
                 <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#000000"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></g></svg><span>Cursor</span></div>
                 <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#D97757"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></svg><span>Claude Code</span></div>
                 <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#000000"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></g></svg><span>Notion</span></div>
                 <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#81ACEC"/><g transform="translate(5.5,5.5) scale(0.359)" fill="#FFFFFF"><path d="M39 24H24V6H6V24H24V39H0V6H6V0H39V24Z"/></g></svg><span>Paper</span></div>
-                <div data-tool-chip data-tool-chip-text><span>Design Engineer</span></div>
-
-                <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#F24E1E"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></g></svg><span>Figma</span></div>
-                <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#000000"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></g></svg><span>Cursor</span></div>
-                <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#D97757"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></g></svg><span>Claude Code</span></div>
-                <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#000000"/><g transform="translate(4,4) scale(0.5833)" fill="#FFFFFF"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></g></svg><span>Notion</span></div>
-                <div data-tool-chip><svg width="22" height="22" viewBox="0 0 22 22"><rect width="22" height="22" rx="6" fill="#81ACEC"/><g transform="translate(5.5,5.5) scale(0.359)" fill="#FFFFFF"><path d="M39 24H24V6H6V24H24V39H0V6H6V0H39V24Z"/></g></svg><span>Paper</span></div>
-                <div data-tool-chip data-tool-chip-text><span>Design Engineer</span></div>
+                <div data-tool-chip data-tool-chip-text><span>Codex</span></div>
+                <div data-tool-chip data-tool-chip-text><span>Jev</span></div>
+                <div data-tool-chip data-tool-chip-text><span>treg</span></div>
+                <div data-tool-chip data-tool-chip-text><span>Hindsight</span></div>
+              </div></div>
+              <div class="fg-al-panel">
+                <div class="fg-al-t">Auto layout</div>
+                <div class="fg-prop"><span>Flow</span><div class="fg-seg" role="group" aria-label="Flow"><button type="button" data-al-flow="row" aria-pressed="true">Row</button><button type="button" data-al-flow="column" aria-pressed="false">Column</button></div></div>
+                <div class="fg-prop"><span>Align</span><div class="fg-seg" role="group" aria-label="Align"><button type="button" data-al-align="flex-start" aria-pressed="true">Left</button><button type="button" data-al-align="center" aria-pressed="false">Center</button><button type="button" data-al-align="flex-end" aria-pressed="false">Right</button></div></div>
+                <div class="fg-prop"><label for="fg-gap">Gap</label><input id="fg-gap" type="range" min="0" max="32" step="1" aria-label="Gap in pixels"></div>
+                <pre id="fg-css" class="fg-css"></pre>
               </div>
             </div>
           </div>
@@ -316,8 +377,8 @@
 
       <!-- 04 · CONTACT -->
       <section id="s3" data-frame="s3" data-screen-label="About / Contact" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Contact</span></div>
-        <div style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 72px 64px; color: #fff;">
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Contact</span></div>
+        <div data-fg-sel="Contact" style="position: relative; background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 72px 64px; color: #fff;">
           <h2 data-reveal="1" style="font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 20px; max-width: 18ch;">If you're building something complicated, I'd like to hear about it.</h2>
           <div data-reveal="2" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 32px;">
             <a href="mailto:abhikant5540@gmail.com?subject=Hi%20there" style="background: #155DFC; color: #fff; font-size: 15px; font-weight: 800; padding: 14px 24px; border-radius: 8px; text-decoration: none;" style-hover="background: #2B70FF;">Email me</a>
@@ -341,6 +402,8 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   componentDidMount() {
+    window.__aboutReady = true;
+    window.dispatchEvent(new Event("about:ready")); // assets/about.js starts here
     const addr = ["abhikant5540", "gmail.com"].join("@");
     document.querySelectorAll("[data-email]").forEach((el) => {
       el.setAttribute("href", "mailto:" + addr + "?subject=Hi there");

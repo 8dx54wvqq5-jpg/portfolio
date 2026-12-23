@@ -19,6 +19,7 @@ exports.about = `
 - MS in Human-Computer Interaction, Indiana University (IUPUI), 2021
 - Specializes in enterprise UX for financial workflows
 - Tools: Figma, Claude, Cursor, FigJam, Maze, Dovetail
+- Runs a personal AI setup and sets its limits. An inbox sorter tries written rules first, then asks Jev, a TypeSafe model; the cutoff is 0.75, and below it the email waits for me. treg finds live data for agents, Hindsight is one memory shared by Claude, ChatGPT, Cursor and Codex, and SkillSpector scans new skills before I approve them. This is personal, not client work. More on /about.
 - Off the clock: designs and prints objects on a 3D printer, and built a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.
 
 ## Current work at Citi (in progress)

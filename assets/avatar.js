@@ -1,4 +1,4 @@
-// <pf-avatar>: the interactive self-portrait on the home page. Add `mini` for the face only, and `quiet` to hide its speech bubble.
+// <pf-avatar>: the interactive self-portrait on the home and About pages. Add `mini` for the face only, `quiet` to hide its speech bubble, and `bust` to fill its parent without the decision game.
 // A custom element, so support.js can rebuild the page around it and it sets itself up again.
 (function () {
   if (customElements.get('pf-avatar')) return;
@@ -126,6 +126,11 @@
     :host([mini]) :is(.swap, .desk) { display: none; }
     :host([mini]) .say { left: 88%; right: auto; top: -4px; width: max-content; max-width: 98px; font-size: 14px; }
     :host([quiet]) .say { display: none; }
+    :host([bust]), :host([bust]) :is(.card, .stage) { height: 100%; }
+    :host([bust]) :is(.card, .stage) { border: 0; border-radius: 0; box-shadow: none; }
+    :host([bust]) svg { width: 480px; height: 356px; margin-left: -240px; }
+    :host([bust]) .poke { top: auto; bottom: 0; width: 190px; height: 300px; margin-left: -95px; }
+    :host([bust]) .desk { display: none; }
     @media (hover: hover) { .go:hover { background: #0F4AD0; } .go.alt:hover { background: #EEF3FF; } .swap:hover { transform: rotate(0); } .link:hover b { text-decoration: underline; } }
     @media (prefers-reduced-motion: reduce) { *, .hand { animation: none !important; transition: none !important; } }`;
 
