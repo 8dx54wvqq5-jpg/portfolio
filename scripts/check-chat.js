@@ -1,6 +1,6 @@
 // Checks the chatbot's content against the site.
 //   node scripts/check-chat.js          files only
-//   node scripts/check-chat.js --live   also asks abhikant.com about every project
+//   node scripts/check-chat.js --live   also asks the bot on abhikant.com
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const root = path.join(__dirname, '..');
 const c = require('../api/_content.js');
@@ -16,13 +16,13 @@ for (const p of c.projects) {
 assert(!JSON.stringify(c).includes('\u2014'), 'Em dash in the content');
 console.log(`ok: ${c.projects.length} projects match the site`);
 
+// One question only: Groq's free plan allows 100 a day.
 if (process.argv.includes('--live')) (async () => {
-  const bad = (await Promise.all(c.projects.map(async (p) => {
-    const r = await fetch('https://abhikant.com/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: [{ role: 'user', content: `Tell me about ${p.name}.` }] }) });
-    const { reply = '' } = await r.json().catch(() => ({}));
-    return r.ok && reply.includes(p.path) && /FOLLOWUPS:/.test(reply) ? null : `${p.name}: ${r.status} ${reply.slice(0, 160)}`;
-  }))).filter(Boolean);
-  console.log(bad.length ? 'Needs a look:\n' + bad.join('\n') : 'ok: live answers link every project');
-  process.exitCode = bad.length ? 1 : 0;
+  const r = await fetch('https://abhikant.com/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: [{ role: 'user', content: 'List all of your case studies, one per line, name and link only.' }] }) });
+  const { reply = '' } = await r.json().catch(() => ({}));
+  const missing = c.projects.filter((p) => !reply.includes(p.path)).map((p) => p.name);
+  const ok = r.ok && !missing.length && /FOLLOWUPS:/.test(reply);
+  console.log(ok ? 'ok: the live bot answers and links every project' : `Needs a look (HTTP ${r.status}). Missing: ${missing.join(', ')}\n${reply}`);
+  process.exitCode = ok ? 0 : 1;
 })();

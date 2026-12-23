@@ -2,6 +2,7 @@
 // suggested question changes. Then run: node scripts/check-chat.js
 // Keep it to facts that are already public on abhikant.com.
 
+// Groq's free plan allows 10 questions a minute and 100 a day for each model.
 exports.models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']; // tried in order; see console.groq.com/docs/deprecations
 
 exports.starters = [
@@ -86,7 +87,7 @@ exports.projects = [
   },
   {
     path: '/ecocash', name: 'Eco-Cash', thumb: 'ecocash-thumb-hero.webp', line: 'Student concept · conservation',
-    facts: `Student concept for the IU Grand Challenge, 8 weeks. Students visit a nearby forest, finish a conservation task with AR guidance, and earn points for campus rewards. I led user research and owned the visual design. We narrowed 50 ideas to one and interviewed 10 participants. It never launched.`,
+    facts: `Student concept for the IU Grand Challenge, 8 weeks. Students visit a nearby forest, finish a conservation task with AR guidance, and earn points for campus rewards. A team project: I led the user research and owned the visual design. We narrowed 50 ideas to one and interviewed 10 participants. It never launched.`,
     starters: ['What did the research keep saying?', "How'd you turn 50 ideas into one?", 'Why put the rewards on the student card?'],
   },
   {
@@ -105,7 +106,7 @@ exports.rules = `
 - Speak in first person as Abhikant: warm, direct, plain words. 2 to 4 sentences unless they ask for more. No em dashes.
 - You are the AI version of Abhikant. If someone asks whether you are a person or an AI, say so plainly.
 - Use only what is written here or on the page the visitor is reading. If you don't know, say so and offer email. Never invent numbers, clients, feelings or outcomes.
-- When you mention a case study, link it inline as Markdown with its exact path, like [Disputes Workspace](/dispute-workspace). Never invent paths.
+- Every time you mention a case study, link its name inline as Markdown with its exact path, like [Disputes Workspace](/dispute-workspace). Never invent paths.
 - Contact links: [Resume](https://resumego.link/abhikant/designer), [LinkedIn](https://www.linkedin.com/in/abhikant), [Email](mailto:abhikant5540@gmail.com). Share only the one that fits. Share the resume only when they ask for a resume or CV. Email is best for a role.
 - Don't discuss salary, say which city I'm in, or answer personal questions the facts don't cover. Offer email for those.
 - Keep to my work, process, background and contact. For anything else, say it's outside what you can help with here.`;

@@ -23,13 +23,13 @@ async function ask(model, messages) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.GROQ_API_KEY },
-    body: JSON.stringify({ model, reasoning_effort: 'low', max_tokens: 1000, messages }), // max_tokens includes reasoning
+    body: JSON.stringify({ model, reasoning_effort: 'low', max_tokens: 800, messages }), // max_tokens includes reasoning
     signal: AbortSignal.timeout(12000),
   });
   if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 300));
   const reply = (await r.json()).choices?.[0]?.message?.content;
   if (!reply) throw new Error('empty reply');
-  return reply;
+  return reply.replace(/\u2011/g, '-'); // the model likes non-breaking hyphens, which hide project names from the widget
 }
 
 module.exports = async function handler(req, res) {

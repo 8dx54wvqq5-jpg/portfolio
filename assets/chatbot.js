@@ -164,6 +164,8 @@
       if (p && cards.indexOf(p) < 0 && cards.length < 2 && url !== location.pathname) cards.push(p);
       return whole;
     });
+    // no link in the answer: fall back to projects it names
+    if (!cards.length) cards = info.projects.filter(function (p) { return p.path !== location.pathname && text.indexOf(p.name) >= 0; }).slice(0, 2);
     function words(s) { // each word fades in on its own
       return s.replace(/[^\s]+/g, function (w) { return '<span class="ab-w" style="--n:' + n++ + '">' + w + '</span>'; });
     }
