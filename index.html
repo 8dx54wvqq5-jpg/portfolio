@@ -103,16 +103,21 @@
     @media (max-width: 1360px) {
       .pf-brand[style*="citi"] { translate: -86px -92px; }
       .pf-sticker[data-look="lens"] { translate: -362px -678px; }
-      #edge-more { top: 26% !important; }
     }
     /* wide windows leave a left margin (flyToHeroReveal), so these two hang off the left edge of the intro */
     @media (min-width: 1600px) {
       .pf-sticker[data-look="cap"] { translate: -180px -582px; }
       #pf-writing-folder { translate: -821px -33px; }
     }
-    /* the minimap covers content, so it waits for the first pan or zoom; short windows drop the hint pill */
+    /* the minimap covers content, so it waits for the first pan or zoom */
     body:not(.pf-moved) #minimap { visibility: hidden; }
-    @media (max-height: 820px) { #hint { display: none !important; } }
+    @media (max-height: 670px) { #hint { display: none !important; } }
+    /* short windows: the scroll cue takes the place of the "edit access" sticker; the hint pill says the same thing */
+    @media (max-height: 760px) { .pf-sticker--hint { display: none; } }
+    @media (max-height: 760px) and (max-width: 1599px) { #edge-more { left: 600px !important; } }
+    /* zoomed far out, a click anywhere on a card zooms to it */
+    .is-far pf-avatar, .is-far .pf-sticker { pointer-events: none !important; }
+    .is-far [data-frame], .is-far [data-frame] * { cursor: zoom-in !important; }
     .pf-brand::before { content: ""; position: absolute; inset: 0; z-index: 2; transform: rotate(var(--r)); background: #DDE1E8; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; } /* mark left on the canvas */
     .pf-brand-fact { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font-family: "Bradley Hand", "Segoe Print", cursive; font-size: 16px; font-weight: 700; line-height: 1.1; color: #1F2937; }
     .pf-brand .pf-sticker { pointer-events: auto; cursor: grab; border-radius: 24px; text-decoration: none; }
@@ -357,7 +362,7 @@
       #hint { transition: none; }
       #hint.hint--coach { animation: none; }
     }
-    @keyframes edgeMoreBob { 0%, 100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(5px); } }
+    @keyframes edgeMoreBob { 0%, 100% { transform: translateX(-50%); } 50% { transform: translateX(-50%) translateY(4px); } }
     @media (prefers-reduced-motion: reduce) { #edge-more { animation: none !important; } }
     @media (prefers-reduced-motion: reduce) { .pf-sticker { animation: none !important; } .pf-card, .pf-chip, .pf-real-sticker, .pf-word-sticker, .pf-logo-disc, .pf-sticker-more, .pf-sticker-icon, .pf-hci-logo, .pf-folder-wrap, .pf-folder-wrap::before, .pf-sticker--quiet .pf-word-sticker::before { transition: none; } .pf-chip:hover { transform: none; } .pf-real-sticker:hover, .pf-word-sticker:hover, .pf-sticker--quiet .pf-word-sticker:hover, .pf-sticker--quiet:focus-within .pf-word-sticker, .pf-writing-paper:hover .pf-folder-wrap, .pf-writing-paper:focus-within .pf-folder-wrap { transform: rotate(var(--r)); } .pf-real-sticker:hover .pf-logo-disc, .pf-word-sticker:hover .pf-logo-disc, .pf-sticker--quiet .pf-word-sticker:hover .pf-sticker-icon, .pf-sticker--quiet:focus-within .pf-sticker-icon, .pf-sticker--hci .pf-word-sticker:hover .pf-hci-logo, .pf-sticker--hci:focus-within .pf-hci-logo { transform: none; } .pf-sheen { display: none; } .pf-canvas-hint::before { animation: none; } .pf-sticker.is-wiggling .pf-real-sticker, .pf-sticker.is-wiggling .pf-word-sticker { animation: none !important; } }
     @keyframes heroRing { 0%,100% { opacity: .18; transform: scale(1); } 50% { opacity: .06; transform: scale(1.08); } }
@@ -622,7 +627,7 @@
 
   <!-- ====================== SPATIAL VIEWPORT ====================== -->
   <div id="viewport" style="position: fixed; top: 48px; left: 248px; right: 260px; bottom: 0; overflow: hidden; cursor: grab; background-image: radial-gradient(#D9DBE0 1px, transparent 1px); background-size: 24px 24px; user-select: none;">
-    <div id="plane" style="position: absolute; left: 0; top: 0; width: 4000px; height: 4000px; transform-origin: 0 0; will-change: transform;">
+    <div id="plane" style="position: absolute; left: 0; top: 0; width: 2900px; height: 6000px; transform-origin: 0 0; will-change: transform;">
 
       <!-- ============ FRAME · HERO ============ -->
       <div data-screen-label="Home / Intro">
@@ -680,7 +685,7 @@
 	        <a class="pf-sticker" href="/banfield" draggable="false" aria-label="Banfield. Clinical tools, via Photon. Web and iOS for vet teams. Opens the Banfield case study." style="left: 0px; top: 0px;"><span class="pf-slap" style="display: block; --d: 1.46s;"><pf-vinyl data-edge="21 132"><img src="assets/vinyl-banfield.webp" width="109" height="110" alt=""></pf-vinyl></span></a>
 	      </div>
 	      <!-- ============ FLOATING STICKERS (quiet paper proof layer) ============ -->
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="tangle" aria-label="Sticker: Complicated work made clear. Eight years of enterprise UX." style="left: 2100px; top: 176px; animation: stickerFloatA 7.5s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="tangle" aria-label="Sticker: Complicated work made clear. Eight years of enterprise UX." style="left: 1212px; top: 1230px; animation: stickerFloatA 7.5s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.10s; --r: -5deg; --z: 6; background: #fff; border-radius: 14px; padding: 7px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #155DFC; border-radius: 9px; padding: 14px 18px; text-align: center;">
 	            <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 27px; color: #fff; line-height: 0.95; letter-spacing: -0.5px;">complicated<br>work</div>
@@ -694,7 +699,7 @@
 	      <div class="pf-sticker pf-sticker--parked" role="button" tabindex="0" aria-label="Sticker: Fintech. Disputes, cards, and quoting in regulated workflows." style="left: 1356px; top: 790px; animation: stickerFloatB 7s ease-in-out infinite;">
 	        <div class="pf-word-sticker" style="--r: 5deg; --z: 4; --accent: #0F766E; --ink: #fff;"><span class="pf-sticker-more">regulated financial workflows</span><strong>Fintech</strong><span>disputes, cards, quoting</span></div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="blocks" aria-label="Sticker: Systems first. Scale, roles, and compliance." style="left: 2578px; top: 1640px; animation: stickerFloatC 7.2s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="blocks" aria-label="Sticker: Systems first. Scale, roles, and compliance." style="left: 1160px; top: 3180px; animation: stickerFloatC 7.2s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.42s; --r: 5deg; --z: 5; width: 150px; height: 132px; filter: drop-shadow(0 10px 18px rgba(21,23,28,0.28));">
 	          <div style="position: absolute; left: 19px; top: 62px; width: 102px; height: 55px; background: #fff; border-radius: 10px; transform: rotate(-4deg);"></div>
 	          <div style="position: absolute; left: 11px; top: 41px; width: 118px; height: 60px; background: #FFC931; border: 4px solid #fff; border-radius: 10px; transform: rotate(2deg); box-sizing: border-box;"></div>
@@ -703,7 +708,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="loop" aria-label="Sticker: Human in the loop. AI that explains itself." style="left: 2652px; top: 935px; animation: stickerFloatA 7.8s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="loop" aria-label="Sticker: Human in the loop. AI that explains itself." style="left: 1240px; top: 1730px; animation: stickerFloatA 7.8s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.50s; --r: 8deg; --z: 4; width: 128px; height: 128px; background: #fff; border-radius: 50%; box-shadow: 0 10px 22px rgba(21,23,28,0.22); display: flex; align-items: center; justify-content: center;">
 	          <div style="width: 110px; height: 110px; border-radius: 50%; background: #155DFC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;">
 	            <div style="font-size: 26px; color: #fff; line-height: 1;">↻</div>
@@ -714,7 +719,7 @@
 	      <div class="pf-sticker pf-sticker--quiet pf-sticker--hint" role="button" tabindex="0" aria-label="Hint: you have edit access on this canvas. Peel the stickers, pan around, click a card to open the work." style="left: 560px; top: 984px; animation: stickerFloatA 7.4s ease-in-out infinite;">
         <div class="pf-word-sticker" style="--r: -3deg; --z: 7;"><span class="pf-sticker-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor"><path d="M11 15V7.5a2 2 0 0 1 4 0V13m0-.5V6a2 2 0 0 1 4 0v7m0-1.5V9a2 2 0 0 1 4 0v8c0 4.4-3 8-8 8-3.3 0-5.4-1.6-7-4.5l-2.2-4a2 2 0 0 1 3.2-2.3L11 17" stroke-width="2"/></svg></span><span><strong>You have edit access</strong><span>Peel the stickers, pan around, click a card to open it</span></span></div>
       </div>
-      <div class="pf-sticker" role="button" tabindex="0" data-look="headset" aria-label="Sticker: AI you can audit. Confidence, reasoning, override." style="left: 2590px; top: 1225px; animation: stickerFloatB 7s ease-in-out infinite;">
+      <div class="pf-sticker" role="button" tabindex="0" data-look="headset" aria-label="Sticker: AI you can audit. Confidence, reasoning, override." style="left: 1222px; top: 1950px; animation: stickerFloatB 7s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.34s; --r: -7deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 12px 14px; width: 180px; box-sizing: border-box;">
 	            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
@@ -731,7 +736,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Components. 45 plus shipped, WCAG AA." style="left: 2200px; top: 1480px; animation: stickerFloatC 6.8s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" aria-label="Sticker: Components. 45 plus shipped, WCAG AA." style="left: 1150px; top: 3060px; animation: stickerFloatC 6.8s ease-in-out infinite;">
 	        <div class="pf-pack" style="--r: -6deg; --z: 4; background: #fff; border-radius: 12px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="border: 2px dashed #9747FF; border-radius: 7px; padding: 10px 14px; background: #F8F5FF; display: flex; align-items: center; gap: 10px;">
 	            <div style="font-size: 20px; color: #9747FF; line-height: 1;">◇</div>
@@ -750,7 +755,7 @@
 	          </div>
 	        </div>
 	      </div>
-	      <div class="pf-sticker" role="button" tabindex="0" data-look="shades" aria-label="Sticker: Design in code. Prototypes built in VS Code with Claude Code, a design system with do's and don'ts that AI agents follow, and design changes proposed as pull requests." style="left: 2572px; top: 1870px; animation: stickerFloatB 7.6s ease-in-out infinite;">
+	      <div class="pf-sticker" role="button" tabindex="0" data-look="shades" aria-label="Sticker: Design in code. Prototypes built in VS Code with Claude Code, a design system with do's and don'ts that AI agents follow, and design changes proposed as pull requests." style="left: 1146px; top: 3380px; animation: stickerFloatB 7.6s ease-in-out infinite;">
 	        <div class="pf-pack pf-slap" style="--d: 1.26s; --r: 4deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 10px 12px 12px; width: 188px; box-sizing: border-box;">
 	            <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 9px;">
@@ -815,13 +820,13 @@
 
       <!-- ============ STICKY NOTE ============ -->
       <div data-fade="1" style="position: absolute; left: 1620px; top: 156px; width: 190px; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 4px; padding: 16px; transform: rotate(-3deg); box-shadow: 0 4px 10px rgba(16,24,40,0.08);">
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #92400E;">the case studies live over here ↘</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #92400E;">more work lives over here ↘</div>
       </div>
 
       <!-- ============ FRAME · DWS ============ -->
       <div data-screen-label="Home / DWS">
-        <div data-flab="dws" style="position: absolute; left: 1760px; top: 292px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / disputes-workspace</div>
-        <a data-frame="dws" data-fade="1" href="/dispute-workspace" style="position: absolute; left: 1760px; top: 320px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="dws" style="position: absolute; left: 320px; top: 1172px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / disputes-workspace</div>
+        <a data-frame="dws" data-fade="1" href="/dispute-workspace" style="position: absolute; left: 320px; top: 1200px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #0B0B0B; position: relative;">
             <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/dws-hero.png" alt="Dispute Workspace, Fiserv" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
@@ -850,8 +855,8 @@
 
       <!-- ============ FRAME · AI DISPUTE INTAKE (deep dive, companion to DWS) ============ -->
       <div data-screen-label="Home / AI Dispute Intake">
-        <div data-flab="aiintake" style="position: absolute; left: 1760px; top: 972px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">&#8627; work / ai-dispute-intake · the AI deep dive</div>
-        <a data-frame="aiintake" data-fade="1" href="/ai-dispute-intake" style="position: absolute; left: 1760px; top: 1000px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="aiintake" style="position: absolute; left: 320px; top: 1852px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">&#8627; work / ai-dispute-intake · the AI deep dive</div>
+        <a data-frame="aiintake" data-fade="1" href="/ai-dispute-intake" style="position: absolute; left: 320px; top: 1880px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; padding: 28px 32px; align-items: center;">
             <div style="border-radius: 10px; overflow: hidden; border: 1px solid #ECEDF1; background: #0B0B0B;">
               <img data-zoomimg="1" loading="lazy" src="assets/ai-intake-hero.svg" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 150px; object-fit: cover; object-position: top;">
@@ -873,8 +878,8 @@
 
       <!-- ============ FRAME · 360 CONTROL ============ -->
       <div data-screen-label="Home / 360 Control">
-        <div data-flab="c360" style="position: absolute; left: 2800px; top: 492px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / 360-control</div>
-        <a data-frame="c360" data-fade="2" href="/360-control" style="position: absolute; left: 2800px; top: 520px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="c360" style="position: absolute; left: 320px; top: 2272px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / 360-control</div>
+        <a data-frame="c360" data-fade="2" href="/360-control" style="position: absolute; left: 320px; top: 2300px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #14152B; position: relative;">
             <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/c360-hero.png" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
@@ -897,8 +902,8 @@
 
       <!-- ============ FRAME · CPQ ============ -->
       <div data-screen-label="Home / CPQ">
-        <div data-flab="cpq" style="position: absolute; left: 2800px; top: 1132px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / cpq</div>
-        <a data-frame="cpq" data-fade="2" href="/cpq" style="position: absolute; left: 2800px; top: 1160px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="cpq" style="position: absolute; left: 320px; top: 3744px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / cpq</div>
+        <a data-frame="cpq" data-fade="2" href="/cpq" style="position: absolute; left: 320px; top: 3772px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #E6E0D6; position: relative;">
             <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/cpq-hero.png" alt="CPQ, Zywave" style="display: block; width: 100%; height: 300px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
@@ -926,8 +931,8 @@
 
       <!-- ============ FRAME · DS ============ -->
       <div data-screen-label="Home / Design System">
-        <div data-flab="ds" style="position: absolute; left: 1760px; top: 1542px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / design-system</div>
-        <a data-frame="ds" data-fade="3" href="/design-system" style="position: absolute; left: 1760px; top: 1570px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="ds" style="position: absolute; left: 320px; top: 3008px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / design-system</div>
+        <a data-frame="ds" data-fade="3" href="/design-system" style="position: absolute; left: 320px; top: 3036px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #0D1B3E; position: relative;">
             <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/ds-hero.png" alt="Dispute Workspace Design System, Fiserv" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
@@ -950,8 +955,8 @@
 
       <!-- ============ FRAME · FOOD SAFETY ============ -->
       <div data-screen-label="Home / Food Safety">
-        <div data-flab="fs" style="position: absolute; left: 1760px; top: 2332px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / food-safety</div>
-        <a data-frame="fs" data-fade="3" href="/food-safety" style="position: absolute; left: 1760px; top: 2360px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="fs" style="position: absolute; left: 1760px; top: 1172px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / food-safety</div>
+        <a data-frame="fs" data-fade="3" href="/food-safety" style="position: absolute; left: 1760px; top: 1200px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #EEF1F6; position: relative;">
             <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/fs-hero.svg" alt="Food Safety, Logile" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: center; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
@@ -980,8 +985,8 @@
 
       <!-- ============ FRAME · BANFIELD ============ -->
       <div data-screen-label="Home / Banfield">
-        <div data-flab="banfield" style="position: absolute; left: 1760px; top: 3152px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / banfield</div>
-        <a data-frame="banfield" data-fade="3" href="/banfield" style="position: absolute; left: 1760px; top: 3180px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="banfield" style="position: absolute; left: 1760px; top: 2741px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / banfield</div>
+        <a data-frame="banfield" data-fade="3" href="/banfield" style="position: absolute; left: 1760px; top: 2769px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #2A1606;">
             <img data-zoomimg="1" loading="lazy" src="assets/banfield-hero.svg" alt="Banfield, Photon" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: center; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
@@ -1008,8 +1013,8 @@
 
       <!-- ============ FRAME · ENGAGE ============ -->
       <div data-screen-label="Home / Engage">
-        <div data-flab="engage" style="position: absolute; left: 2800px; top: 2572px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / engage</div>
-        <a data-frame="engage" data-fade="3" href="/engage" style="position: absolute; left: 2800px; top: 2600px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="engage" style="position: absolute; left: 1760px; top: 2005px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / engage</div>
+        <a data-frame="engage" data-fade="3" href="/engage" style="position: absolute; left: 1760px; top: 2033px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #2A160A;">
             <img data-zoomimg="1" loading="lazy" src="assets/engage-hero.svg" alt="Engage, Destiny Discover" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: center; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
@@ -1031,8 +1036,8 @@
 
       <!-- ============ FRAME · CITI (in progress) ============ -->
       <div data-screen-label="Home / Citi">
-        <div data-flab="citi" style="position: absolute; left: 2800px; top: -60px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / citi</div>
-        <div data-frame="citi" data-fade="3" style="position: absolute; left: 2800px; top: -32px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; color: inherit; display: block;">
+        <div data-flab="citi" style="position: absolute; left: 1760px; top: 292px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / citi</div>
+        <div data-frame="citi" data-fade="3" style="position: absolute; left: 1760px; top: 320px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #83D3F3; position: relative;">
             <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #B45309; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #B45309;">IN PROGRESS</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/citi-hero.png" alt="Citi mobile banking app, design system for AI" style="display: block; width: 100%; height: 300px; object-fit: cover; object-position: center; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
@@ -1056,8 +1061,8 @@
 
       <!-- ============ FRAME · ECO-CASH ============ -->
       <div data-screen-label="Home / Academic Work">
-        <div data-flab="ecocash" style="position: absolute; left: 2800px; top: 1800px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># academic</div>
-        <a data-frame="ecocash" data-fade="3" href="/ecocash" style="position: absolute; left: 2800px; top: 1828px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
+        <div data-flab="ecocash" style="position: absolute; left: 1760px; top: 3534px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># academic</div>
+        <a data-frame="ecocash" data-fade="3" href="/ecocash" style="position: absolute; left: 1760px; top: 3562px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #15171C;">
             <img data-zoomimg="1" loading="lazy" src="assets/academic-hero.png" alt="Academic Work, Indiana University" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: center; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
@@ -1079,8 +1084,8 @@
 
       <!-- ============ FRAME · PRINCIPLES ============ -->
       <div data-screen-label="Home / Principles">
-        <div data-flab="principles" style="position: absolute; left: 320px; top: 1102px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · Principles</div>
-        <div data-frame="principles" data-fade="3" style="position: absolute; left: 320px; top: 1130px; width: 1240px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); padding: 56px 64px; box-sizing: border-box;">
+        <div data-flab="principles" style="position: absolute; left: 320px; top: 4447px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · Principles</div>
+        <div data-frame="principles" data-fade="3" style="position: absolute; left: 320px; top: 4475px; width: 1240px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); padding: 56px 64px; box-sizing: border-box;">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 20px;">HOW I WORK</div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
             <div>
@@ -1113,8 +1118,8 @@
 
       <!-- ============ FRAME · CONTACT ============ -->
       <div data-screen-label="Home / Contact">
-        <div data-flab="contact" style="position: absolute; left: 320px; top: 1872px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Contact</div>
-        <div data-frame="contact" data-fade="3" style="position: absolute; left: 320px; top: 1900px; width: 1240px; background: #15171C; border: 1px solid #15171C; border-radius: 14px; padding: 64px; box-sizing: border-box; color: #fff;">
+        <div data-flab="contact" style="position: absolute; left: 320px; top: 5229px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Contact</div>
+        <div data-frame="contact" data-fade="3" style="position: absolute; left: 320px; top: 5257px; width: 1240px; background: #15171C; border: 1px solid #15171C; border-radius: 14px; padding: 64px; box-sizing: border-box; color: #fff;">
           <h2 style="font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 18px; max-width: 18ch;">Let's build the next high-stakes thing.</h2>
           <p style="font-size: 16px; line-height: 1.7; color: #98A2B3; margin: 0 0 32px; max-width: 52ch;">If you're looking for a designer who's comfortable where compliance, complexity, and real money meet, let's talk.</p>
           <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
@@ -1128,7 +1133,7 @@
             <button type="button" data-copy-email style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #E7E9EE; background: #2A2E37; border: 1px solid #3A3F4B; border-radius: 6px; padding: 6px 11px; cursor: pointer;">Copy</button>
           </div>
         </div>
-        <div style="position: absolute; left: 320px; top: 2270px; width: 1240px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">
+        <div style="position: absolute; left: 320px; top: 5627px; width: 1240px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282;">
           <span>© 2026 Abhikant Nirbhavane</span>
           <span>designed as an open canvas · v2 final</span>
         </div>
@@ -1442,7 +1447,7 @@
   </script>
 
   <!-- right-edge peek cue: implies more work off-canvas; fades after first pan/zoom -->
-  <div id="edge-more" aria-hidden="true" style="position: fixed; top: 50%; right: 272px; transform: translateY(-50%); z-index: 95; display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #fff; background: linear-gradient(135deg, #155DFC, #7C3AED); border: 0; border-radius: 8px; padding: 7px 13px; box-shadow: 0 6px 18px rgba(21,93,252,0.34); pointer-events: none; transition: opacity .4s ease; animation: edgeMoreBob 2.4s ease-in-out 7.8s infinite;">more work →</div>
+  <button id="edge-more" type="button" style="position: fixed; bottom: 20px; left: calc(50vw - 6px); transform: translateX(-50%); z-index: 95; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; color: #fff; background: linear-gradient(135deg, #155DFC, #7C3AED); border: 0; border-radius: 8px; padding: 9px 14px; box-shadow: 0 6px 18px rgba(21,93,252,0.34); visibility: hidden; opacity: 0; transition: opacity .4s ease; animation: edgeMoreBob 2.4s ease-in-out 7.8s infinite;">Scroll for case studies ↓</button>
 
   <!-- bottom-right zoom controls -->
   <div id="zoom-controls" style="position: fixed; bottom: 20px; right: 280px; z-index: 100; display: flex; gap: 8px;">
@@ -1485,18 +1490,22 @@ class Component extends DCLogic {
     plane.style.transform = "translate(" + this.view.x + "px," + this.view.y + "px) scale(" + this.view.s + ")";
     if (label) label.textContent = Math.round(this.view.s * 100) + "%";
     this.updateMinimap();
+    if (this._settled) { // not during the opening zoom
+      if (this.view.s < 0.4) { if (this._cue !== "zoom") this.setCue("zoom"); }
+      else if (this._cue === "zoom") this.setCue("");
+    }
   }
 
   clampView() {
     const vp = document.getElementById("viewport");
     if (!vp) return;
-    const W = 4000 * this.view.s, H = 4000 * this.view.s;
+    const W = 2900 * this.view.s, H = 6000 * this.view.s;
     const vw = vp.clientWidth, vh = vp.clientHeight;
     const m = 260 * this.view.s;
     const minX = Math.min(0, vw - W) - m;
     const minY = Math.min(0, vh - H) - m;
-    this.view.x = Math.max(minX, Math.min(m, this.view.x));
-    this.view.y = Math.max(minY, Math.min(m, this.view.y));
+    this.view.x = Math.max(minX, Math.min(Math.max(m, vw - W), this.view.x));
+    this.view.y = Math.max(minY, Math.min(Math.max(m, vh - H), this.view.y));
   }
 
   centerOn(px, py, s, durMs) {
@@ -1509,7 +1518,19 @@ class Component extends DCLogic {
     this.apply(durMs);
   }
 
+  // bottom button: "work" points down from the intro, "zoom" explains the far-out view, "" hides it
+  setCue(mode) {
+    this._cue = mode;
+    const cue = document.getElementById("edge-more"), vp = document.getElementById("viewport");
+    if (vp) vp.classList.toggle("is-far", mode === "zoom");
+    if (!cue) return;
+    if (mode) cue.textContent = mode === "zoom" ? "Click a card to zoom in" : "Scroll for case studies ↓";
+    cue.style.visibility = mode ? "visible" : "hidden";
+    cue.style.opacity = mode ? "1" : "0";
+  }
+
   flyToKey(key, durMs) {
+    if (this._cue === "work") this.setCue("");
     const vp = document.getElementById("viewport");
     const el = this.frames[key];
     if (!vp || !el) return;
@@ -1525,22 +1546,29 @@ class Component extends DCLogic {
   flyToHeroReveal(durMs) {
     const vp = document.getElementById("viewport");
     const hero = this.frames["hero"];
-    const dws = this.frames["dws"];
+    const next = this.frames["citi"];
     if (!vp || !hero) return;
     const L = hero.offsetLeft, T = hero.offsetTop, W = hero.offsetWidth, H = hero.offsetHeight;
     const MARGIN_L = window.innerWidth >= 1600 ? 170 : 32, PEEK_PX = 90, MIN_S = vp.clientWidth < 900 ? 0.66 : 0.72;
     let s = Math.min((vp.clientWidth - 120) / W, (vp.clientHeight - 110) / H, 1);
-    if (dws) {
-      // scale so hero-left..dws-left+peek exactly spans the viewport width
-      const sFit = (vp.clientWidth - MARGIN_L - PEEK_PX) / (dws.offsetLeft - L);
+    if (next) {
+      // scale so hero-left..next column-left+peek exactly spans the viewport width
+      const sFit = (vp.clientWidth - MARGIN_L - PEEK_PX) / (next.offsetLeft - L);
       s = Math.max(MIN_S, Math.min(s, sFit));
     }
     this.view.s = s;
     this.view.x = MARGIN_L - L * s;
     this.view.y = vp.clientHeight / 2 - (T + H / 2) * s;
+    if (window.innerHeight > 760) { // lift the intro so its stickers clear the scroll cue, but not into the hint pill
+      const over = 1130 * s + this.view.y + 56 - vp.clientHeight, room = 292 * s + this.view.y - 56;
+      this.view.y -= Math.max(0, Math.min(over, room));
+    }
     this.clampView();
+    this._settled = true;
     this.apply(durMs === undefined ? 1100 : durMs);
     this.setActive("hero");
+    const first = this.frames["dws"];
+    this.setCue(first && first.offsetTop * s + this.view.y > vp.clientHeight - 60 ? "work" : "");
   }
 
   fitAll(durMs) {
@@ -1553,7 +1581,7 @@ class Component extends DCLogic {
       maxX = Math.max(maxX, el.offsetLeft + el.offsetWidth);
       maxY = Math.max(maxY, el.offsetTop + el.offsetHeight);
     });
-    if (minX === Infinity) { minX = 0; minY = 0; maxX = 4000; maxY = 4000; }
+    if (minX === Infinity) { minX = 0; minY = 0; maxX = 2900; maxY = 6000; }
     const s = Math.min((vp.clientWidth - 140) / (maxX - minX), (vp.clientHeight - 140) / (maxY - minY));
     this.centerOn((minX + maxX) / 2, (minY + maxY) / 2, s, durMs === undefined ? 1100 : durMs);
   }
@@ -1619,23 +1647,7 @@ class Component extends DCLogic {
   renderVals() {
     return {
       goHero: () => this.flyToKey("hero"),
-      goWork: () => {
-        const vp = document.getElementById("viewport");
-        if (!vp) return;
-        // fit the four work cards
-        const keys = ["dws", "c360", "cpq", "ds", "fs", "engage", "banfield", "ecocash", "citi"];
-        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-        keys.forEach((k) => {
-          const el = this.frames[k];
-          if (!el) return;
-          minX = Math.min(minX, el.offsetLeft); minY = Math.min(minY, el.offsetTop);
-          maxX = Math.max(maxX, el.offsetLeft + el.offsetWidth);
-          maxY = Math.max(maxY, el.offsetTop + el.offsetHeight);
-        });
-        const s = Math.min((vp.clientWidth - 160) / (maxX - minX), (vp.clientHeight - 140) / (maxY - minY), 1);
-        this.centerOn((minX + maxX) / 2, (minY + maxY) / 2, s, 1100);
-        this.setActive("dws");
-      },
+      goWork: () => this.flyToKey("dws"),
       goDws: () => location.assign("/dispute-workspace"),
       goC360: () => location.assign("/360-control"),
       goCpq: () => location.assign("/cpq"),
@@ -1671,13 +1683,13 @@ class Component extends DCLogic {
     this._connBuilt = true;
     const NS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("width", "4000");
-    svg.setAttribute("height", "4000");
+    svg.setAttribute("width", "2900");
+    svg.setAttribute("height", "6000");
     svg.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible;";
     const defs = document.createElementNS(NS, "defs");
     defs.innerHTML = '<marker id="cArrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9AB6FF"></path></marker>';
     svg.appendChild(defs);
-    const links = [["hero", "dws"], ["dws", "c360"], ["c360", "cpq"], ["dws", "ds"], ["ds", "fs"], ["fs", "engage"], ["fs", "banfield"], ["cpq", "ecocash"], ["dws", "citi"]];
+    const links = [["hero", "dws"], ["dws", "aiintake"], ["aiintake", "c360"], ["c360", "ds"], ["ds", "cpq"], ["cpq", "principles"], ["principles", "contact"], ["hero", "citi"], ["dws", "fs"], ["fs", "engage"], ["engage", "banfield"], ["banfield", "ecocash"]];
     let delay = 300;
     links.forEach((pair) => {
       const s = this.frames[pair[0]], t = this.frames[pair[1]];
@@ -1731,10 +1743,10 @@ class Component extends DCLogic {
 
   buildMinimap() {
     if (document.getElementById("minimap")) return;
-    const SX = 168 / 4000, SY = 101 / 4000;
+    const SX = 90 / 2900, SY = 186 / 6000;
     const wrap = document.createElement("div");
     wrap.id = "minimap";
-    wrap.style.cssText = "position:fixed;right:280px;bottom:68px;width:168px;height:101px;background:rgba(255,255,255,0.9);border:1px solid #E2E4E9;border-radius:8px;z-index:100;overflow:hidden;cursor:pointer;box-shadow:0 4px 12px rgba(16,24,40,0.08);";
+    wrap.style.cssText = "position:fixed;right:280px;bottom:68px;width:90px;height:186px;background:rgba(255,255,255,0.9);border:1px solid #E2E4E9;border-radius:8px;z-index:100;overflow:hidden;cursor:pointer;box-shadow:0 4px 12px rgba(16,24,40,0.08);";
     Object.keys(this.frames).forEach((k) => {
       const el = this.frames[k];
       const dark = (k === "contact" || k === "ecocash");
@@ -1762,7 +1774,7 @@ class Component extends DCLogic {
     const vrect = document.getElementById("minimap-rect");
     const vp = document.getElementById("viewport");
     if (!vrect || !vp) return;
-    const SX = 168 / 4000, SY = 101 / 4000;
+    const SX = 90 / 2900, SY = 186 / 6000;
     const s = this.view.s;
     const vx = -this.view.x / s, vy = -this.view.y / s;
     vrect.style.left = (vx * SX) + "px";
@@ -1808,7 +1820,7 @@ class Component extends DCLogic {
   startCursorLife() {
     if (this.reduce) return;
     const T = (fn, ms) => { const id = setTimeout(fn, ms); if (this._timers) this._timers.push(id); return id; };
-    const workKeys = ["dws", "c360", "cpq", "ds", "ecocash"];
+    const workKeys = ["dws", "c360", "ds", "cpq", "ecocash"];
     let pi = 0;
     const pulse = () => {
       const el = this.frames[workKeys[pi % workKeys.length]];
@@ -1871,7 +1883,8 @@ class Component extends DCLogic {
     // ---- right-edge peek cue fades once the visitor actually pans/zooms ----
     const edgeMore = document.getElementById("edge-more");
     if (edgeMore) {
-      const hideEdge = () => { edgeMore.style.opacity = "0"; };
+      const hideEdge = () => { if (this._cue === "work") this.setCue(""); };
+      edgeMore.addEventListener("click", () => { this._userMoved = true; this.flyToKey("dws", this.reduce ? 0 : 900); });
       const vpE = document.getElementById("viewport");
       if (vpE) {
         vpE.addEventListener("pointerdown", hideEdge, { once: true });
@@ -2061,7 +2074,7 @@ class Component extends DCLogic {
       this.fitAll(0);
       this._entrT = setTimeout(() => { this.flyToHeroReveal(1600); }, 700);
       // one-time drag demo: after the hero settles AND the hint pill finishes its
-      // fade+breathe beat (~5.2s), pan left so the neighbor card peeks in, then ease
+      // fade+breathe beat (~5.2s), lift so the first case study rises into view, then ease
       // back. Fired after the pill instead of alongside it so the two cues read as a
       // sequence (read hint -> watch canvas move) instead of competing at once.
       // Once per session, reduced-motion opts out above.
@@ -2070,9 +2083,11 @@ class Component extends DCLogic {
         // skip if the visitor already took the canvas; never yank a live drag
         this._timers.push(setTimeout(() => {
           if (this._userMoved) return;
-          const bx = this.view.x;
-          this.view.x = bx - 96; this.clampView(); this.apply(560);
-          this._timers.push(setTimeout(() => { if (this._userMoved) return; this.view.x = bx; this.clampView(); this.apply(760); }, 900));
+          const by = this.view.y, first = this.frames["dws"];
+          const rise = first.offsetTop * this.view.s + by - vp.clientHeight * 0.62;
+          if (rise <= 0) return; // already in view
+          this.view.y = by - rise; this.clampView(); this.apply(800);
+          this._timers.push(setTimeout(() => { if (this._userMoved) return; this.view.y = by; this.clampView(); this.apply(900); }, 1900));
         }, 5400));
       }
 
@@ -2175,6 +2190,7 @@ class Component extends DCLogic {
     // ---- pan: pointer drag (with basic two-finger pinch) ----
     const pointers = new Map();
     let moved = 0, ox = 0, oy = 0, sx = 0, sy = 0, pinchD = 0;
+    let downFrame = null;
     let clickTarget = null;
     let samples = []; // recent pan positions {t,x,y} for release velocity
     vp.addEventListener("pointerdown", (e) => {
@@ -2186,6 +2202,7 @@ class Component extends DCLogic {
       samples = [{ t: e.timeStamp, x: e.clientX, y: e.clientY }];
       // record the link target BEFORE pointer capture (target is still correct here)
       clickTarget = e.target ? e.target.closest("a[href]") : null;
+      downFrame = e.target.closest && e.target.closest("[data-frame]");
       sx = e.clientX; sy = e.clientY; ox = this.view.x; oy = this.view.y;
       // select tool: if the press lands on a card or sticker, drag that object instead of panning
       this._dragEl = null;
@@ -2261,6 +2278,10 @@ class Component extends DCLogic {
           // tap on a card (no move) → fall through so clickTarget navigates
         }
         const wasDrag = moved > 12;
+        if (!wasDrag && this.view.s < 0.4 && downFrame) { // too small to read: zoom in first, open on the next click
+          this.flyToKey(downFrame.getAttribute("data-frame"), this.reduce ? 0 : 700);
+          moved = 0; samples = []; clickTarget = null; return;
+        }
         // Fires once per session: signal whether visitors ever discover the pan
         // gesture at all, so the discoverability fix can be measured, not guessed.
         if (wasDrag && !this._pfTrackedPan) { this._pfTrackedPan = true; if (window.va) window.va("event", "canvas_first_pan"); }
