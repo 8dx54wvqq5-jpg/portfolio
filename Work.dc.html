@@ -33,6 +33,8 @@
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
 <script defer src="/assets/cursor.js"></script>
+<script defer src="/assets/vinyl.js"></script>
+<script defer src="/assets/about.js"></script>
 
 </head>
 <body>
@@ -50,28 +52,63 @@
     @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
     ::selection { background: #CFE0FF; }
     a:focus-visible, [tabindex]:focus-visible, button:focus-visible { outline: 2px solid #155DFC; outline-offset: 2px; }
+    #canvas { overflow-x: clip; } /* a sticker's drawing area is wider than the sticker */
+    .wk { margin-bottom: 48px; } .wk[hidden] { display: none !important; }
+    .wk-t { color: inherit; text-decoration: none; } .wk-t::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 12px; } /* the whole card is the title's link */
+    .wk-t:focus-visible { outline: none; } .wk-t:focus-visible::after { outline: 3px solid #155DFC; outline-offset: 3px; }
+    .wk-img { display: block; background: #F4F5F7; border-radius: 11px 0 0 11px; } .wk-img[style*="order: 2"] { border-radius: 0 11px 11px 0; }
+    .wk-img img { transition: transform 400ms cubic-bezier(0.23,1,0.32,1); } .wk [data-arr] { display: inline-block; transition: transform 200ms cubic-bezier(0.23,1,0.32,1); }
+    .wk-stk { position: absolute; right: -16px; bottom: -22px; display: flex; gap: 6px; } .wk-in:has(.wk-img[style*="order: 2"]) + .wk-stk { right: auto; left: -16px; }
+    .wk-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; } .wk-links a { padding: 6px 0; font-size: 14px; font-weight: 800; color: #155DFC; text-decoration: none; }
+    .wk-bar { position: sticky; top: 60px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 32px; padding: 7px; border: 1px solid #E2E4E9; border-radius: 12px; background: #fff; box-shadow: 0 4px 16px rgba(16,24,40,.08); }
+    .wk-show { display: flex; flex-wrap: wrap; gap: 4px; } .wk-show button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: #364153; font: 700 13px/1 Manrope, sans-serif; transition: background-color 140ms ease, color 140ms ease, transform 140ms ease; }
+    .wk-show button:active { transform: scale(.97); } .wk-show i { margin-left: 4px; font: 500 12px/1 'JetBrains Mono', monospace; color: #5B6577; }
+    .wk-show [aria-pressed="true"], .wk-show [aria-pressed="true"] i { color: #fff; } .wk-show button[aria-pressed="true"] { background: #155DFC; }
+    .wk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.77,0,0.175,1); }
+    @media (hover: hover) and (pointer: fine) {
+      .wk-links a:hover { text-decoration: underline; } .wk-show button:not([aria-pressed="true"]):hover { background: #EFF3FB; }
+      .wk[data-open]:hover [data-lab] { color: #155DFC !important; } .wk[data-open]:hover .wk-img img { transform: scale(1.025); } .wk:hover [data-arr] { transform: translateX(5px); }
+    }
+    @media (min-width: 880px) {
+      .wk-in { height: auto !important; min-height: 420px; } .wk-img { position: relative; } .wk-img img { position: absolute; inset: 0; } /* long text grows the card, never the picture */
+      .wk-in:has(+ .wk-stk) .wk-tx { padding-bottom: 76px !important; }
+      .wk-list.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px 24px; margin-bottom: 64px; }
+      .grid .wk { margin: 0; display: flex; flex-direction: column; } .grid .wk-card { flex: 1; }
+      .grid .wk-in { display: flex !important; flex-direction: column; min-height: 0; }
+      .grid .wk-img { order: 0 !important; aspect-ratio: 16 / 10; border: 0 !important; border-bottom: 1px solid #ECEDF1 !important; border-radius: 11px 11px 0 0; }
+      .grid .wk-in .wk-tx { order: 1 !important; padding: 18px 20px 20px !important; } .grid .wk-tx h2 { font-size: 19px !important; }
+      .grid .wk-m { margin: 0 !important; } .grid .wk-m > * { border: 0 !important; padding: 0 !important; }
+      .grid :is(.wk-tx > p, .wk-tags, .wk-m > :not(:first-child), .wk-tx > span, .wk-tx > .cta-btn, .wk-stk) { display: none !important; }
+    }
+    @media (max-width: 879px) {
+      .wk-links a { padding: 11px 0; }
+      .wk-bar { position: static; } .wk-bar .wk-view { display: none; } .wk-show button { min-height: 44px; }
+      .wk-img { border-radius: 11px 11px 0 0 !important; border-left: 0 !important; border-right: 0 !important; order: 0 !important; } .wk-tx { order: 1; padding: 26px 22px 40px !important; }
+      .wk-stk, .wk-in:has(.wk-img[style*="order: 2"]) + .wk-stk { left: auto; right: -10px; bottom: -26px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wk-img img, .wk [data-arr], .wk-show button { transition: none; } .wk[data-open]:hover .wk-img img, .wk:hover [data-arr], .wk-show button:active { transform: none; } }
   </style>
 </helmet>
 
 <div style="font-family: Manrope, sans-serif; color: #101828; animation: pageIn 0.5s ease both; min-height: 100vh;">
 
   <!-- ====================== TOP TOOLBAR ====================== -->
-  <div style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
+  <div id="wk-top" style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
     <div style="display: flex; align-items: center; gap: 4px;">
       <a href="index.html" style="width: 30px; height: 30px; border-radius: 6px; background: #155DFC; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; margin-right: 6px; text-decoration: none;" data-tip="Home">A</a>
-      <div data-toolmsg="Select tool ✦ already active. Scroll to explore." data-tip="Move" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
+      <button type="button" data-fg-tool="move" aria-label="Move tool" aria-pressed="true" data-tip="Move" class="fg-tool">
         <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
-      </div>
-      <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      </button>
+      <button type="button" data-fg-tool="comment" aria-label="Comment tool" aria-pressed="false" data-tip="Comment" class="fg-tool"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14V8a6 6 0 1 1 6 6Z"></path></svg></button>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
       <span style="color: #9AA3B2;">Drafts</span>
       <span style="color: #7B8393;">/</span>
-      <span style="color: #E7E9EE;">Work, All Case Studies</span>
+      <span style="color: #E7E9EE;">Work</span>
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
 
@@ -90,244 +127,264 @@
         <p style="font-size: 16.5px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 60ch;">Bank disputes, card controls, insurance quotes, grocery safety logs. The people using these tools have rules to follow and someone waiting on them. If you only read one, make it Disputes Workspace.</p>
       </div>
 
+      <div id="wk-bar" data-reveal="0" class="wk-bar">
+        <div class="wk-show" role="group" aria-label="Show projects">
+          <button type="button" data-show="" aria-pressed="true">Everything <i></i></button>
+          <button type="button" data-show="ai" aria-pressed="false">AI <i></i></button>
+          <button type="button" data-show="banking" aria-pressed="false">Banking <i></i></button>
+          <button type="button" data-show="design-systems" aria-pressed="false">Design systems <i></i></button>
+          <button type="button" data-show="touch" aria-pressed="false">Phone and tablet <i></i></button>
+        </div>
+        <div class="fg-seg wk-view" role="group" aria-label="View">
+          <button type="button" data-view="" aria-pressed="true">Full</button>
+          <button type="button" data-view="grid" aria-pressed="false">Overview</button>
+        </div>
+        <span id="wk-count" class="wk-sr" role="status"></span>
+      </div>
+
+      <div id="wk-list" class="wk-list">
       <!-- DWS -->
-      <a href="/dispute-workspace" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="ai banking">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="dws" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 01 · disputes-workspace · fiserv</span></div>
-        <div data-sel="dws" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <div style="overflow: hidden; border-right: 1px solid #ECEDF1; background: #0B0B0B;">
-              <img data-zoom="1" src="assets/dws-thumb-hero.webp" alt="Dispute Workspace, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
-            <div style="padding: 40px;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">Disputes Workspace</h2>
+        <div class="wk-card" data-fg-sel="Disputes Workspace" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <a class="wk-img" href="/dispute-workspace" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+              <img data-zoom="1" src="assets/dws-thumb-hero.webp" alt="Dispute Workspace, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+            <div class="wk-tx" style="padding: 40px;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/dispute-workspace">Disputes Workspace</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">Agents at 5+ card-issuing banks moved between four tools to finish one case. Now the workspace follows the dispute from intake to resolution.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">separate tools</span><span style="color: #00825A;">4 → 1</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">task steps</span><span style="color: #00825A;">−33%</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">nav depth</span><span style="color: #00825A;">−50%</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
           </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-fiserv.webp'); --w: 86px; --h: 86px; --r: -5deg;"><span class="pf-brand-fact" aria-hidden="true">33% fewer task steps</span><a class="pf-sticker" href="/dispute-workspace" draggable="false" aria-label="Fiserv sticker. 33% fewer task steps. Opens Disputes Workspace."><pf-vinyl data-edge="20 101"><img src="/assets/vinyl-fiserv.webp" width="86" height="86" alt=""></pf-vinyl></a></div><div class="pf-brand" style="--m: url('/assets/vinyl-target.webp'); --w: 86px; --h: 86px; --r: 4deg;"><span class="pf-brand-fact" aria-hidden="true">Zero UX defects after launch</span><a class="pf-sticker" href="/dispute-workspace" draggable="false" aria-label="Target sticker. Zero UX defects after launch. Opens Disputes Workspace."><pf-vinyl data-edge="20 101"><img src="/assets/vinyl-target.webp" width="86" height="86" alt=""></pf-vinyl></a></div></div>
         </div>
-      </a>
+      </article>
 
       <!-- AI-Assisted Dispute Intake (companion to DWS) -->
-      <a href="/ai-dispute-intake" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="ai banking">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ai-dispute-intake" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">↳ ai-dispute-intake · the AI deep dive · fiserv</span></div>
-        <div data-sel="ai-dispute-intake" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <div style="overflow: hidden; border-right: 1px solid #ECEDF1; background: #0B0B0B;">
-              <img data-zoom="1" src="assets/ai-intake-thumb-hero.webp" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
-            <div style="padding: 40px;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">AI-Assisted Dispute Intake</h2>
+        <div class="wk-card" data-fg-sel="AI-Assisted Dispute Intake" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <a class="wk-img" href="/ai-dispute-intake" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+              <img data-zoom="1" src="assets/ai-intake-thumb-hero.webp" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+            <div class="wk-tx" style="padding: 40px;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/ai-dispute-intake">AI-Assisted Dispute Intake</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">The pilot inside Disputes Workspace. AI fills in the intake form, marks how sure it is, and leaves the decision with the agent. You can try it yourself.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Agentic UX</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Human-in-the-loop</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI Trust</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">AI fields per case</span><span style="color: #364153;">6 to 10</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">confidence</span><span style="color: #364153;">High / Med / Low</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">every decision</span><span style="color: #364153;">audited</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
-              <span data-try="/ai-dispute-intake#s4-5" data-track="Work · prototype CTA · card" class="cta-btn" role="link" tabindex="0" style="display: inline-flex; align-items: center; gap: 6px; margin-left: 16px; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #155DFC; border-radius: 8px; padding: 7px 12px;"><span aria-hidden="true">▶</span> Try the prototype</span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
+              <a href="/ai-dispute-intake#s4-5" data-track="Work · prototype CTA · card" class="cta-btn" style="text-decoration: none; position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; margin-left: 16px; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #155DFC; border-radius: 8px; padding: 7px 12px;"><span aria-hidden="true">▶</span> Try the prototype</a>
             </div>
           </div>
         </div>
-      </a>
+      </article>
 
       <!-- 360 -->
-      <a href="/360-control" data-open="1" style="text-decoration: none; color: inherit; display: block;">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="c360" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 02 · 360-control · fiserv × canadian bank</span></div>
-        <div data-sel="c360" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
-            <div style="padding: 40px; order: 1;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">360 Control</h2>
+      <article class="wk" data-open="1" data-tags="banking touch">
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="c360" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 02 · 360-control · fiserv × desjardins</span></div>
+        <div class="wk-card" data-fg-sel="360 Control" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
+            <div class="wk-tx" style="padding: 40px; order: 1;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/360-control">360 Control</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">The console banks use to run commercial card programs, rebuilt around four roles for Desjardins. I was designer and product owner, and I chose to leave AI out.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">deadline</span><span style="color: #00825A;">met, contractual</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">design system</span><span style="color: #00825A;">division-wide</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">platform</span><span>desktop + mobile, FR/EN</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
-            <div style="overflow: hidden; border-left: 1px solid #ECEDF1; background: #14152B; order: 2;">
-              <img data-zoom="1" src="assets/c360-thumb-hero.webp" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
+            <a class="wk-img" href="/360-control" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+              <img loading="lazy" data-zoom="1" src="assets/c360-thumb-hero.webp" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
           </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-desjardins.webp'); --w: 78px; --h: 88px; --r: -6deg;"><span class="pf-brand-fact" aria-hidden="true">Phase 1 shipped early</span><a class="pf-sticker" href="/360-control" draggable="false" aria-label="Desjardins sticker. Phase 1 shipped early. Opens 360 Control."><pf-vinyl data-edge="17 99"><img src="/assets/vinyl-desjardins.webp" width="78" height="88" alt=""></pf-vinyl></a></div></div>
         </div>
-      </a>
+      </article>
 
       <!-- DS -->
-      <a href="/design-system" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="banking design-systems">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ds" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 03 · design-system · fiserv</span></div>
-        <div data-sel="ds" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
-            <div style="padding: 40px; order: 1; overflow: hidden;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">DWS Design System</h2>
+        <div class="wk-card" data-fg-sel="DWS Design System" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
+            <div class="wk-tx" style="padding: 40px; order: 1; overflow: hidden;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/design-system">DWS Design System</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">A dispute platform that grew for 20 years without a designer. I built the 45+ components behind it, and nobody was forced to use them.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">design output</span><span style="color: #00825A;">65% faster</span></div>
                 <div style="display: flex; justify-content: space-between; "><span style="color: #5B6577;">development</span><span style="color: #00825A;">40% faster</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
-            <div style="overflow: hidden; border-left: 1px solid #ECEDF1; background: #0D1B3E; order: 2;">
-              <img data-zoom="1" src="assets/ds-thumb-hero.webp" alt="DWS Design System, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
+            <a class="wk-img" href="/design-system" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+              <img loading="lazy" data-zoom="1" src="assets/ds-thumb-hero.webp" alt="DWS Design System, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
           </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-fiserv.webp'); --w: 86px; --h: 86px; --r: -7deg;"><span class="pf-brand-fact" aria-hidden="true">65% faster design</span><a class="pf-sticker" href="/design-system" draggable="false" aria-label="Fiserv sticker. 65% faster design. Opens the design system."><pf-vinyl data-edge="20 101"><img src="/assets/vinyl-fiserv.webp" width="86" height="86" alt=""></pf-vinyl></a></div></div>
         </div>
-      </a>
+      </article>
 
       <!-- CPQ -->
-      <a href="/cpq" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="cpq" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 04 · cpq · zywave</span></div>
-        <div data-sel="cpq" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <div style="overflow: hidden; border-right: 1px solid #ECEDF1; background: #E6E0D6;">
-              <img data-zoom="1" src="assets/cpq-thumb-hero.webp" alt="CPQ, Zywave" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
-            <div style="padding: 40px;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">CPQ</h2>
+        <div class="wk-card" data-fg-sel="CPQ" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <a class="wk-img" href="/cpq" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+              <img loading="lazy" data-zoom="1" src="assets/cpq-thumb-hero.webp" alt="CPQ, Zywave" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+            <div class="wk-tx" style="padding: 40px;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/cpq">CPQ</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">The team was sure the pricing screen was the slow part. Watching insurance brokers work showed me it was the spreadsheets they kept outside the tool.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Insurtech</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">quote time</span><span style="color: #00825A;">18 → 10 min</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">brokers</span><span style="color: #00825A;">500+</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">spreadsheets</span><span style="color: #00825A;">retired</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
           </div>
         </div>
-      </a>
+      </article>
 
       <!-- Food Safety -->
-      <a href="/food-safety" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="touch">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="fs" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 05 · food-safety · logile</span></div>
-        <div data-sel="fs" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
-            <div style="padding: 40px; order: 1;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">Food Safety</h2>
+        <div class="wk-card" data-fg-sel="Food Safety" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
+            <div class="wk-tx" style="padding: 40px; order: 1;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/food-safety">Food Safety</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">Deli, bakery, and meat teams tracked food safety on clipboards. I designed the app that replaced the paper and gave managers a score they could act on.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Retail</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Compliance</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">paper logs</span><span style="color: #00825A;">→ live &amp; scored</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">rollout</span><span>3-phase</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">platform</span><span>desktop + mobile</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
-            <div style="overflow: hidden; border-left: 1px solid #ECEDF1; background: #EEF1F6; order: 2;">
-              <img data-zoom="1" src="assets/fs-thumb-hero.webp" alt="Food Safety, Logile" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
+            <a class="wk-img" href="/food-safety" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+              <img loading="lazy" data-zoom="1" src="assets/fs-thumb-hero.webp" alt="Food Safety, Logile" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
           </div>
         </div>
-      </a>
+      </article>
 
       <!-- Engage -->
-      <a href="/engage" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="touch">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="engage" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 06 · engage · photon × follett</span></div>
-        <div data-sel="engage" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <div style="overflow: hidden; border-right: 1px solid #ECEDF1; background: #2A160A;">
-              <img data-zoom="1" src="assets/engage-thumb-hero.webp" alt="Engage, Destiny Discover" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
-            <div style="padding: 40px;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">Engage</h2>
+        <div class="wk-card" data-fg-sel="Engage" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <a class="wk-img" href="/engage" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+              <img loading="lazy" data-zoom="1" src="assets/engage-thumb-hero.webp" alt="Engage, Destiny Discover" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+            <div class="wk-tx" style="padding: 40px;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/engage">Engage</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">Early-career work at Photon for Follett. iPad screens where kids tap the subjects they like, earn badges, and challenge a friend to read.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">EdTech</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">iPad</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Gamification</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">client</span><span>Follett · via Photon</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">pillars</span><span>personalize · challenge · reward</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">platform</span><span>iPad · web</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
           </div>
         </div>
-      </a>
+      </article>
 
       <!-- Banfield -->
-      <a href="/banfield" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="touch">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="banfield" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 07 · banfield · photon</span></div>
-        <div data-sel="banfield" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
-            <div style="padding: 40px; order: 1;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">Banfield</h2>
+        <div class="wk-card" data-fg-sel="Banfield" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
+            <div class="wk-tx" style="padding: 40px; order: 1;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/banfield">Banfield</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">A vet has minutes and a client in the room. I designed a food recommendation flow with reasons attached, and a prescribing flow that checks the details.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Veterinary</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Clinical</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Decision support</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">client</span><span>Banfield · via Photon</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">modules</span><span>nutrition · medication</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">flow</span><span>recommend · prescribe · dispense</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
-            <div style="overflow: hidden; border-left: 1px solid #ECEDF1; background: #2A1606; order: 2;">
-              <img data-zoom="1" src="assets/banfield-thumb-hero.webp" alt="Banfield, Photon" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
+            <a class="wk-img" href="/banfield" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+              <img loading="lazy" data-zoom="1" src="assets/banfield-thumb-hero.webp" alt="Banfield, Photon" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
           </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-banfield.webp'); --w: 87px; --h: 88px; --r: -5deg;"><span class="pf-brand-fact" aria-hidden="true">Web and iOS for vet teams</span><a class="pf-sticker" href="/banfield" draggable="false" aria-label="Banfield sticker. Web and iOS for vet teams. Opens Banfield."><pf-vinyl data-edge="16 105"><img src="/assets/vinyl-banfield.webp" width="87" height="88" alt=""></pf-vinyl></a></div></div>
         </div>
-      </a>
+      </article>
 
-      <!-- Citi (in progress, static: no link, no hover, no zoom) -->
-      <div>
+      <!-- Citi (in progress: no link) -->
+      <article class="wk" data-tags="ai banking design-systems">
         <div data-reveal="0" style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># now · citi</span></div>
-        <div data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px;">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <div style="overflow: hidden; border-right: 1px solid #ECEDF1; background: #83D3F3; position: relative;">
+        <div class="wk-card" data-fg-sel="Citi" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <div class="wk-img" style="overflow: hidden; border-right: 1px solid #ECEDF1; background: #83D3F3; position: relative;">
               <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #B45309; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #B45309;">IN PROGRESS</div></div>
-              <img src="assets/citi-thumb-hero.webp" alt="Citi mobile banking app, design system for AI" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none;">
+              <img loading="lazy" data-zoom="1" src="assets/citi-thumb-hero.webp" alt="Citi mobile banking app, design system for AI" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none;">
             </div>
-            <div style="padding: 40px;">
+            <div class="wk-tx" style="padding: 40px;">
               <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">Citi: a design system AI can use</h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">Making the Citi design system friendly for AI, with Storybook and an npm package. Still in progress.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Storybook</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">role</span><span>UX Designer, Hexaware</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">client</span><span>Citi</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">status</span><span>in progress</span></div>
@@ -335,35 +392,39 @@
               <span style="font-size: 14px; font-weight: 700; color: #5B6577;">No case study yet.</span>
             </div>
           </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-citi.webp'); --w: 134px; --h: 84px; --r: 4deg;"><span class="pf-brand-fact" aria-hidden="true">In progress. More soon.</span><a class="pf-sticker" href="/about#s1" draggable="false" aria-label="Citi sticker. In progress, no case study yet. Opens my experience."><pf-vinyl data-edge="11 127"><img src="/assets/vinyl-citi.webp" width="134" height="84" alt=""></pf-vinyl></a></div></div>
         </div>
-      </div>
+      </article>
 
       <!-- EcoCash -->
-      <a href="/ecocash" data-open="1" style="text-decoration: none; color: inherit; display: block;">
+      <article class="wk" data-open="1" data-tags="">
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="eco" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 08 · academic work · indiana university</span></div>
-        <div data-sel="eco" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05); margin-bottom: 48px; cursor: pointer;">
-          <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <div style="overflow: hidden; border-right: 1px solid #2A2E37; background: #15171C;">
-              <img data-zoom="1" src="assets/academic-thumb-hero.webp" alt="Academic Work, Indiana University" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1); transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);">
-            </div>
-            <div style="padding: 40px;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;">Academic Work</h2>
+        <div class="wk-card" data-fg-sel="Academic Work" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <a class="wk-img" href="/ecocash" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #2A2E37;">
+              <img loading="lazy" data-zoom="1" src="assets/academic-thumb-hero.webp" alt="Academic Work, Indiana University" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+            <div class="wk-tx" style="padding: 40px;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/ecocash">Academic Work</a></h2>
               <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">Three projects from my master's: Eco-Cash rewards students for visiting forests, GEA-Spin connects dorm laundry, and Studytable helps you choose a major.</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Research</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Service Design</span>
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Capstone</span>
               </div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">context</span><span>Indiana University</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">scope</span><span>3 projects</span></div>
                 <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">focus</span><span style="color: #00825A;">HCI · MS</span></div>
               </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.2s cubic-bezier(0.23,1,0.32,1);">→</span></span>
+              <div class="wk-links"><a href="/ecocash">Eco-Cash →</a><a href="/gea">GEA-Spin →</a><a href="/studytable">Studytable →</a></div>
             </div>
           </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-iu.webp'); --w: 72px; --h: 88px; --r: 5deg;"><span class="pf-brand-fact" aria-hidden="true">My master's</span><a class="pf-sticker" href="/studytable" draggable="false" aria-label="Indiana University sticker. Opens Studytable, my capstone."><pf-vinyl data-edge="18 102"><img src="/assets/vinyl-iu.webp" width="72" height="88" alt=""></pf-vinyl></a></div></div>
         </div>
-      </a>
+      </article>
+
+      </div>
 
       <div data-footer="work"></div>
     </div>
@@ -399,38 +460,45 @@ class Component extends DCLogic {
     }, { threshold: 0.1 });
     reveals.forEach((el) => io.observe(el));
 
-    document.querySelectorAll("[data-try]").forEach((el) => {
-      if (el.dataset.bound) return;
-      el.dataset.bound = "1";
-      const go = (e) => { e.preventDefault(); e.stopPropagation(); window.location.href = el.getAttribute("data-try"); };
-      el.addEventListener("click", go);
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") go(e); });
-    });
+    window.__aboutReady = true;
+    window.dispatchEvent(new Event("about:ready")); // assets/about.js: frame selection, stickers, comments
 
-    // Hover only with a real pointer: touch fires mouseenter on tap and the
-    // highlight sticks. The outline fades via outline-color, not none/solid.
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    document.querySelectorAll("[data-sel]").forEach((wrap) => {
-      if (!canHover) return;
-      const key = wrap.getAttribute("data-sel");
-      const label = document.querySelector('[data-lab="' + key + '"]');
-      const img = wrap.querySelector("[data-zoom]");
-      const arr = wrap.querySelector("[data-arr]");
-      wrap.style.outline = "2px solid transparent";
-      wrap.style.transition = (wrap.style.transition ? wrap.style.transition + ", " : "") + "outline-color 150ms ease";
-      wrap.addEventListener("mouseenter", () => {
-        wrap.style.outlineColor = "#155DFC";
-        if (label) label.style.color = "#155DFC";
-        if (img) img.style.transform = "scale(1.025)";
-        if (arr) arr.style.transform = "translateX(5px)";
-      });
-      wrap.addEventListener("mouseleave", () => {
-        wrap.style.outlineColor = "transparent";
-        if (label) label.style.color = "#5B6577";
-        if (img) img.style.transform = "scale(1)";
-        if (arr) arr.style.transform = "translateX(0)";
-      });
-    });
+    // ---- filter and overview. A filter is also a link: /work#ai ----
+    const list = document.getElementById("wk-list"), cards = Array.from(list.querySelectorAll(".wk"));
+    const shows = Array.from(document.querySelectorAll("[data-show]")), views = Array.from(document.querySelectorAll("[data-view]"));
+    const has = (card, tag) => !tag || card.dataset.tags.split(" ").includes(tag);
+    const pick = (btns, on) => btns.forEach((b) => b.setAttribute("aria-pressed", b === on));
+    shows.forEach((b) => { b.querySelector("i").textContent = cards.filter((c) => has(c, b.dataset.show)).length; });
+    const change = (fn) => {
+      const run = () => {
+        reveals.forEach((el) => { el.style.transition = "none"; el.style.opacity = "1"; el.style.transform = "none"; });
+        fn();
+        const top = list.getBoundingClientRect().top - 130; // below the toolbar and the filter bar
+        if (top < 0) window.scrollBy({ top, behavior: "instant" });
+      };
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { run(); return; }
+      const named = cards.map((c) => c.querySelector(".wk-card")).concat(document.getElementById("wk-bar"), document.getElementById("wk-top"));
+      named.forEach((el, i) => { el.style.viewTransitionName = "wk-" + i; });
+      const turn = this._turn = document.startViewTransition(run);
+      turn.ready.catch(() => {}); // skipped when the window resizes or another click comes first
+      turn.finished.finally(() => { if (this._turn === turn) named.forEach((el) => { el.style.viewTransitionName = ""; }); });
+    };
+    const filter = (b) => {
+      pick(shows, b);
+      cards.forEach((c) => { c.hidden = !has(c, b.dataset.show); });
+      document.getElementById("wk-count").textContent = "Showing " + cards.filter((c) => !c.hidden).length + " of " + cards.length + " projects";
+    };
+    shows.forEach((b) => b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") === "true") return;
+      change(() => filter(b));
+      history.replaceState(history.state, "", b.dataset.show ? "#" + b.dataset.show : location.pathname + location.search);
+    }));
+    views.forEach((b) => b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") === "true") return;
+      change(() => { pick(views, b); list.classList.toggle("grid", b.dataset.view === "grid"); });
+    }));
+    const linked = shows.find((b) => b.dataset.show && "#" + b.dataset.show === location.hash);
+    if (linked) filter(linked);
 
     const left = document.getElementById("panel-left");
     const canvas = document.getElementById("canvas");
@@ -452,7 +520,7 @@ class Component extends DCLogic {
     const headEls = Array.from(document.querySelectorAll("h1, h2")).filter((el) => parseFloat(el.style.fontSize) >= 36);
     headEls.forEach((el) => { if (!el.getAttribute("data-fs")) el.setAttribute("data-fs", el.style.fontSize); });
     const cardGrids = Array.from(document.querySelectorAll("[style]")).filter((el) => el.style.height === "420px");
-    const cardImgs = Array.from(document.querySelectorAll("img[data-zoom], video[data-media]"));
+    const cardImgs = Array.from(document.querySelectorAll("img[data-zoom]"));
     const applyNarrow = () => {
       const narrow = window.innerWidth < 880;
       gridEls.forEach((el) => {

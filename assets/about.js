@@ -1,4 +1,4 @@
-/* The working parts of the About page: frame selection, portrait variants and stickers, brand stickers,
+/* The working parts of the About page (Work uses the selection, stickers and comments): frame selection, portrait variants and stickers, brand stickers,
    3D print, AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
    Reduced motion removes the movement and keeps every feature. */
 (function () {
@@ -304,7 +304,7 @@
 
   function comments() {
     const canvas = $('#canvas'), tools = $$('[data-fg-tool]'), [move, comment] = tools;
-    const to = $('#s3 a[href^="mailto:"]').getAttribute('href').split('?')[0];
+    const to = 'mailto:' + ['abhikant5540', 'gmail.com'].join('@');
     const close = () => $$('.fg-pin.open').forEach((p) => { if ($('textarea', p).value.trim()) p.classList.remove('open'); else p.remove(); });
     const mode = (on) => {
       document.documentElement.classList.toggle('fg-commenting', on); press(tools, on ? comment : move);
@@ -317,7 +317,7 @@
       pin.style.left = x - c.left + 'px'; pin.style.top = y - c.top + 'px';
       if (x + 320 > innerWidth) pin.classList.add('left');
       const text = $('textarea', pin), send = $('a', pin);
-      const link = () => { send.href = to + '?subject=' + encodeURIComponent('Comment on your About page') + '&body=' + encodeURIComponent(text.value + '\n\n(on the ' + where + ' section)'); };
+      const link = () => { send.href = to + '?subject=' + encodeURIComponent('Comment on your ' + document.title.split(' ·')[0] + ' page') + '&body=' + encodeURIComponent(text.value + '\n\n(on the ' + where + ' section)'); };
       link(); text.addEventListener('input', link);
       $('[data-del]', pin).addEventListener('click', () => { pin.remove(); comment.focus(); });
       $('.fg-dot', pin).addEventListener('click', () => { const open = pin.classList.contains('open'); close(); if (!open) { pin.classList.add('open'); text.focus(); } });
@@ -328,7 +328,7 @@
       const low = p.getBoundingClientRect().bottom - innerHeight + 8;
       if (low > 0) p.style.top = p.offsetTop - low + 'px';
     };
-    const nearest = (y) => { const s = $$('section[data-frame]').filter((el) => el.getBoundingClientRect().top <= y).pop() || $('#s0'); return $('[data-fg-sel]', s); };
+    const nearest = (y) => { const all = $$('section[data-frame], .wk:not([hidden])'), s = all.filter((el) => el.getBoundingClientRect().top <= y).pop() || all[0]; return $('[data-fg-sel]', s); };
     move.addEventListener('click', () => mode(false));
     comment.addEventListener('click', (e) => {
       if (document.documentElement.classList.contains('fg-commenting')) { mode(false); return; }
@@ -355,7 +355,9 @@
     if (window.__aboutOn) return;
     window.__aboutOn = true;
     document.head.appendChild(make(`<style>${CSS}</style>`));
-    [selection, portrait, brands, bench, cutoff, autoLayout, comments].forEach((f) => f());
+    [selection, brands, comments].forEach((f) => f());
+    if (!$('#fg-photo')) return; // Work stops here
+    [portrait, bench, cutoff, autoLayout].forEach((f) => f());
     document.fonts.ready.then(() => setTimeout(peer, 100));
   }
   if (window.__aboutReady) init(); else addEventListener('about:ready', init, { once: true });
