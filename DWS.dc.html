@@ -286,31 +286,31 @@
                 </li>
                 <li>
                   <button type="button" data-stage="4">5. Resolution and monitoring</button>
-                  <div class="sr-inline"><img src="assets/dws-dashboard.png" alt="Dashboard: All Account Summary with Open Pending Inventory by aging bucket, and Work Case Queues with agent status" width="1277" height="1912" loading="lazy"></div>
+                  <div class="sr-inline"><img src="assets/dws-dashboard.webp" alt="Dashboard: All Account Summary with Open Pending Inventory by aging bucket, and Work Case Queues with agent status" width="1277" height="1912" loading="lazy"></div>
                 </li>
               </ol>
               <div class="sr-screen">
                 <div class="sr-layer" data-for="0"><img src="assets/dws-case-intake-panel.png" alt="Case intake details panel sliding in over the case workspace" width="1280" height="1279" loading="lazy"></div>
                 <div class="sr-layer" data-for="1"><img src="assets/dws-auth-match.png" alt="Matching pending fraud authorization charges to the posted transaction list inside a case" width="1280" height="1394" loading="lazy"></div>
                 <div class="sr-layer" data-for="3"><img src="assets/dws-chargeback.png" alt="The chargeback flow built into the case, with network stepper" width="1280" height="566" loading="lazy"></div>
-                <div class="sr-layer" data-for="4"><img src="assets/dws-dashboard.png" alt="Dashboard: All Account Summary with Open Pending Inventory by aging bucket, and Work Case Queues with agent status" width="1277" height="1912" loading="lazy"></div>
+                <div class="sr-layer" data-for="4"><img src="assets/dws-dashboard.webp" alt="Dashboard: All Account Summary with Open Pending Inventory by aging bucket, and Work Case Queues with agent status" width="1277" height="1912" loading="lazy"></div>
               </div>
             </div>
           </div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 28px; max-width: 70ch;">The top level became Cases, Work Queues, Reports and Admin. DWS did not retire every upstream system. ACSM, Document Manager and other products still do their own jobs, and DWS became the place the agent works from.</p>
           <div class="dws-cmp" style="margin: 0 0 12px;">
             <div>
-              <img src="assets/dws-legacy-case-details.png" alt="Legacy case details" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
+              <img src="assets/dws-legacy-case-details.webp" alt="Legacy case details" width="1778" height="1428" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 8px;">before</div>
             </div>
             <div>
-              <img src="assets/dws-2.png" alt="The case workspace with persistent context panel" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
+              <img src="assets/dws-2.webp" alt="The case workspace with persistent context panel" width="2556" height="2048" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 8px;">after</div>
             </div>
           </div>
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin: 0 0 32px;">the legacy case details against the case workspace with its persistent context panel</div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">Authorization matching moved next to the decision. An agent can connect a dispute to the authorization and transaction information available, and a pending authorization became a state the agent can track instead of a dead end.</p>
-          <img data-reveal="2" src="assets/dws-auth-match.png" alt="Matching pending fraud authorization charges to the posted transaction list inside a case" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
+          <img data-reveal="2" src="assets/dws-auth-match.png" alt="Matching pending fraud authorization charges to the posted transaction list inside a case" width="1280" height="1394" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">matching pending fraud authorizations to the posted transaction list inside a case</div>
         </div>
       </section>
@@ -478,8 +478,8 @@ class Component extends DCLogic {
       const sync = () => { this._ttsElapsed = this._audio.currentTime || 0; this._ttsPlaying = !this._audio.paused && !this._audio.ended; this._apUpdateUI(); };
       this._audio.addEventListener("loadedmetadata", setDur);
       ["timeupdate", "play", "pause", "ended"].forEach((ev) => this._audio.addEventListener(ev, sync));
-      this._audio.addEventListener("play", () => { window.va && window.va("event", { name: "DWS · audio played" }); window.clarity && window.clarity("event", "DWS · audio played"); }, { once: true });
-      this._audio.addEventListener("ended", () => { window.va && window.va("event", { name: "DWS · audio finished" }); window.clarity && window.clarity("event", "DWS · audio finished"); }, { once: true });
+      this._audio.addEventListener("play", () => { window.va && window.va("event", { name: "DWS · audio played" }); }, { once: true });
+      this._audio.addEventListener("ended", () => { window.va && window.va("event", { name: "DWS · audio finished" }); }, { once: true });
       if (this._audio.readyState >= 1) setDur();
     }
 
@@ -543,10 +543,9 @@ class Component extends DCLogic {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? window.scrollY / max : 0;
         progress.style.width = pct * 100 + "%";
-        if (pct >= 0.9 && !scrolledBottom) { scrolledBottom = true; window.va && window.va("event", { name: "DWS · scrolled to end" }); }
       }
     };
-    let ticking = false, scrolledBottom = false;
+    let ticking = false;
     this._onScroll = () => {
       if (!ticking) {
         ticking = true;
@@ -661,7 +660,7 @@ class Component extends DCLogic {
     .sr-layer.is-shown { opacity: 1; visibility: visible; transition: opacity 180ms linear; }
     .sr-layer .zoom-wrap, .sr-layer img { height: 100%; }
     .sr-layer img { display: block; width: 100%; object-fit: contain; object-position: top center; }
-    .sr-layer img[src$="dws-dashboard.png"] { object-fit: cover; }
+    .sr-layer img[src$="dws-dashboard.webp"] { object-fit: cover; }
   }
   @media (prefers-reduced-motion: reduce) { .sr-layer, .sr-layer.is-shown { transition: none; } }
   .dws-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }

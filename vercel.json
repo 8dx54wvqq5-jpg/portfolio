@@ -35,6 +35,10 @@
     { "source": "/Banfield.dc.html", "destination": "/banfield", "permanent": true },
     { "source": "/GEA.dc.html", "destination": "/gea", "permanent": true },
     { "source": "/Studytable.dc.html", "destination": "/studytable", "permanent": true },
+    { "source": "/DWS-full.dc.html", "destination": "/dispute-workspace", "permanent": true },
+    { "source": "/AI-Dispute-Intake-full.dc.html", "destination": "/ai-dispute-intake", "permanent": true },
+    { "source": "/360-Control-full.dc.html", "destination": "/360-control", "permanent": true },
+    { "source": "/CPQ-full.dc.html", "destination": "/cpq", "permanent": true },
     { "source": "/Work.dc.html", "destination": "/work", "permanent": true },
     { "source": "/About.dc.html", "destination": "/about", "permanent": true }
   ]

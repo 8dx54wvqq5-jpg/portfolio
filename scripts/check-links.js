@@ -17,6 +17,7 @@ const cases = {
   'stripe.home.lead': '/?' + utm('stripe', 'referral', 'lead'),
   'Stripe.ai': '/?' + utm('stripe', 'referral') + '&hi=Stripe&pick=ai',
   'JPMorgan-Chase.ds-cpq.product-designer.email': '/?' + utm('jpmorgan-chase', 'email', 'product-designer') + '&hi=JPMorgan-Chase&pick=ds-cpq',
+  'Stripe.AI.Lead': '/?' + utm('stripe', 'referral', 'lead') + '&hi=Stripe&pick=ai',
   'resume.ai': '/?' + utm('resume', 'resume') + '&hi=resume&pick=ai',
   'stripe.constructor': '/?' + utm('stripe', 'referral'),
   'stripe.ds-ds': '/?' + utm('stripe', 'referral'),

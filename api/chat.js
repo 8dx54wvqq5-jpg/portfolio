@@ -17,6 +17,19 @@ End every reply with one final line in exactly this shape, nothing after it:
 FOLLOWUPS: <first question> | <second question>
 Write two short, complete questions ending in "?" that this visitor would naturally ask next, in their voice, about what you just said, and that you can answer from the facts above. Never repeat a question already asked.`;
 
+// Groq's free plan allows 100 questions a day per model, so one visitor must not use them all.
+// shortcut: counted in memory, so each server instance counts separately and restarts forget. Use a Vercel firewall rule if bots get past it.
+const LIMIT = 20, HOUR = 3600e3;
+const asked = new Map(); // ip -> times
+function tooMany(ip) {
+  const now = Date.now();
+  if (asked.size > 5000) asked.clear();
+  const times = (asked.get(ip) || []).filter((t) => now - t < HOUR);
+  if (times.length >= LIMIT) return true;
+  asked.set(ip, times.concat(now));
+  return false;
+}
+
 const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
 
 async function ask(model, messages) {
@@ -50,6 +63,7 @@ module.exports = async function handler(req, res) {
     .map((m) => ({ role: m.role, content: clip(m.content, 2000) }));
   const last = history[history.length - 1];
   if (!last || last.role !== 'user') return res.status(400).json({ error: 'messages required' });
+  if (tooMany(req.headers['x-real-ip'] || '')) return res.status(429).json({ error: 'too many questions' });
 
   // Vercel runtime logs show what visitors ask
   console.log(JSON.stringify({ chat_q: last.content.slice(0, 200), page: clip(page && page.path, 100) || '/' }));

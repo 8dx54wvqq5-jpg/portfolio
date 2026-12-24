@@ -19,10 +19,11 @@ export default async function handler(req, res) {
 
   // Pass through all headers (incl. x-forwarded-for with the real client IP,
   // so Clarity doesn't classify every visitor as one datacenter bot) except
-  // hop-by-hop ones and host/length, which fetch must set itself.
+  // hop-by-hop ones, host/length, which fetch must set itself, and Vercel's own,
+  // which carry this project's identity token.
   const headers = { ...req.headers };
-  for (const h of ["host", "connection", "content-length", "transfer-encoding", "accept-encoding"]) {
-    delete headers[h];
+  for (const h of Object.keys(headers)) {
+    if (/^(host|connection|content-length|transfer-encoding|accept-encoding|authorization|forwarded|x-vercel-.*)$/.test(h)) delete headers[h];
   }
 
   const upstream = await fetch(target, {

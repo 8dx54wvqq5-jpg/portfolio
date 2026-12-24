@@ -39,7 +39,9 @@
     return n === n.toLowerCase() ? n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) : n;
   }
   function target(slug) {
-    var parts = String(slug || '').split('.'), company = parts[0], code = parts[1] || '';
+    var parts = String(slug || '').split('.'), company = parts[0];
+    parts = parts.map(function (p) { return p.toLowerCase(); }); // only the company keeps its capitals
+    var code = parts[1] || '';
     if (!/^[A-Za-z0-9-]{1,60}$/.test(company)) return null;
     var hello = picks(code), rest = parts.slice(2).filter(function (p) { return /^[a-z0-9-]{1,60}$/.test(p); });
     var source = company.toLowerCase();

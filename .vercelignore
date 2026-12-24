@@ -1,0 +1,7 @@
+# Kept in the repo, not published on the site
+.agents
+.codex
+docs
+scripts
+skills-lock.json
+*.md

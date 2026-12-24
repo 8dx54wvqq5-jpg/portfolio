@@ -1060,7 +1060,6 @@ class Component extends DCLogic {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? window.scrollY / max : 0;
         progress.style.width = pct * 100 + "%";
-        if (pct >= 0.9 && !this._scrolledBottom) { this._scrolledBottom = true; window.va && window.va("event", { name: "AI Intake · scrolled to end" }); }
       }
     };
     let ticking = false;

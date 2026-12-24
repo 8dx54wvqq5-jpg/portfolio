@@ -147,7 +147,6 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function track(name, data) {
     try { if (window.va) window.va('event', { name: name, data: data }); } catch (e) {}
-    try { if (window.clarity) window.clarity('event', name.toLowerCase().replace(/ /g, '_')); } catch (e) {}
   }
 
   // Contact links leave the sentence and become buttons under it.

@@ -9,6 +9,7 @@ This user keeps a shared Notion "second brain" across all AI tools. Before doing
 ## Structure
 - Homepage = `index.html` (the only home page; old `Home*.dc.html` archives were removed).
 - Preserve `assets/` folder structure exactly.
+- Everything in the repo is public on GitHub. `.vercelignore` lists what the site must not serve. Keep private notes outside the repo.
 - Case studies are `*.dc.html`, rendered by `support.js` (custom x-dc framework).
 - Chatbot: everything it knows (facts, questions, project cards, models) is in `api/_content.js`. After a case study changes, update it there and run `node scripts/check-chat.js`; after deploy, run it with `--live`.
 
@@ -19,6 +20,7 @@ This user keeps a shared Notion "second brain" across all AI tools. Before doing
 ## Before committing
 - Verify all internal links resolve.
 - Verify all image paths load correctly.
+- Run `node scripts/check-api.js`, `node scripts/check-links.js` and `node scripts/check-chat.js`.
 - Run `git status` after changes.
 - Ask user before committing.
 

@@ -1,6 +1,6 @@
 // Shared analytics: high-intent clicks + referral attribution.
 // Loaded on every page so any utm-tagged link reports back, not just Home/DWS/360.
-// Page-specific events (audio played, scrolled to end, image zoomed) stay inline
+// Page-specific events (audio played, image zoomed) stay inline
 // in their own pages. Requires the Vercel `window.va` shim (set in <head>).
 
 // high-intent click tracking (once per visit per type)
@@ -89,8 +89,7 @@
   if (document.readyState === 'complete') land(); else window.addEventListener('load', land);
 })();
 
-// generic engagement: scroll-to-end + time-on-page for every page that
-// doesn't already have its own bespoke tracking (DWS/360/AI-Intake keep theirs)
+// generic engagement: scroll-to-end + time-on-page for every page
 (function () {
   var page = (document.title.split('·')[0] || document.title).trim();
   var start = Date.now();
