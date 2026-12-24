@@ -134,6 +134,27 @@
     :host([bust]) svg { width: 480px; height: 356px; margin-left: -240px; }
     :host([bust]) .poke { top: auto; bottom: 0; width: 190px; height: 300px; margin-left: -95px; }
     :host([bust]) .desk { display: none; }
+    ${window.pfHello ? pfHello.css + `
+    .stage.duck svg > g { transform: translateY(300px); }
+    .stage.pop svg > g { animation: pop 620ms cubic-bezier(.34,1.45,.64,1); }
+    @keyframes pop { from { transform: translateY(300px); } }
+    .stage.wave .palm { transform: none; animation: wave 1.5s 200ms ease-in-out; transform-box: view-box; transform-origin: 382px 285px; }
+    .stage.wave .rest.right { transform: translateY(40px); }
+    @keyframes wave { 0%, 100% { rotate: 0deg; } 12%, 44%, 76% { rotate: 13deg; } 28%, 60% { rotate: -9deg; } }
+    :host([mini]) .stage.wave .palm { translate: -34px -6px; }
+    .duck .swap, .hush .swap { visibility: hidden; }
+    .say.spring { animation: spring 380ms cubic-bezier(.34,1.56,.64,1); transform-origin: 0 100%; }
+    @keyframes spring { from { transform: scale(.6); opacity: 0; } }
+    .say i { font-style: normal; animation: type 1ms both; animation-delay: calc(var(--n) * 34ms + 160ms); }
+    @keyframes type { from { opacity: 0; } }
+    .again { width: calc(100% + 36px); border-width: 1px 0 0; background: none; text-align: left; cursor: var(--cur-link, pointer); }
+    .frame { position: absolute; border: 2px solid #155DFC; pointer-events: none; animation: frame 220ms cubic-bezier(.23,1,.32,1); }
+    .frame::before, .frame::after { content: ''; position: absolute; left: -5px; right: -5px; height: 8px; background: linear-gradient(#fff, #fff) 0 0 / 8px 8px no-repeat, linear-gradient(#fff, #fff) 100% 0 / 8px 8px no-repeat; }
+    .frame::before { top: -5px; } .frame::after { bottom: -5px; }
+    @keyframes frame { from { opacity: 0; transform: scale(.96); } }
+    .guide { position: absolute; left: 0; top: 0; z-index: 3; display: flex; pointer-events: none; }
+    .guide svg { position: static; width: 22px; height: 22px; margin: 0; clip-path: none; }
+    .guide span { margin: 16px 0 0 -3px; padding: 3px 9px; border-radius: 4px 10px 10px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 700; }` : ''}
     @media (hover: hover) { .go:hover { background: #0F4AD0; } .go.alt:hover { background: #EEF3FF; } .swap:hover { transform: rotate(0); } .link:hover b { text-decoration: underline; } }
     @media (prefers-reduced-motion: reduce) { *, .hand { animation: none !important; transition: none !important; } }`;
 
@@ -144,13 +165,16 @@
       const signal = this.off.signal;
       addEventListener('pointermove', (e) => this.watch(e.clientX, e.clientY), { signal, passive: true });
       addEventListener('pointerdown', (e) => this.watch(e.clientX, e.clientY), { signal, passive: true, capture: true });
-      this.seen = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; });
+      this.seen = new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible && this.armed) this.greet(); });
       this.seen.observe(this);
       this.blinkLater(); this.rest();
+      // Home holds a desktop and a phone avatar, so only the one on screen greets.
+      this.armed = this.hi && pfHello.play;
+      if (this.armed) { this.el.stage.classList.add('duck'); this.el.desk.classList.add('wait'); this.el.say.style.visibility = 'hidden'; }
     }
     disconnectedCallback() {
       this.off.abort(); this.seen.disconnect();
-      [this.tBlink, this.tMood, this.tSleep, this.tNext].forEach(clearTimeout);
+      [this.tBlink, this.tMood, this.tSleep, this.tNext, ...(this.tHi || [])].forEach(clearTimeout);
       cancelAnimationFrame(this.raf); this.raf = 0;
     }
     build() {
@@ -166,7 +190,65 @@
       $('.poke').onclick = () => this.poke();
       $('.swap').onclick = () => { this.n = ((this.n ?? -1) + 1) % this.looks.length; this.wear(this.looks[this.n]); };
       this.speak(mini ? 'Tap me' : 'Hi! Drag a sticker onto me.');
-      if (!mini) this.deal();
+      this.hi = window.pfHello && !this.hasAttribute('quiet') && !this.hasAttribute('bust');
+      if (this.hi) this.speak(pfHello.lines.join(' '));
+      if (!mini) this.hi ? this.dealPicks() : this.deal();
+    }
+    // A personal link swaps the decision game for three projects; the game is one click away.
+    dealPicks() {
+      const d = this.el.desk;
+      d.innerHTML = pfHello.rows() + '<button class="link again" type="button"><span>Want to see how I think?</span><b>Play the decision game →</b></button>';
+      pfHello.track(d);
+      d.querySelector('.again').onclick = () => { this.frame?.remove(); this.deal(); this.focusDesk(); this.speak('What do you think?'); };
+    }
+    // About five seconds: pop up, wave, say hello, deal the projects, point at the first one.
+    // Any click, key, scroll or touch jumps to the end.
+    greet() {
+      const mini = this.hasAttribute('mini'), { stage, say, desk } = this.el, c = stage.classList;
+      const card = this.shadowRoot.querySelector('.card'), [hi, start] = pfHello.lines;
+      const type = (t) => {
+        say.classList.remove('spring'); void say.offsetWidth; say.classList.add('spring');
+        say.innerHTML = `<span aria-hidden="true">${[...t].map((ch, n) => `<i style="--n:${n}">${ch}</i>`).join('')}</span>`;
+      };
+      const deal = (motion) => {
+        desk.classList.remove('wait'); desk.classList.toggle('deal', motion);
+        if (mini) document.dispatchEvent(new CustomEvent('pf-hello-deal', { detail: motion }));
+      };
+      const outline = () => {
+        const a = desk.querySelector('.pk');
+        if (mini || !a || this.frame) return;
+        this.frame = document.createElement('div'); this.frame.className = 'frame';
+        this.frame.style.cssText = `left:${a.offsetLeft}px;top:${a.offsetTop}px;width:${a.offsetWidth}px;height:${a.offsetHeight}px`;
+        card.append(this.frame);
+      };
+      const ended = new AbortController();
+      const finish = () => {
+        if (ended.signal.aborted) return;
+        ended.abort(); this.tHi.forEach(clearTimeout); this.greeting = false;
+        c.remove('duck', 'pop', 'wave', 'hush'); say.classList.remove('spring');
+        this.guide?.remove(); deal(false); outline(); this.mood('smile');
+        say.style.visibility = ''; this.speak(pfHello.lines.join(' ')); pfHello.play = false; pfHello.save();
+      };
+      const at = (ms, fn) => this.tHi.push(setTimeout(fn, ms + lead));
+      const lead = mini ? 1100 : 3000; // let the page fade in, and the desktop canvas settle, first
+      this.tHi = []; this.armed = false; this.greeting = true;
+      if (!pfHello.play) return finish();
+      at(0, () => { c.remove('duck'); c.add('pop', 'hush'); this.mood('oh'); });
+      at(600, () => { c.remove('pop'); c.add('wave'); this.mood('grin'); say.style.visibility = ''; type(hi); });
+      at(2300, () => { c.remove('wave'); type(start); this.to = [0, 1]; this.run(); });
+      at(2700, () => deal(true));
+      if (!mini) at(3500, () => this.point(outline));
+      at(mini ? 3700 : 6000, finish);
+      ['pointerdown', 'wheel', 'keydown', 'touchmove'].forEach((e) => addEventListener(e, finish, { signal: ended.signal, passive: true, capture: true }));
+    }
+    point(then) {
+      const a = this.shadowRoot.querySelector('.pk'), g = this.guide = document.createElement('div');
+      const x = a.offsetLeft + a.offsetWidth * .72, y = a.offsetTop + a.offsetHeight * .55;
+      g.className = 'guide'; g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 4 20 9.6 12.9 12.9 9.6 20Z" fill="#155DFC" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><span>Abhikant</span>';
+      this.shadowRoot.querySelector('.card').append(g);
+      g.animate([{ transform: `translate(${x + 150}px,${y + 190}px)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${x}px,${y}px)`, opacity: 1 }],
+        { duration: 800, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'both' }).finished.then(then, () => {});
     }
     speak(t) { this.el.say.textContent = t; }
     mood(m, ms) {
@@ -224,7 +306,7 @@
       }, 2200 + Math.random() * 3600);
     }
     watch(x, y) {
-      if (reduce.matches || !this.visible) return;
+      if (reduce.matches || !this.visible || this.greeting) return;
       this.rest();
       const r = this.el.poke.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .55);
       const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);

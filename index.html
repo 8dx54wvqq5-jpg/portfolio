@@ -34,6 +34,8 @@
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
 <script defer src="/assets/connect.js"></script>
+<script defer src="/assets/links.js"></script>
+<script defer src="/assets/hello.js"></script>
 <script defer src="/assets/avatar.js"></script>
 <script defer src="/assets/vinyl.js"></script>
 <script defer src="/assets/footer.js"></script>
@@ -1164,6 +1166,7 @@
         <div style="display: flex; justify-content: center; margin-bottom: 22px;">
           <pf-avatar mini></pf-avatar>
         </div>
+        <pf-picks></pf-picks>
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #155DFC; margin-bottom: 12px;">ABHIKANT NIRBHAVANE · DESIGN ENGINEER</div>
         <h1 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 14px; color: #101828;">I design it, then prototype it in code.</h1>
         <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 22px;">I studied computer engineering before design, so I like to see an idea running. I design in Figma, then use AI tools like Claude Code to turn it into a prototype people can click. On 360 Control, experts tried those prototypes before development started.</p>
@@ -2076,7 +2079,7 @@ class Component extends DCLogic {
         sessionStorage.setItem("pf-canvas-nudged", "1");
         // skip if the visitor already took the canvas; never yank a live drag
         this._timers.push(setTimeout(() => {
-          if (this._userMoved) return;
+          if (this._userMoved || window.pfHello) return; // a personal link has its own greeting (assets/hello.js)
           const by = this.view.y, first = this.frames["c360"];
           const rise = first.offsetTop * this.view.s + by - vp.clientHeight * 0.62;
           if (rise <= 0) return; // already in view
@@ -2100,7 +2103,7 @@ class Component extends DCLogic {
         vp.addEventListener("pointerdown", cancelDemo, { once: true });
         this._timers.push(setTimeout(() => {
           const st = document.querySelector(".pf-sticker--hci");
-          if (demoCancelled || !st) return;
+          if (demoCancelled || !st || window.pfHello) return;
           const ghost = document.createElement("div");
           ghost.className = "pf-ghost-cursor";
           ghost.setAttribute("aria-hidden", "true");

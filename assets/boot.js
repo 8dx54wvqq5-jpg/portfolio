@@ -57,6 +57,15 @@
       if (ref.campaign) window.clarity('set', 'campaign', ref.campaign);
       if (ref.sources) window.clarity('set', 'sources', ref.sources.join(','));
       window.clarity('upgrade', 'referral');
+      // Tidy the address bar once Clarity has read the link. The prototype call skips Clarity's
+      // own replaceState hook, which would otherwise split the recording in two.
+      if (src) window.clarity('metadata', function () {
+        setTimeout(function () {
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'c', 'hi', 'pick'].forEach(function (k) { p.delete(k); });
+          var rest = p.toString();
+          History.prototype.replaceState.call(history, history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        }, 1500);
+      }, false);
     } else if (document.referrer) {
       var host = new URL(document.referrer).hostname;
       if (host && host !== location.hostname) window.clarity('set', 'source', host);

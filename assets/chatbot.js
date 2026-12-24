@@ -265,6 +265,15 @@
     return '<div class="ab-ai' + (m.error ? ' ab-bad' : '') + isNew + '" style="--step:' + f.step.toFixed(1) + 'ms;--end:' + Math.round(f.words * f.step + 80) + 'ms"><div class="ab-text">' + f.html + '</div>' + after + '</div>';
   }
 
+  // A personal link (assets/hello.js) opens the chat with one question about each picked project.
+  function helloStarters() {
+    var q = window.pfHello ? window.pfHello.paths.map(function (path) {
+      var p = info.projects.filter(function (x) { return x.path === path; })[0];
+      return p && p.starters[0];
+    }).filter(Boolean) : [];
+    return q.length ? q.concat('Are you open to new roles?') : null;
+  }
+
   function render() {
     var talking = messages.length > 0;
     fresh.hidden = headFace.hidden = !talking;
@@ -273,7 +282,7 @@
       var p = here();
       log.innerHTML = '<div class="ab-hello ab-new">' + FACE + '<h2>Hey! What’s on your mind?</h2><p>' +
         (p ? 'Ask me about ' + esc(p.name) + ', or anything else I worked on.' : 'Ask me about my work, my process or my background.') + '</p></div>' +
-        chips(p ? p.starters : info.starters, '');
+        chips(p ? p.starters : helloStarters() || info.starters, '');
     } else {
       log.innerHTML = messages.map(message).join('') + (pending
         ? '<div class="ab-wait ab-new" role="status"><span class="ab-px" aria-hidden="true">' + [0, 1, 2, 1, 2, 3, 2, 3, 4].map(function (d) { return '<i style="--d:' + d + '"></i>'; }).join('') + '</span>' + (here() ? 'Reading this case study' : 'Thinking') + '</div>' : '');

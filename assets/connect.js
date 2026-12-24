@@ -6,7 +6,8 @@
   var LINKS = [
     { href: 'mailto:abhikant5540@gmail.com?subject=Hi%20there', icon: '✉', label: 'Email me' },
     { href: 'https://www.linkedin.com/in/abhikant', icon: 'in', label: 'LinkedIn', external: true, bold: true },
-    { href: 'https://resumego.link/abhikant/designer', icon: '⤓', label: 'Resume', external: true }
+    { href: 'https://resumego.link/abhikant/designer', icon: '⤓', label: 'Resume', external: true },
+    { href: '/privacy', icon: 'ⓘ', label: 'Privacy' }
   ];
 
   // one-time hover styles

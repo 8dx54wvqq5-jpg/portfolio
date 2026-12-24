@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>UTM link builder</title>
+<title>Personal link builder</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -19,6 +19,7 @@
   input, select { width: 100%; padding: 10px 12px; background: #14171f; color: #e6e9ef;
     border: 1px solid #262b36; border-radius: 8px; font-size: 14px; }
   input:focus, select:focus { outline: none; border-color: #155DFC; }
+  #custom select + select { margin-top: 8px; }
   .out { margin-top: 28px; }
   .row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px; }
   .row .url { flex: 1; padding: 10px 12px; background: #14171f; border: 1px solid #262b36;
@@ -28,96 +29,104 @@
     border-radius: 8px; font-size: 13px; cursor: pointer; }
   button.copy:hover { background: #2B70FF; }
   button.copy.done { background: #1f9d55; }
-  .hint { margin-top: 24px; font-size: 12px; color: #6b7383; line-height: 1.6; }
-  code { background: #14171f; padding: 1px 5px; border-radius: 4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>UTM link builder</h1>
-  <p class="sub">Tag a link per company. Clarity shows a "Referral · company" row under Smart events when they open it.</p>
+  <h1>Personal link builder</h1>
+  <p class="sub">Greets a company by name and shows the three projects you pick.</p>
 
-  <label for="company">Company / recruiter</label>
-  <input id="company" type="text" placeholder="e.g. Stripe" autocomplete="off" autofocus>
+  <label for="company">Company</label>
+  <input id="company" type="text" placeholder="e.g. Stripe. Leave blank for a general link" autocomplete="off" maxlength="30" autofocus>
 
-  <label for="role">Role / note (optional)</label>
-  <input id="role" type="text" placeholder="e.g. product-designer" autocomplete="off">
-
-  <label for="page">Landing page</label>
-  <select id="page">
-    <option value="/" data-code="home">Home</option>
-    <option value="/dispute-workspace" data-code="dws">Dispute Workspace (DWS)</option>
-    <option value="/360-control" data-code="control">360 Control</option>
+  <label for="channel">Where you will send it</label>
+  <select id="channel">
+    <option value="application">Application</option>
+    <option value="email">Email</option>
+    <option value="linkedin">LinkedIn</option>
+    <option value="resume">Resume</option>
+    <option value="interview">Interview or thank-you</option>
   </select>
 
-  <div class="out" id="out"></div>
+  <label for="role">Role (optional)</label>
+  <input id="role" type="text" placeholder="e.g. product-designer" autocomplete="off" maxlength="40">
 
-  <p class="hint">
-    Send the tagged link instead of the bare URL. Open the second link to see who used it.<br>
-    Clarity reads <code>utm_source</code> natively (Filters → Traffic → Source), and the page
-    also fires a <code>Referral · company</code> event that shows up under Clarity →
-    <strong>Smart events</strong>. It identifies the visitor as <code>company·device</code>,
-    tags <code>source</code>/<code>role</code>/<code>campaign</code>, remembers the company on
-    return visits, and upgrades the session so the replay is always kept.<br>
-    Vercel gets the same event, but this plan is Hobby, so Vercel drops it. Clarity is the
-    one that counts. Tracking runs on every page; the dropdown only picks the landing page.
-  </p>
+  <label for="opens">Opens</label>
+  <select id="opens"></select>
+
+  <div id="custom">
+    <label for="p0">Projects, in order</label>
+    <select id="p0" aria-label="First project"></select>
+    <select id="p1" aria-label="Second project"></select>
+    <select id="p2" aria-label="Third project"></select>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
 </div>
 
+<script src="/assets/links.js"></script>
 <script>
-  var company = document.getElementById('company');
-  var role = document.getElementById('role');
-  var page = document.getElementById('page');
-  var out = document.getElementById('out');
+  var L = window.PF_LINKS, $ = function (id) { return document.getElementById(id); };
+  var out = $('out'), selects = [$('p0'), $('p1'), $('p2')];
+  var names = { ai: 'AI', systems: 'Design systems', enterprise: 'Enterprise tools', mobile: 'Mobile and tablet' };
 
-  function slug(s) {
-    return (s || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  function option(value, text) { return new Option(text, value); }
+  function group(label, options) {
+    var g = document.createElement('optgroup'); g.label = label;
+    options.forEach(function (o) { g.append(o); }); return g;
   }
+  var codes = Object.keys(L.projects);
+  $('opens').append(
+    group('Home, with a greeting', Object.keys(L.focus).map(function (f) { return option(f, names[f] + ' projects'); })),
+    group('No greeting', [option('home', 'Home')].concat(codes.map(function (c) { return option(c, L.projects[c][1]); })))
+  );
+  selects.forEach(function (s) { codes.forEach(function (c) { s.add(option(c, L.projects[c][1])); }); });
 
+  // Case is kept so "OpenAI" is greeted as OpenAI.
+  function slug(s) { return s.trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+
+  function preset() {
+    var f = L.focus[$('opens').value];
+    $('custom').hidden = !f;
+    if (f) f.forEach(function (c, i) { selects[i].value = c; });
+    build();
+  }
   function build() {
-    var src = slug(company.value);
     out.innerHTML = '';
-    if (!src) { out.innerHTML = '<div class="row"><div class="url" style="color:#6b7383">Enter a company to generate a link.</div></div>'; return; }
-    var params = new URLSearchParams();
-    params.set('utm_source', src);
-    params.set('utm_medium', 'referral');
-    params.set('utm_campaign', 'jobsearch');
-    var note = slug(role.value);
-    if (note) params.set('utm_content', note);
-    var url = location.origin + page.value + '?' + params.toString();
-    // Clarity encodes its filters in the URL, so a per-company dashboard link needs no clicking.
-    var clarity = 'https://clarity.microsoft.com/projects/view/xjjno0k0vd/dashboard'
-      + '?date=' + encodeURIComponent('Last 30 days')
-      + '&Source=' + encodeURIComponent('None~' + src);
-    var pagecode = page.options[page.selectedIndex].dataset.code;
-    var slugParts = [src];
-    if (note) { slugParts.push(pagecode, note); }
-    else if (pagecode !== 'home') { slugParts.push(pagecode); }
-    var short = location.origin + '/r/' + slugParts.join('.');
-
-    addRow('Short link (send this)', short);
-    addRow('Full tagged link', url);
-    addRow('Check who opened it (bookmark this)', clarity);
+    var company = slug($('company').value), channel = $('channel').value, code = $('opens').value, f = L.focus[code];
+    if (f) {
+      var chosen = selects.map(function (s) { return s.value; });
+      if (new Set(chosen).size < 3) return note('Pick three different projects.');
+      if (chosen.join() !== f.join()) code = chosen.join('-');
+    }
+    var parts = [company || channel, code], role = slug($('role').value).toLowerCase();
+    if (role) parts.push(role);
+    if (company) parts.push(channel);
+    var link = parts.join('.');
+    addRow('Send this link', location.origin + '/r/' + link);
+    addRow('Preview the greeting yourself', location.origin + L.target(link));
+    addRow('Check who opened it', 'https://clarity.microsoft.com/projects/view/xjjno0k0vd/dashboard?date=' + encodeURIComponent('Last 30 days') +
+      '&Source=' + encodeURIComponent('None~' + (company || channel).toLowerCase()));
   }
+  function note(text) { var d = document.createElement('div'); d.className = 'lbl'; d.textContent = text; out.append(d); }
 
   function addRow(label, url) {
-    var lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = label;
+    note(label);
     var r = document.createElement('div'); r.className = 'row';
     var u = document.createElement('div'); u.className = 'url'; u.textContent = url;
-    var b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+    var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy'; b.setAttribute('aria-label', 'Copy: ' + label);
     b.onclick = function () {
       navigator.clipboard.writeText(url).then(function () {
         b.textContent = 'Copied'; b.classList.add('done');
         setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
       });
     };
-    r.appendChild(u); r.appendChild(b);
-    out.appendChild(lbl); out.appendChild(r);
+    r.append(u, b); out.append(r);
   }
 
-  [company, role, page].forEach(function (el) { el.addEventListener('input', build); });
-  page.addEventListener('change', build);
-  build();
+  [$('company'), $('role'), $('channel')].concat(selects).forEach(function (el) { el.addEventListener('input', build); });
+  $('opens').addEventListener('input', preset);
+  preset();
 </script>
 </body>
 </html>
