@@ -1,32 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found · Abhikant Nirbhavane</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Manrope:wght@500;700;800&amp;display=swap" rel="stylesheet">
-  <script defer src="/assets/boot.js"></script>
-  <script defer src="/assets/cursor.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #EDEEF0; color: #101828; font-family: 'Manrope', sans-serif; padding: 24px; }
-    main { width: min(100%, 560px); background: #fff; border: 1px solid #D5D8DF; border-radius: 14px; padding: 48px; box-shadow: 0 16px 40px rgba(16, 24, 40, 0.08); }
-    .label { margin-bottom: 18px; color: #155DFC; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
-    h1 { margin: 0 0 16px; font-size: clamp(34px, 8vw, 52px); line-height: 1.05; letter-spacing: -0.04em; }
-    p { margin: 0 0 28px; color: #4A5565; font-size: 16px; line-height: 1.7; }
-    a { display: inline-block; border-radius: 7px; background: #155DFC; color: #fff; font-size: 14px; font-weight: 800; padding: 12px 18px; text-decoration: none; }
-    a:hover { background: #2B70FF; }
-    a:focus-visible { outline: 3px solid #9FC0FF; outline-offset: 3px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15171C">
+<title>Page not found · Abhikant Nirbhavane</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon-memoji.png">
+<link rel="stylesheet" href="/assets/shell.css">
+<script src="/assets/vt.js"></script>
+<script defer src="/assets/boot.js"></script>
+<script defer src="/assets/avatar.js"></script>
+<script defer src="/assets/studies.js"></script>
+<script defer src="/assets/leftnav.js"></script>
+<script defer src="/assets/connect.js"></script>
+<script defer src="/assets/cursor.js"></script>
 </head>
 <body>
-  <main>
-    <div class="label">404 · NOT FOUND</div>
-    <h1>This page does not exist.</h1>
-    <p>The link may be outdated, or the page may have moved.</p>
-    <a href="/">Back to portfolio</a>
+<div>
+  <header class="top"><a class="logo" href="/" aria-label="Home">A</a><span class="crumb">Drafts <i>/</i> <b>Not found</b></span><span data-connect></span></header>
+  <nav id="panel-left" aria-label="Site"><div data-leftnav="case"></div><div data-leftnav="rest"></div></nav>
+  <main id="canvas" class="center">
+  <article class="sheet lost">
+    <pf-avatar mini></pf-avatar>
+    <div>
+      <p class="label">404 · NOT FOUND</p>
+      <h1>This page does not exist.</h1>
+      <p>The link may be outdated, or the page may have moved.</p>
+      <p class="go"><a class="btn" href="/">Back to portfolio</a><a class="btn alt" href="/work">See my work</a></p>
+    </div>
+  </article>
   </main>
+  <script>customElements.whenDefined('pf-avatar').then(function () { document.querySelector('pf-avatar').wear('lens'); });</script>
+</div>
 </body>
 </html>

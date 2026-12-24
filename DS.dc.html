@@ -39,14 +39,12 @@
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
 <script defer src="/assets/cursor.js"></script>
 <script defer src="/assets/reveal.js"></script>
+<script defer src="/assets/intro-video.js"></script>
 
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <style>
   h1, h2 { font-family: 'Fraunces', serif !important; font-weight: 600 !important; letter-spacing: -0.015em; }
     html, body { margin: 0; padding: 0; }
@@ -147,6 +145,20 @@
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">A shared design system for a 20-year-old platform</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Nobody had designed this Fiserv platform in 20 years. I set the tokens, built 45+ components, and wrote specs developers could build from. Now the components are in code too, with rules AI tools can read.</p>
             <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
+          <style>
+            [data-sound-toggle] { transition: transform 0.14s ease, background-color 0.15s ease; }
+            [data-sound-toggle]:hover { background: rgba(16,24,40,0.88) !important; }
+            [data-sound-toggle]:active { transform: scale(0.97); }
+            [data-sound-toggle]:focus-visible { outline: 2px solid #155DFC; outline-offset: 2px; }
+            @media (prefers-reduced-motion: reduce) { [data-sound-toggle]:active { transform: scale(0.99); } }
+          </style>
+            <div style="margin-top: 24px;">
+            <div style="position: relative;">
+              <video data-io-play="1" data-intro-name="Design System" src="assets/design-system-intro-16x9.mp4" poster="assets/design-system-intro-16x9.jpg" muted loop playsinline controls preload="metadata" aria-label="25-second intro: 20 years of screens without a designer, then tokens, 45 plus components, and one token shared by Figma, CSS and JavaScript" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0B0B0B; border: 1px solid #E2E4E9; box-shadow: 0 24px 48px -24px rgba(16,24,40,0.35);"></video>
+              <button type="button" data-sound-toggle aria-pressed="false" aria-label="Turn sound on" style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; background: rgba(16,24,40,0.72); color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><g data-icon-off><path d="m16 9 5 6"/><path d="m21 9-5 6"/></g><g data-icon-on style="display: none;"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g></svg><span data-sound-label>Sound off</span></button>
+            </div>
+              <p style="font-size: 14.5px; line-height: 1.65; color: #4A5565; margin: 16px 0 0;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-right: 8px;">THE 25-SECOND VERSION</span>The screens in the middle are redrawn with made-up data. Music: <a href="https://ende.app/en" style="color: #155DFC;">Sascha Ende</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color: #155DFC;">CC BY 4.0</a>.</p>
+            </div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
@@ -828,8 +840,8 @@ class Component extends DCLogic {
       const i = parseInt(el.getAttribute("data-reveal") || "0", 10);
       el.style.opacity = "0";
       el.style.transform = "translateY(22px)";
-      el.style.transition = "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)";
-      el.style.transitionDelay = (i * 80) + "ms";
+      el.style.transition = "opacity 0.3s cubic-bezier(0.23,1,0.32,1), transform 0.3s cubic-bezier(0.23,1,0.32,1)";
+      el.style.transitionDelay = (i * 40) + "ms";
     });
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {

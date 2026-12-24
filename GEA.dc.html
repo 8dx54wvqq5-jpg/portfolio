@@ -44,9 +44,6 @@
 <helmet>
   <link rel="icon" type="image/png" href="/assets/favicon-memoji.png">
   <link rel="apple-touch-icon" href="/assets/favicon-memoji.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <style>
   h1, h2 { font-family: 'Fraunces', serif !important; font-weight: 600 !important; letter-spacing: -0.015em; }
     html, body { margin: 0; padding: 0; }
@@ -101,7 +98,7 @@
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">PROJECT</div>
       <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">GEA-Spin</div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 8px;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">context</span><span>IUPUI · Enterprise Systems</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">context</span><span>IUPUI · Enterprise Systems</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">role</span><span>Research + Service Design</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">domain</span><span>Connected IoT</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">platform</span><span>Mobile + Cloud</span></div>
@@ -474,9 +471,9 @@ class Component extends DCLogic {
     reveals.forEach((el) => {
       const i = parseInt(el.getAttribute("data-reveal") || "0", 10);
       el.style.opacity = "0";
-      el.style.transform = "translateY(26px)";
-      el.style.transition = "opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1)";
-      el.style.transitionDelay = (i * 80) + "ms";
+      el.style.transform = "translateY(14px)";
+      el.style.transition = "opacity 0.3s cubic-bezier(0.23,1,0.32,1), transform 0.3s cubic-bezier(0.23,1,0.32,1)";
+      el.style.transitionDelay = (i * 40) + "ms";
     });
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {

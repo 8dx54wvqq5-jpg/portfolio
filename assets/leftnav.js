@@ -2,7 +2,7 @@
   if (!window.STUDIES) return;
 
   var pageLinks = [
-    { key: 'home', label: 'Home', href: 'index.html', files: ['index.html', ''] },
+    { key: 'home', label: 'Home', href: '/', files: ['index.html', ''] },
     { key: 'work', label: 'Work', href: '/work', files: ['Work.dc.html', 'work'] },
     { key: 'about', label: 'About', href: '/about', files: ['About.dc.html', 'about'] }
   ];
@@ -58,7 +58,7 @@
   }
 
   function label(text, color) {
-    return "<div style=\"font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: " + color + '; padding: 4px 16px 8px;">' + text + '</div>';
+    return "<div style=\"font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: " + color + '; padding: 4px 16px 8px;">' + text + '</div>';
   }
 
   function divider() {
@@ -84,6 +84,7 @@
     s.textContent = '[data-ico]{display:inline-flex;flex:none;}#panel-left [data-ico],#ln-drawer [data-ico]{color:#6A7282;}#panel-left [aria-current] > [data-ico],#ln-drawer [aria-current] > [data-ico]{color:inherit;}' +
       '#panel-left [data-nav],#panel-left [data-layer]{margin:1px 8px;border-radius:10px;}#panel-left button[data-nav]{width:calc(100% - 16px);padding-left:38px !important;}' +
       '.ln-hover{transition:background-color 150ms ease;}.ln-hover:hover{background:#F4F5F7 !important;}[data-nav]:hover{background:#F4F5F7 !important;}' +
+      '#panel-left :is(button[data-nav],a):active{transform:scale(0.98);}' +
       '#ln-burger{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border:1px solid #E2E4E9;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(17,24,39,.12);display:flex;align-items:center;justify-content:center;z-index:302;color:#364153;cursor:pointer;transition:transform 220ms cubic-bezier(0.23,1,0.32,1),opacity 160ms ease-out;}' +
       '#ln-burger:active{transform:scale(0.94);}#ln-burger.ln-away{transform:translateY(80px);opacity:0;pointer-events:none;}' +
       '#ln-burger span,#ln-burger span:before,#ln-burger span:after{display:block;width:18px;height:2px;background:#364153;border-radius:2px;transition:transform 200ms ease,opacity 150ms ease,background 150ms ease;}' +

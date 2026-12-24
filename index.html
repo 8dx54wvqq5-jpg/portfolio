@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#15171C">
   <meta name="color-scheme" content="light">
   <style>*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}    [data-tip] { position: relative; }
-    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
+    [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 <meta name="description" content="Design engineer working on enterprise tools, AI interfaces, and design systems. I design in Figma and prototype in code.">
@@ -46,9 +46,6 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
   h1, h2 { font-family: 'Fraunces', serif !important; font-weight: 600 !important; letter-spacing: -0.015em; }
     html, body { margin: 0; padding: 0; overflow: hidden; }
@@ -157,10 +154,10 @@
     .pf-logo-mark { max-width: 24px; max-height: 24px; object-fit: contain; }
     .pf-logo-copy { display: grid; gap: 1px; white-space: nowrap; }
     .pf-logo-copy strong { font-size: 11px; line-height: 1.1; font-weight: 800; color: #101828; }
-    .pf-logo-copy em { font-size: 8.5px; line-height: 1.1; font-style: normal; color: #364153; }
+    .pf-logo-copy em { font-size: 11px; line-height: 1.1; font-style: normal; color: #364153; }
     .pf-word-sticker strong { display: block; font-size: 11px; line-height: 1.15; font-weight: 800; }
-    .pf-word-sticker span:not(.pf-sticker-more):not(.pf-sticker-icon):not(.pf-logo-disc) { display: block; margin-top: 2px; font-size: 8.5px; line-height: 1.15; color: var(--ink,#fff); opacity: 0.9; }
-    .pf-sticker-more { position: absolute; left: 12px; top: calc(100% + 7px); padding: 5px 8px; border-radius: 999px; background: #101828; color: #FFFFFF; box-shadow: 0 8px 18px rgba(16,24,40,0.22); font-family: 'JetBrains Mono', monospace; font-size: 8.5px; line-height: 1; white-space: nowrap; opacity: 0; transform: translateY(-4px) scale(.96); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+    .pf-word-sticker span:not(.pf-sticker-more):not(.pf-sticker-icon):not(.pf-logo-disc) { display: block; margin-top: 2px; font-size: 11px; line-height: 1.15; color: var(--ink,#fff); opacity: 0.9; }
+    .pf-sticker-more { position: absolute; left: 12px; top: calc(100% + 7px); padding: 5px 8px; border-radius: 999px; background: #101828; color: #FFFFFF; box-shadow: 0 8px 18px rgba(16,24,40,0.22); font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1; white-space: nowrap; opacity: 0; transform: translateY(-4px) scale(.96); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
     .pf-sticker:focus-within .pf-sticker-more { opacity: .96; transform: translateY(0) scale(1); }
 	    @media (hover: hover) and (pointer: fine) {
 	      .pf-real-sticker:hover, .pf-word-sticker:hover { z-index: 8; transform: rotate(var(--r)) translateY(-5px) scale(1.06); box-shadow: 0 0 0 4px #fff, 0 0 0 4.5px rgba(16,24,40,0.10), 0 20px 30px rgba(16,24,40,0.22), 0 3px 0 rgba(16,24,40,0.08), inset 0 1px 0 rgba(255,255,255,0.98); filter: saturate(1.06); }
@@ -351,10 +348,10 @@
       8% { transform: rotate(var(--r)) translateX(2px) rotate(1.5deg); }
       10% { transform: rotate(var(--r)) translateX(-1px) rotate(-1deg); }
     }
-    .pf-sticker--hint.is-beckoning .pf-word-sticker { animation: hintBeckon 5.5s cubic-bezier(.36,.07,.19,.97) infinite; }
+    .pf-sticker--hint.is-beckoning .pf-word-sticker { animation: hintBeckon 5.5s cubic-bezier(.36,.07,.19,.97) 3; }
     /* coach mark: on a first visit the bottom hint pill gets promoted — bigger, accent ring, soft pulse — then demotes to the plain pill on first interaction */
     #hint { transition: font-size .3s ease, padding .3s ease, border-color .3s ease, box-shadow .3s ease; }
-    #hint.hint--coach { font-size: 13px; padding: 13px 18px; border-color: #155DFC; color: #101828; box-shadow: 0 12px 30px rgba(21,93,252,0.22); animation: coachPulse 2.2s ease-in-out infinite; }
+    #hint.hint--coach { font-size: 13px; padding: 13px 18px; border-color: #155DFC; color: #101828; box-shadow: 0 12px 30px rgba(21,93,252,0.22); animation: coachPulse 2.2s ease-in-out 4; }
     @keyframes coachPulse {
       0%, 100% { box-shadow: 0 12px 30px rgba(21,93,252,0.22), 0 0 0 0 rgba(21,93,252,0.35); }
       55% { box-shadow: 0 12px 30px rgba(21,93,252,0.22), 0 0 0 9px rgba(21,93,252,0); }
@@ -371,7 +368,7 @@
     @keyframes presencePulse { 0% { box-shadow: 0 0 0 0 rgba(20,195,142,0.5); } 70% { box-shadow: 0 0 0 6px rgba(20,195,142,0); } 100% { box-shadow: 0 0 0 0 rgba(20,195,142,0); } }
     .presence-av { position: relative; }
     .presence-av:hover { z-index: 5; }
-    .presence-av::after { content: attr(data-name); position: absolute; top: 34px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
+    .presence-av::after { content: attr(data-name); position: absolute; top: 34px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     .presence-av:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
     ::selection { background: #CFE0FF; }
     a:focus-visible, [tabindex]:focus-visible, button:focus-visible { outline: 2px solid #155DFC; outline-offset: 2px; }
@@ -380,7 +377,7 @@
     [data-frame], pf-avatar { cursor: var(--cur-arrow); }
     .pf-sticker { cursor: grab !important; }
     #viewport[data-mode="hand"] [data-frame], #viewport[data-mode="hand"] a { cursor: grab !important; }
-    .cFlow { animation: dashFlow 0.9s linear infinite; }
+    .cFlow { animation: dashFlow 0.9s linear 4; }
     @keyframes dashFlow { to { stroke-dashoffset: -14; } }
     .hero-motif .hmd { fill: #C2C6CF; transform-box: fill-box; transform-origin: center; animation: hmsh 4.6s ease-in-out infinite; }
     .hero-motif .hme { stroke: #155DFC; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-dasharray: 170; stroke-dashoffset: 170; animation: hmdraw 7s ease-in-out infinite; }
@@ -407,7 +404,7 @@
     .pf-folder-label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: 11px; color: #364153; margin-top: 6px; font-weight: 500; letter-spacing: 0.02em; text-align: center; }
     .pf-folder-cards { display: flex; flex-direction: column; gap: 5px; max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease, transform 0.3s ease; opacity: 0; width: 210px; position: absolute; left: calc(100% + 14px); top: 0; transform: translateX(-8px); pointer-events: none; }
     .pf-folder-sticker.pf-folder-open .pf-folder-cards { max-height: 200px; opacity: 1; transform: translateX(0); pointer-events: auto; }
-    .pf-folder-card { display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 8px; padding: 8px 10px; text-decoration: none; color: #101828; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: 10px; line-height: 1.3; transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; box-shadow: 0 1px 4px rgba(16,24,40,0.08); }
+    .pf-folder-card { display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 8px; padding: 8px 10px; text-decoration: none; color: #101828; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif; font-size: 12px; line-height: 1.3; transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; box-shadow: 0 1px 4px rgba(16,24,40,0.08); }
     .pf-folder-card:hover { background: #EFF6FF; transform: translateX(3px); box-shadow: 0 4px 12px rgba(16,24,40,0.12); }
     .pf-folder-m { width: 20px; height: 20px; background: #000; color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; font-family: Georgia, serif; flex-shrink: 0; }
 	    .pf-folder-card-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #364153; }
@@ -457,7 +454,7 @@
 	      transform: none !important;
 	    }
 	    .pf-writing-paper .pf-folder-badge { width: 20px; height: 20px; }
-	    .pf-writing-paper .pf-folder-hint { display: block; margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 500; letter-spacing: 0; color: #364153; opacity: .85; text-align: center; }
+	    .pf-writing-paper .pf-folder-hint { display: block; margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0; color: #364153; opacity: .85; text-align: center; }
 	    .pf-writing-paper .pf-folder-label {
 	      margin-top: 0;
 	      color: #101828;
@@ -552,7 +549,7 @@
       <span style="color: #98A2B3;">Drafts</span>
       <span style="color: #444A56;">/</span>
       <span style="color: #E7E9EE;">Abhikant Nirbhavane · Portfolio</span>
-      <span style="background: #2A2E37; color: #8A8F9C; font-size: 10px; padding: 2px 8px; border-radius: 999px;">v2 · final</span>
+      <span style="background: #2A2E37; color: #8A8F9C; font-size: 12px; padding: 2px 8px; border-radius: 999px;">v2 · final</span>
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <div style="display: flex;">
@@ -561,7 +558,7 @@
         <div class="presence-av" data-name="design lead" style="width: 26px; height: 26px; border-radius: 50%; background: #7C3AED; border: 2px solid #15171C; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; margin-left: -8px;">D</div>
         <div class="presence-av" data-name="recruiter" style="width: 26px; height: 26px; border-radius: 50%; background: #E8590C; border: 2px solid #15171C; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; margin-left: -8px;">R</div>
       </div>
-      <div style="display: flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8A8F9C;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #14C38E; animation: presencePulse 2s ease-out infinite;"></span>4 here now</div>
+      <div style="display: flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8F9C;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #14C38E; animation: presencePulse 2s ease-out 3;"></span>4 here now</div>
       <span data-connect></span>
       <div id="zoom-label" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #98A2B3; padding: 4px 6px; min-width: 44px; text-align: right;">100%</div>
     </div>
@@ -571,7 +568,7 @@
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="pages"></div>
     <div style="height: 1px; background: #ECEDF1; margin: 14px 16px;"></div>
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">LAYERS</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">LAYERS</div>
     <div class="ln-hover" data-layer="hero" onClick="{{ goHero }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span data-ico="frame"></span> 01 · Intro</div>
     <div class="ln-hover" data-layer="work" onClick="{{ goWork }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span data-ico="frame"></span> 02 · Selected Work</div>
     <div class="ln-hover" data-layer="c360" onClick="{{ goC360 }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="product"></span> 360 Control</div>
@@ -606,7 +603,7 @@
       <dl class="insp-facts"><div><dt>client</dt><dd data-insp="client"></dd></div><div><dt>role</dt><dd data-insp="role"></dd></div></dl>
       <a class="insp-open" data-insp-open href="/about"></a>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">CANVAS FILL</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">CANVAS FILL</div>
       <div style="display: flex; gap: 6px; margin-bottom: 8px;">
         <div data-theme-swatch="0" title="Default Gray" tabindex="0" role="button" style="width: 24px; height: 24px; border-radius: 5px; background: #EDEEF0; border: 2px solid #155DFC; cursor: pointer;"></div>
         <div data-theme-swatch="1" title="Pure White" tabindex="0" role="button" style="width: 24px; height: 24px; border-radius: 5px; background: #F8F8F8; border: 1px solid #D5D8DF; cursor: pointer;"></div>
@@ -620,7 +617,7 @@
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282; margin-left: auto;">100%</span>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">EXPORT</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">EXPORT</div>
       <a class="pf-cta" href="https://resumego.link/abhikant/designer/z3tde8ea" target="_blank" style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #ECEDF1; border-radius: 8px; padding: 9px 12px; text-decoration: none; color: #101828; font-size: 12.5px; font-weight: 700; margin-bottom: 8px;" style-hover="border-color: #155DFC; color: #155DFC;"><span>Resume.pdf</span><span style="font-family: 'JetBrains Mono', monospace; color: #6A7282;">↓</span></a>
       <a class="pf-cta" href="https://www.linkedin.com/in/abhikant" target="_blank" style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #ECEDF1; border-radius: 8px; padding: 9px 12px; text-decoration: none; color: #101828; font-size: 12.5px; font-weight: 700;" style-hover="border-color: #155DFC; color: #155DFC;"><span>LinkedIn</span><span style="font-family: 'JetBrains Mono', monospace; color: #6A7282;">→</span></a>
     </div>
@@ -639,7 +636,7 @@
         <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">H</span><span data-insp="h">620</span></div>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">TYPE</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">TYPE</div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565; display: grid; gap: 6px;">
         <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">Font</span><span>Fraunces · Manrope</span></div>
         <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">Mono</span><span>JetBrains</span></div>
@@ -712,10 +709,10 @@
 	        <div class="pf-pack pf-slap" style="--d: 1.10s; --r: -5deg; --z: 6; background: #fff; border-radius: 14px; padding: 7px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #155DFC; border-radius: 9px; padding: 14px 18px; text-align: center;">
 	            <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 27px; color: #fff; line-height: 0.95; letter-spacing: -0.5px;">complicated<br>work</div>
-	            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; color: rgba(255,255,255,0.85); margin-top: 8px;">MADE CLEAR · EST. 8 YRS</div>
+	            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.85); margin-top: 8px;">MADE CLEAR · EST. 8 YRS</div>
 	          </div>
 	          <div style="position: absolute; left: 12px; bottom: -14px; transform: rotate(-3deg); background: #fff; border-radius: 999px; padding: 4px; box-shadow: 0 8px 18px rgba(21,23,28,0.2);">
-	            <div style="border: 2px solid #15171C; border-radius: 999px; padding: 4px 11px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 9px; letter-spacing: 2px; color: #15171C; white-space: nowrap;">SR · UX · DESIGNER</div>
+	            <div style="border: 2px solid #15171C; border-radius: 999px; padding: 4px 11px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: 2px; color: #15171C; white-space: nowrap;">SR · UX · DESIGNER</div>
 	          </div>
 	        </div>
 	      </div>
@@ -735,7 +732,7 @@
 	        <div class="pf-pack pf-slap" style="--d: 1.50s; --r: 8deg; --z: 4; width: 128px; height: 128px; background: #fff; border-radius: 50%; box-shadow: 0 10px 22px rgba(21,23,28,0.22); display: flex; align-items: center; justify-content: center;">
 	          <div style="width: 110px; height: 110px; border-radius: 50%; background: #155DFC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;">
 	            <div style="font-size: 26px; color: #fff; line-height: 1;">↻</div>
-	            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 1.5px; color: #fff; line-height: 1.6;">HUMAN<br>IN THE LOOP</div>
+	            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #fff; line-height: 1.6;">HUMAN<br>IN THE LOOP</div>
 	          </div>
 	        </div>
 	      </div>
@@ -746,8 +743,8 @@
 	        <div class="pf-pack pf-slap" style="--d: 1.34s; --r: -7deg; --z: 5; background: #fff; border-radius: 13px; padding: 6px; box-shadow: 0 10px 22px rgba(21,23,28,0.22);">
 	          <div style="background: #15171C; border-radius: 8px; padding: 12px 14px; width: 180px; box-sizing: border-box;">
 	            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-	              <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 1.5px; color: #9FB6F9;">✦ AI SUGGESTION</div>
-	              <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #7CE3A1;">HIGH</div>
+	              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: #9FB6F9;">✦ AI SUGGESTION</div>
+	              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7CE3A1;">HIGH</div>
 	            </div>
 	            <div style="height: 5px; background: #2A2E38; border-radius: 3px; overflow: hidden; margin-bottom: 10px;">
 	              <div style="width: 92%; height: 100%; background: #7CE3A1;"></div>
@@ -765,7 +762,7 @@
 	            <div style="font-size: 20px; color: #9747FF; line-height: 1;">◇</div>
 	            <div>
 	              <div style="font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 12px; color: #15171C;">Component</div>
-	              <div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; color: #8A8F99;">45+ shipped · WCAG AA</div>
+	              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8A8F99;">45+ shipped · WCAG AA</div>
 	            </div>
 	          </div>
 	        </div>
@@ -785,7 +782,7 @@
 	              <span style="width: 6px; height: 6px; border-radius: 50%; background: #FF5F57;"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #FEBC2E;"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #28C840;"></span>
 	              <span style="margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 7.5px; color: #8A8F99;">prototype.html · VS Code</span>
 	            </div>
-	            <div style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; line-height: 1.75;">
+	            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.75;">
 	              <div style="color: #F0A07E;">&gt; claude code</div>
 	              <div style="color: #7CE3A1;">+ do's</div>
 	              <div style="color: #FF8A80;">&minus; don'ts</div>
@@ -851,7 +848,7 @@
         <div data-flab="dws" style="position: absolute; left: 320px; top: 2948px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / disputes-workspace</div>
         <a data-frame="dws" data-fade="1" href="/dispute-workspace" style="position: absolute; left: 320px; top: 2976px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #0B0B0B; position: relative;">
-            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
+            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/dws-thumb-hero.webp" alt="Dispute Workspace, Fiserv" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
           <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; padding: 28px 32px; align-items: start;">
@@ -859,10 +856,10 @@
               <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Disputes Workspace: one place to work a dispute</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Agents used to move between four tools to finish one case. I rebuilt the navigation around the life of a dispute, so the whole case sits in one place.</p>
               <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI</span>
               </div>
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
             </div>
@@ -885,13 +882,13 @@
               <img data-zoomimg="1" loading="lazy" src="assets/ai-intake-thumb-hero.webp" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 150px; object-fit: cover; object-position: top;">
             </div>
             <div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">PILOT · WITH A PROTOTYPE YOU CAN TRY</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #155DFC; margin-bottom: 8px;">PILOT · WITH A PROTOTYPE YOU CAN TRY</div>
               <h3 style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">AI-Assisted Dispute Intake</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">A pilot where AI fills in the intake form and marks how sure it is about each field. The agent confirms, edits, or overrides, and the log keeps both answers.</p>
               <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Agentic UX</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI Trust</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Human-in-the-loop</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Agentic UX</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI Trust</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Human-in-the-loop</span>
               </div>
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">&rarr;</span></span>
             </div>
@@ -904,16 +901,16 @@
         <div data-flab="c360" style="position: absolute; left: 320px; top: 1172px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / 360-control</div>
         <a data-frame="c360" data-fade="2" href="/360-control" style="position: absolute; left: 320px; top: 1200px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #14152B; position: relative;">
-            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
+            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/c360-thumb-hero.webp" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
           <div style="padding: 28px 32px;">
             <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">360 Control: four roles, one admin console</h3>
             <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Banks use this console to run commercial card programs. I was designer and product owner on the rewrite for Desjardins, and I prototyped it in code so experts could try it before development.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
@@ -928,7 +925,7 @@
         <div data-flab="cpq" style="position: absolute; left: 320px; top: 3744px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / cpq</div>
         <a data-frame="cpq" data-fade="2" href="/cpq" style="position: absolute; left: 320px; top: 3772px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #E6E0D6; position: relative;">
-            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
+            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/cpq-thumb-hero.webp" alt="CPQ, Zywave" style="display: block; width: 100%; height: 300px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
           <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; padding: 28px 32px; align-items: start;">
@@ -936,9 +933,9 @@
               <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">CPQ: quoting for insurance brokers</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">We all thought the pricing screen was slow. Then I watched insurance brokers work, saw the spreadsheets they kept on the side, and changed the plan.</p>
               <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Insurtech</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Insurtech</span>
               </div>
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
             </div>
@@ -957,16 +954,16 @@
         <div data-flab="ds" style="position: absolute; left: 320px; top: 2250px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / design-system</div>
         <a data-frame="ds" data-fade="3" href="/design-system" style="position: absolute; left: 320px; top: 2278px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #0D1B3E; position: relative;">
-            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
+            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/ds-thumb-hero.webp" alt="Fiserv Design System, Fiserv" style="display: block; width: 100%; height: 360px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
           <div style="padding: 28px 32px;">
             <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Fiserv Design System</h3>
             <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Twenty years of screens and no designer. I audited what was there, set the tokens, and built 45+ accessible components with specs developers could copy values from.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
@@ -981,7 +978,7 @@
         <div data-flab="fs" style="position: absolute; left: 1760px; top: 1172px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / food-safety</div>
         <a data-frame="fs" data-fade="3" href="/food-safety" style="position: absolute; left: 1760px; top: 1200px; width: 880px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; text-decoration: none; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #EEF1F6; position: relative;">
-            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
+            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #1B8A4B; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #1B8A4B;">SHIPPED</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/fs-thumb-hero.webp" alt="Food Safety, Logile" style="display: block; width: 100%; height: 400px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
           <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; padding: 28px 32px; align-items: start;">
@@ -989,10 +986,10 @@
               <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Food Safety: from paper logs to a daily score</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Grocery teams logged temperatures on clipboards. I designed the app that replaced them, with barcode scans and probe readings on the floor and a score for the manager.</p>
               <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Retail</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Compliance</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Retail</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Compliance</span>
               </div>
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
             </div>
@@ -1018,9 +1015,9 @@
               <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Banfield: help for a vet in the middle of an exam</h3>
               <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Two modules inside Banfield's practice software: one suggests three foods and says why, the other handles prescribing and ordering. The vet makes the choice.</p>
               <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Veterinary</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Clinical</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Decision support</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Veterinary</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Clinical</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Decision support</span>
               </div>
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
             </div>
@@ -1045,9 +1042,9 @@
             <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Engage: iPad screens for a school library app</h3>
             <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Early-career iPad screens for Follett's library catalog: pick your interests by tapping pictures, earn badges, and challenge a friend to read.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">EdTech</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">iPad</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Gamification</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">EdTech</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">iPad</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Gamification</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
@@ -1062,17 +1059,17 @@
         <div data-flab="citi" style="position: absolute; left: 1760px; top: 292px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># work / citi</div>
         <div data-frame="citi" data-fade="3" style="position: absolute; left: 1760px; top: 320px; width: 800px; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 14px; box-shadow: 0 2px 6px rgba(16,24,40,0.06); overflow: hidden; color: inherit; display: block;">
           <div style="overflow: hidden; border-bottom: 1px solid #ECEDF1; background: #83D3F3; position: relative;">
-            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #B45309; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; color: #B45309;">IN PROGRESS</div></div>
+            <div style="position: absolute; top: 14px; left: 14px; z-index: 2; transform: rotate(-4deg); background: #fff; border-radius: 8px; padding: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.25);"><div style="border: 2px solid #B45309; border-radius: 5px; padding: 3px 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 2px; color: #B45309;">IN PROGRESS</div></div>
             <img data-zoomimg="1" loading="lazy" src="assets/citi-thumb-hero.webp" alt="Citi mobile banking app, design system for AI" style="display: block; width: 100%; height: 300px; object-fit: cover; object-position: top; transform: scale(1); transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);">
           </div>
           <div style="padding: 28px 32px;">
             <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Citi: a design system AI can use</h3>
             <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Making the Citi design system friendly for AI, with Storybook and an npm package. Still in progress, so no case study yet.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Storybook</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Storybook</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-size: 13.5px; font-weight: 700; color: #6A7282;">Case study coming soon</span>
@@ -1093,9 +1090,9 @@
             <h3 style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px;">Academic Work</h3>
             <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 14px;">Three projects from my master's at Indiana University: an app that rewards forest visits, a connected dorm laundry service, and a tool for choosing a major.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Research</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Service Design</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Capstone</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Research</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Service Design</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Capstone</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
               <span style="font-size: 13.5px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1" style="display: inline-block; transition: transform 0.3s;">→</span></span>
@@ -1165,19 +1162,19 @@
       <!-- drifting cursors live on the plane -->
       <div data-cursor="1" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
         <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#009966" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
-        <div style="background: #009966; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">you, probably</div>
+        <div style="background: #009966; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">you, probably</div>
       </div>
       <div data-cursor="2" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
         <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#155DFC" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
-        <div style="background: #155DFC; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">abhikant</div>
+        <div style="background: #155DFC; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">abhikant</div>
       </div>
       <div data-cursor="3" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
         <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#7C3AED" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
-        <div style="background: #7C3AED; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">design lead</div>
+        <div style="background: #7C3AED; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">design lead</div>
       </div>
       <div data-cursor="4" style="position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; z-index: 50;">
         <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15.4 7.3 L9.9 9.9 L7.3 15.4 Z" fill="#E8590C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"></path></svg>
-        <div style="background: #E8590C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">recruiter</div>
+        <div style="background: #E8590C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 3px 7px; border-radius: 3px 10px 10px 10px; margin-left: 12px; white-space: nowrap;">recruiter</div>
       </div>
 
     </div>
@@ -1470,7 +1467,7 @@
   </script>
 
   <!-- right-edge peek cue: implies more work off-canvas; fades after first pan/zoom -->
-  <button id="edge-more" type="button" style="position: fixed; bottom: 20px; left: calc(50vw - 6px); transform: translateX(-50%); z-index: 95; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; color: #fff; background: linear-gradient(135deg, #155DFC, #7C3AED); border: 0; border-radius: 8px; padding: 9px 14px; box-shadow: 0 6px 18px rgba(21,93,252,0.34); visibility: hidden; opacity: 0; transition: opacity .4s ease; animation: edgeMoreBob 2.4s ease-in-out 7.8s infinite;">Scroll for case studies ↓</button>
+  <button id="edge-more" type="button" style="position: fixed; bottom: 20px; left: calc(50vw - 6px); transform: translateX(-50%); z-index: 95; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; color: #fff; background: linear-gradient(135deg, #155DFC, #7C3AED); border: 0; border-radius: 8px; padding: 9px 14px; box-shadow: 0 6px 18px rgba(21,93,252,0.34); visibility: hidden; opacity: 0; transition: opacity .4s ease; animation: edgeMoreBob 2.4s ease-in-out 7.8s 3;">Scroll for case studies ↓</button>
 
   <!-- bottom-right zoom controls -->
   <div id="zoom-controls" style="position: fixed; bottom: 20px; right: 280px; z-index: 100; display: flex; gap: 8px;">

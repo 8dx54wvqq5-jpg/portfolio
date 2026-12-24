@@ -1,7 +1,7 @@
 // Word-by-word scroll reveal for section h2 headings.
 // Overrides the existing data-reveal IntersectionObserver for h2 elements only.
 // Plain IntersectionObserver + CSS (was GSAP + ScrollTrigger, ~70KB). Same look:
-// each word fades up 18px over 0.55s ease-out, 70ms apart, once the heading's
+// each word fades up 12px over 0.3s ease-out, 25ms apart, once the heading's
 // top crosses 88% of the viewport. Headings already above that line reveal at
 // once instead of staying hidden.
 (function () {
@@ -11,8 +11,8 @@
 
     var css = document.createElement('style');
     css.textContent =
-      '.rw{display:inline-block;opacity:0;transform:translateY(18px);' +
-      'transition:opacity .55s cubic-bezier(0.215,0.61,0.355,1),transform .55s cubic-bezier(0.215,0.61,0.355,1)}' +
+      '.rw{display:inline-block;opacity:0;transform:translateY(12px);' +
+      'transition:opacity .3s cubic-bezier(0.23,1,0.32,1),transform .3s cubic-bezier(0.23,1,0.32,1)}' +
       '.rw-in .rw{opacity:1;transform:none}';
     document.head.appendChild(css);
 
@@ -41,7 +41,7 @@
       var tokens = h2.textContent.trim().split(/(\s+)/);
       h2.innerHTML = tokens.map(function (token) {
         if (/^\s+$/.test(token)) return token;
-        return '<span class="rw" style="transition-delay:' + (n++ * 70) + 'ms">' + token + '</span>';
+        return '<span class="rw" style="transition-delay:' + (n++ * 25) + 'ms">' + token + '</span>';
       }).join('');
 
       io.observe(h2);
