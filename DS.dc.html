@@ -39,6 +39,7 @@
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
 <script defer src="/assets/cursor.js"></script>
 <script defer src="/assets/reveal.js"></script>
+<script defer src="/assets/explain.js"></script>
 <script defer src="/assets/intro-video.js"></script>
 
 </head>
@@ -355,6 +356,17 @@
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">I started with tokens</h2>
           <div class="st-take"><p>I set color, spacing and type as tokens before any component, so a color change later means updating one variable.</p><img src="assets/dws-7.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Before any component, I set the tokens for color, spacing, and type. When a color has to change later, you update one variable, and you don't have to open hundreds of components.</p>
+          <div class="ex ex-tok" data-reveal="2">
+            <p class="ex-label">Try it: change one token</p>
+            <div class="ex-sw" role="group" aria-label="Primary action color"><button type="button" data-ex-color="#155DFC" aria-pressed="true"><i style="background: #155DFC;"></i>Blue</button><button type="button" data-ex-color="#0F766E" aria-pressed="false"><i style="background: #0F766E;"></i>Teal</button><button type="button" data-ex-color="#7C3AED" aria-pressed="false"><i style="background: #7C3AED;"></i>Violet</button><button type="button" data-ex-color="#BE185D" aria-pressed="false"><i style="background: #BE185D;"></i>Rose</button></div>
+            <code class="ex-code" aria-live="polite">color.action.primary: "<span data-ex-value="1">#155DFC</span>"</code>
+            <div class="ex-ui" role="img" aria-label="Sample components: two buttons, a tag, an alert and a selected row use the token. The green Approved tag does not.">
+              <div><span class="ex-btn">Submit case</span><span class="ex-out">Save draft</span><span class="ex-tag">In review</span><span class="ex-ok">Approved</span></div>
+              <div><span class="ex-alert">Two documents are still missing.</span></div>
+              <div><span class="ex-row">Selected case, card ending 0142</span></div>
+            </div>
+            <p class="ex-note">One value changes and five places follow. Approved stays green, because status colors have their own tokens. Sample components, made for this page.</p>
+          </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282; margin-bottom: 16px;">COLOUR TOKENS</div>

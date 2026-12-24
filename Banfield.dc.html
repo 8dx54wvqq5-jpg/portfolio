@@ -40,6 +40,7 @@
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
 <script defer src="/assets/cursor.js"></script>
 <script defer src="/assets/reveal.js"></script>
+<script defer src="/assets/explain.js"></script>
 
 </head>
 <body>
@@ -245,15 +246,15 @@
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">From wireframe to working screen</h2>
           <div class="st-take"><p>I started with the hard question: what does a vet need to enter, and how do you compare three options? The final screen still has that structure.</p><img src="assets/banfield-reco-wireframe.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Smart Reco went through several iterations. I started in low fidelity with the hard question: what does a vet need to enter, and how do you compare three options side by side? The structure from those wireframes is still there in the final screen.</p>
-          <div data-reveal="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start;">
-            <div>
-              <img src="assets/banfield-reco-wireframe.png" alt="Early wireframe of the nutrition recommendation screen: filter inputs and three placeholder product cards" width="1920" height="2118" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 8px;">wireframe: settling the inputs and the three-up comparison first</div>
+          <div data-reveal="1">
+            <div class="ex-wipe" data-ex="wipe">
+              <img src="assets/banfield-reco-home.webp" alt="Final nutrition recommendation screen: clinical filters and three matched products with scores" width="1799" height="2161" loading="lazy" data-no-zoom="1">
+              <div class="ex-wipe-a"><img src="assets/banfield-reco-wireframe.png" alt="Early wireframe of the nutrition recommendation screen: filter inputs and three placeholder product cards" width="1920" height="2118" loading="lazy" data-no-zoom="1"></div>
+              <span class="ex-wipe-tag" style="left: 12px;">wireframe</span><span class="ex-wipe-tag" style="right: 12px;">final</span>
+              <div class="ex-wipe-line"></div>
+              <input type="range" min="0" max="100" aria-label="Show more of the wireframe or more of the final screen">
             </div>
-            <div>
-              <img src="assets/banfield-reco-home.webp" alt="Final nutrition recommendation screen: clinical filters and three matched products with scores" width="1799" height="2161" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 8px;">final: same structure, dressed in the product's clinical UI</div>
-            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">drag to compare: the inputs and the three-up comparison were settled in the wireframe</div>
           </div>
         </div>
       </section>
