@@ -53,7 +53,7 @@
     .pf-brand-fact { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font: 700 14px/1.05 "Bradley Hand", "Segoe Print", cursive; color: #1F2937; }
     .pf-brand .pf-sticker { position: absolute; left: 0; top: 0; z-index: 7; border-radius: 24px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
-    .fg-bench { position: relative; border: 1px solid #E2E4E9; border-radius: 12px; background: #fff; } #fg-bench-art { border-radius: 11px 11px 0 0; overflow: hidden; }
+    .fg-bench { position: relative; border: 1px solid #E2E4E9; border-radius: 12px; background: #fff; } #fg-bench-art { border-radius: 11px; overflow: hidden; }
     .fg-bench-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid #E2E4E9; }
     .fg-bench-bar input { flex: 1; min-width: 60px; accent-color: #155DFC; } .fg-bench-bar output { min-width: 116px; text-align: right; font: 600 12.5px/1 'JetBrains Mono', monospace; color: #4A5565; }
 
@@ -90,7 +90,7 @@
     .fg-pop p { margin: 6px 0 10px; font-size: 12.5px; line-height: 1.4; color: #5B6577; } .fg-pop div { display: flex; justify-content: space-between; align-items: center; }
     .fg-pop a { padding: 9px 14px; border-radius: 8px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; } .fg-pop [data-del] { padding: 9px 4px; border: 0; background: none; color: #5B6577; font: 700 13px/1 Manrope, sans-serif; }
 
-    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-bench input, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
+    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) {
       .fg-stk:not(.held):hover { scale: 1.06; } .fg-tool:hover { background: #2A2E37; } .fg-seg button:hover { color: #155DFC; }
       .fg-cap:hover, .fg-cap:hover span { color: #155DFC; } .fg-cap:hover span { transform: translateX(4px); }
@@ -216,7 +216,7 @@
   }
 
   function bench() {
-    const N = 24, art = $('#fg-bench-art'), input = $('#fg-layer'), out = $('#fg-layer-out');
+    const N = 24, art = $('#fg-bench-art');
     fetch('/assets/build-bench.svg').then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((svg) => {
       const root = art.attachShadow({ mode: 'open' }); // keeps the drawing's own styles off the page
       root.innerHTML = `${svg}<style>
@@ -232,29 +232,26 @@
       }).join('');
       gantry.before(ghost);
       const rects = $$('rect', ghost);
-      let timer = 0;
-      const set = (n, msg) => {
-        input.value = n; out.textContent = msg || `Layer ${n} of ${N}`; input.setAttribute('aria-valuetext', `Layer ${n} of ${N}`);
+      const set = (n) => {
         rects.forEach((r, i) => r.classList.toggle('in', i < n));
         gantry.style.transform = `translateY(${12 - n * 5}px)`;
       };
-      const stop = () => { clearInterval(timer); timer = 0; pic.classList.remove('going'); };
       const hop = () => { if (!reduce.matches) critter.animate([{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-6deg)', offset: .4 }, { transform: 'none' }], { duration: 420, easing: OUT, iterations: 2 }); };
-      const done = () => { stop(); set(N, 'Done'); hop(); };
-      input.addEventListener('input', () => { stop(); set(+input.value); });
       gadget.setAttribute('role', 'button'); gadget.setAttribute('tabindex', '0'); gadget.setAttribute('aria-label', 'Tap the Muse gadget');
       pic.setAttribute('role', 'group');
       gadget.addEventListener('click', hop);
       gadget.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hop(); } });
-      if (reduce.matches) { set(N, 'Done'); return; }
+      if (reduce.matches) { set(N); return; }
       set(0);
-      onSeen(art, () => { // prints once by itself; moving the slider takes over
-        if (input.matches(':focus')) return;
+      onSeen(art, () => { // prints once by itself
         let n = 0;
         pic.classList.add('going');
-        timer = setInterval(() => { if (++n >= N) done(); else set(n); }, 140);
+        const timer = setInterval(() => {
+          set(++n);
+          if (n >= N) { clearInterval(timer); pic.classList.remove('going'); hop(); }
+        }, 140);
       });
-    }).catch(() => { $('.fg-bench-bar').hidden = true; $('.fg-bench-bar').style.display = 'none'; }); // the plain picture stays
+    }).catch(() => {}); // the plain picture stays
   }
 
   // The same cutoff as JEV_MIN_PROB in the real inbox sorter.
