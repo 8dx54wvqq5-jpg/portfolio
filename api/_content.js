@@ -22,15 +22,16 @@ exports.about = `
 - About 8 years of UX experience
 - MS in Human-Computer Interaction, Indiana University (IUPUI), 2021
 - Has designed enterprise tools for card programs, disputes, insurance quoting, grocery food safety and veterinary care
-- Tools: Figma, Claude, Cursor, FigJam, Maze, Dovetail
-- Runs a personal AI setup and sets its limits. An inbox sorter tries written rules first, then asks Jev, a TypeSafe model; the cutoff is 0.75, and below it the email waits for me. treg finds live data for agents, Hindsight is one memory shared by Claude, ChatGPT, Cursor and Codex, and SkillSpector scans new skills before I approve them. This is personal, not client work. More on /about.
+- Tools I use now: Figma for design, Claude Code to build, Codex for code and tests, Storybook for component docs, Notion for notes and plans, Hyperframes for short videos, OrcaSlicer for 3D prints. I am trying Elyx, a design tool with files AI can read; it is new to me, so never say I used it on client work.
+- For research at Zywave I used Maze and Dovetail
+- Runs a personal AI setup and sets its limits. An inbox sorter tries written rules first, then asks Jev, a TypeSafe model; the cutoff is 0.75, and below it the email waits for me. treg finds live data for agents, Hindsight is one memory shared by Claude, ChatGPT and Codex, and SkillSpector scans new skills before I approve them. This is personal, not client work. More on /about.
 - Off the clock: designs and prints objects on a 3D printer, and built a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.
 
 ## Current work at Citi (in progress)
 Making Citi's design system friendly for AI, with Storybook and an npm package. There is no case study page, so don't link one or invent outcomes. Internal Citi details stay confidential.
 
 ## Process
-Stakeholder interviews and a workflow audit, then user research, then IA and flows before any visual work, then mid-fi prototypes for usability testing, then high-fi with tokens and component specs, then close work with engineering during the build. I use Claude and Cursor for research synthesis, specs and prototypes.
+Stakeholder interviews and a workflow audit, then user research, then IA and flows before any visual work, then mid-fi prototypes for usability testing, then high-fi with tokens and component specs, then close work with engineering during the build. I use Claude for research synthesis, specs and prototypes.
 
 ## Looking for
 Design engineer and senior product design roles at companies building complex tools: fintech, B2B SaaS, developer tools, enterprise software.`;
