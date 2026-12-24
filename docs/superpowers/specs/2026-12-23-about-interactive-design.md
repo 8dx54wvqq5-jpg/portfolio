@@ -14,8 +14,8 @@ Abhikant asked for the About page to match the new home page: more Figma, more m
 | --- | --- |
 | Selection box on every frame | Shows this is a design file; also lights up from the Layers panel |
 | Photo / Cartoon variant, with stickers to drop on it | Personality, shared with home |
-| Brand stickers that peel (`vinyl.js`) | Hiring managers see the names first |
-| Career timeline with a playhead | Shows overlaps and order at a glance; reads its data from the rows below it |
+| Brand stickers that peel (`vinyl.js`), each on the role it belongs to | Hiring managers see the names next to the work |
+| Career timeline with a playhead (removed the same day) | Abhikant found it not relevant; the rows already show the years |
 | Layer slider and "Send it" button | Shows the rule: nothing prints until he says so |
 | Skills link to case studies | Turns claims into proof |
 | Tools in an auto layout frame with live CSS | Shows he works in both design and code |

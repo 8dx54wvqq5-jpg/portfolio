@@ -1,5 +1,5 @@
 /* The working parts of the About page: frame selection, portrait variants and stickers, brand stickers,
-   career timeline, 3D print, AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
+   3D print, AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
    Reduced motion removes the movement and keeps every feature. */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -46,27 +46,14 @@
     .fg-peer { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; opacity: 0; }
     .fg-peer span { display: block; margin-left: 12px; padding: 4px 8px; border-radius: 3px 10px 10px 10px; background: #155DFC; color: #fff; font: 600 11px/1.2 'JetBrains Mono', monospace; }
 
-    .fg-exp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-bottom: 28px; }
-    .fg-brands { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: -14px 0; }
+    .fg-role { display: grid; justify-items: end; gap: 16px; }
+    .fg-brands { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .pf-brand { position: relative; width: var(--w); height: var(--h); }
     .pf-brand::before { content: ""; position: absolute; inset: 0; transform: rotate(var(--r)); background: #DDE1E8; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
-    .pf-brand-fact { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font: 700 16px/1.1 "Bradley Hand", "Segoe Print", cursive; color: #1F2937; }
+    .pf-brand-fact { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font: 700 14px/1.05 "Bradley Hand", "Segoe Print", cursive; color: #1F2937; }
     .pf-brand .pf-sticker { position: absolute; left: 0; top: 0; z-index: 7; border-radius: 24px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
-    .fg-tl { --label: 104px; margin-bottom: 36px; padding: 14px 18px 16px; border: 1px solid #E2E4E9; border-radius: 12px; background: #FAFAFB; }
-    .fg-tl-top { display: flex; align-items: center; gap: 14px; min-height: 36px; margin-bottom: 10px; }
-    .fg-tl-now { font-size: 15px; font-weight: 700; color: #101828; } .fg-tl-now b { margin-right: 8px; color: #155DFC; font: 700 15px/1 'JetBrains Mono', monospace; }
     .fg-btn { min-height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: #155DFC; color: #fff; font: 800 13.5px/1 Manrope, sans-serif; white-space: nowrap; transition: transform 140ms ${OUT}, background-color 140ms ease; }
-    .fg-tl-grid { display: grid; grid-template-columns: var(--label) 1fr; }
-    .fg-tl-names { font-size: 12.5px; font-weight: 600; color: #4A5565; } .fg-tl-names div { height: 26px; line-height: 26px; transition: color 140ms ease; } .fg-tl-names .fg-on { color: #155DFC; }
-    .fg-axis { height: 34px; position: relative; } .fg-axis > div { display: grid; grid-template-columns: repeat(var(--n), 1fr); text-align: center; font: 500 11px/14px 'JetBrains Mono', monospace; color: #5B6577; }
-    .fg-axis input { position: absolute; bottom: -2px; left: calc(50% / var(--n) - 8px); width: calc(100% - 100% / var(--n) + 16px); height: 20px; margin: 0; accent-color: #155DFC; }
-    .fg-lanes { position: relative; overflow-x: clip; cursor: ew-resize; touch-action: pan-y; background: repeating-linear-gradient(90deg, #E6E8ED 0 1px, transparent 1px calc(100% / var(--n))); }
-    .fg-lane { height: 26px; display: grid; grid-template-columns: repeat(var(--n), 1fr); align-items: center; }
-    .fg-lane i { height: 16px; margin: 0 2px; border-radius: 5px; background: #C5D8FF; transform-origin: 0 50%; transition: background-color 160ms ease; } .fg-lane.fg-on i { background: #155DFC; }
-    .fg-head { position: absolute; inset: -4px 0 0; pointer-events: none; transition: transform 200ms ${OUT}; } .fg-head::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% / var(--n) - 1px); width: 2px; background: #E5283C; }
-    [data-org] { position: relative; isolation: isolate; }
-    [data-org]::before { content: ""; position: absolute; inset: 0 -20px; z-index: -1; background: #F3F7FF; box-shadow: inset 3px 0 #155DFC; opacity: 0; transition: opacity 180ms ease; pointer-events: none; } [data-org].fg-on::before { opacity: 1; }
 
     .fg-bench { position: relative; border: 1px solid #E2E4E9; border-radius: 12px; background: #fff; } #fg-bench-art { border-radius: 11px 11px 0 0; overflow: hidden; }
     .fg-bench-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid #E2E4E9; }
@@ -105,15 +92,14 @@
     .fg-pop p { margin: 6px 0 10px; font-size: 12.5px; line-height: 1.4; color: #5B6577; } .fg-pop div { display: flex; justify-content: space-between; align-items: center; }
     .fg-pop a { padding: 9px 14px; border-radius: 8px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; } .fg-pop [data-del] { padding: 9px 4px; border: 0; background: none; color: #5B6577; font: 700 13px/1 Manrope, sans-serif; }
 
-    :is(.fg-pop textarea, .fg-stk, .fg-btn, .fg-seg button, .fg-dot, .pf-brand a, .fg-axis input, .fg-bench input, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
+    :is(.fg-pop textarea, .fg-stk, .fg-btn, .fg-seg button, .fg-dot, .pf-brand a, .fg-bench input, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) {
       .fg-btn:hover { background: #0F4AD0; } .fg-stk:not(.held):hover { scale: 1.06; } .fg-tool:hover { background: #2A2E37; } .fg-seg button:hover { color: #155DFC; }
       .fg-cap:hover, .fg-cap:hover span { color: #155DFC; } .fg-cap:hover span { transform: translateX(4px); }
     }
     @media (max-width: 879px) {
       .fg-photo { max-width: 340px; } .fg-tray, .fg-prop { max-width: 340px; } .fg-al-panel .fg-prop { max-width: none; }
-      .fg-tl { --label: 80px; margin-left: -10px; margin-right: -10px; padding: 12px; } .fg-axis u { display: none; } .fg-tl-names { font-size: 12px; }
-      .fg-brands { margin: 0; gap: 14px 18px; } .fg-seg button { min-height: 40px; }
+      .fg-role { justify-items: start; } .fg-brands { gap: 14px; } .fg-seg button { min-height: 40px; }
       .fg-bench-bar { flex-wrap: wrap; } .fg-bench-bar output { min-width: 0; } .fg-bench-bar input { order: 3; flex-basis: 100%; height: 28px; margin: 0; }
       .fg-nodes { grid-template-columns: 1fr; gap: 26px; padding: 20px; } .fg-node { display: flex; justify-content: space-between; align-items: center; } .fg-node span { margin: 0; }
       .fg-node + .fg-node::before { right: auto; left: 50%; top: -27px; width: 2px; height: 26px; margin: 0; } .fg-node + .fg-node::after { right: auto; left: 50%; top: -9px; margin: 0 0 0 -3.5px; transform: rotate(135deg); }
@@ -121,8 +107,7 @@
       .fg-al { grid-template-columns: 1fr; } .fg-al-stage { padding: 16px; border-radius: 11px 11px 0 0; } .fg-al-panel { border-left: 0; border-top: 1px solid #E2E4E9; }
       .fg-sel, .fg-tool { display: none; }
     }
-    .fg-axis u { text-decoration: none; }
-    @media (prefers-reduced-motion: reduce) { [class^="fg-"], [class*=" fg-"], [data-org]::before { transition: none !important; } }`;
+    @media (prefers-reduced-motion: reduce) { [class^="fg-"], [class*=" fg-"] { transition: none !important; } }`;
 
   // ---- one selection box, moved to whichever frame is under the pointer ----
   let select;
@@ -215,55 +200,20 @@
     }).then(() => { if (!frame.matches(':hover')) select(null); }).catch(() => {});
   }
 
-  // vinyl.js draws the peel; this moves the link.
+  // vinyl.js draws the peel; this slaps the stickers on when their role scrolls in, and moves the link.
   function brands() {
     $$('.pf-brand .pf-sticker').forEach((a) => {
+      const row = a.closest('[data-reveal]'), nth = $$('.pf-sticker', row).indexOf(a);
       let x, y;
-      a.addEventListener('pointerdown', () => { x = a.offsetLeft; y = a.offsetTop; });
+      a.addEventListener('pointerdown', () => { x = a.offsetLeft; y = a.offsetTop; row.style.zIndex = 5; }); // above the rows below while it travels
       a.addEventListener('dragstart', (e) => e.preventDefault());
       drag(a, (dx, dy) => { a.style.left = x + dx + 'px'; a.style.top = y + dy + 'px'; }, () => {});
-    });
-  }
-
-  // Bars come from the data-from and data-to years on the rows below, so there is one place to edit.
-  function timeline() {
-    const root = $('#fg-tl'), rows = $$('[data-org]').sort((a, b) => b.dataset.to - a.dataset.to || b.dataset.from - a.dataset.from);
-    const first = Math.min(...rows.map((r) => +r.dataset.from)), last = Math.max(...rows.map((r) => +r.dataset.to)), n = last - first + 1;
-    root.style.setProperty('--n', n);
-    root.innerHTML = `<div class="fg-tl-top"><button type="button" class="fg-btn">Play</button><div class="fg-tl-now"></div></div>
-      <div class="fg-tl-grid"><div></div><div class="fg-axis"><div aria-hidden="true">${Array.from({ length: n }, (_, i) => `<span><u>20</u>${first + i - 2000}</span>`).join('')}</div><input type="range" min="${first}" max="${last}" step="1" aria-label="Year"></div>
-      <div class="fg-tl-names" aria-hidden="true">${rows.map((r) => `<div>${r.dataset.org}</div>`).join('')}</div>
-      <div class="fg-lanes" aria-hidden="true">${rows.map((r) => `<div class="fg-lane"><i style="grid-column:${r.dataset.from - first + 1}/${r.dataset.to - first + 2}"></i></div>`).join('')}<div class="fg-head"></div></div></div>`;
-    const input = $('input', root), play = $('.fg-btn', root), now = $('.fg-tl-now', root), head = $('.fg-head', root), lanes = $('.fg-lanes', root);
-    const names = $$('.fg-tl-names div', root), bars = $$('.fg-lane', root);
-    let timer = 0;
-    const set = (y) => {
-      input.value = y;
-      head.style.transform = `translateX(${(y - first) / n * 100}%)`;
-      const on = rows.map((r) => y >= +r.dataset.from && y <= +r.dataset.to);
-      on.forEach((v, i) => [rows[i], names[i], bars[i]].forEach((el) => el.classList.toggle('fg-on', v)));
-      const who = rows.filter((_, i) => on[i]).map((r) => r.dataset.org).join(', ');
-      now.innerHTML = `<b>${y}</b>${who}`;
-      input.setAttribute('aria-valuetext', `${y}: ${who}`);
-    };
-    const stop = () => { clearInterval(timer); timer = 0; play.textContent = 'Play'; };
-    const start = () => {
-      stop(); play.textContent = 'Pause';
-      let y = first; set(y);
-      timer = setInterval(() => { set(++y); if (y >= last) stop(); }, 480);
-    };
-    play.addEventListener('click', () => (timer ? stop() : start()));
-    input.addEventListener('input', () => { stop(); set(+input.value); });
-    const scrub = (e) => { const r = lanes.getBoundingClientRect(); stop(); set(Math.max(first, Math.min(last, first + Math.floor((e.clientX - r.left) / r.width * n)))); };
-    lanes.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { e.preventDefault(); scrub(e); } });
-    lanes.addEventListener('click', scrub); // touch: a tap picks a year, a swipe scrolls the page
-    drag(lanes, (dx, dy, e) => scrub(e), () => {});
-    set(last);
-    if (reduce.matches) return;
-    onSeen(root, () => {
-      if (input.matches(':focus')) return;
-      $$('i', lanes).forEach((b, i) => b.animate([{ transform: 'scaleX(.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: (rows.length - 1 - i) * 60, easing: OUT, fill: 'backwards' }));
-      start();
+      if (reduce.matches) return;
+      a.style.opacity = 0;
+      onSeen(row, () => {
+        a.style.opacity = '';
+        a.animate([{ opacity: 0, transform: 'translateY(-30px) rotate(6deg) scale(1.5)' }, { opacity: 1, transform: 'translateY(3px) scale(.95)', offset: .55 }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 260 + nth * 110, easing: OUT, fill: 'backwards' });
+      });
     });
   }
 
@@ -405,7 +355,7 @@
     if (window.__aboutOn) return;
     window.__aboutOn = true;
     document.head.appendChild(make(`<style>${CSS}</style>`));
-    [selection, portrait, brands, timeline, bench, cutoff, autoLayout, comments].forEach((f) => f());
+    [selection, portrait, brands, bench, cutoff, autoLayout, comments].forEach((f) => f());
     document.fonts.ready.then(() => setTimeout(peer, 100));
   }
   if (window.__aboutReady) init(); else addEventListener('about:ready', init, { once: true });
