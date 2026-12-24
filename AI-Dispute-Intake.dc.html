@@ -90,7 +90,7 @@
     <button type="button" data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · The evidence</button>
     <button type="button" data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · What I tried</button>
     <button type="button" data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Confidence</button>
-    <button type="button" data-nav="s4-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 30px; cursor: pointer; color: #155DFC; font-size: 12px; font-weight: 700;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 11px;">▸</span> 04.5 · Try it yourself</button>
+    <button type="button" data-nav="s4-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #155DFC; font-size: 12.5px; font-weight: 800;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 10px;">▶</span> Prototype · Try Disputes GPT</button>
     <button type="button" data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Where the agent overrules</button>
     <button type="button" data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Constraints</button>
     <button type="button" data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · Where AI stops</button>
@@ -254,130 +254,58 @@
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Confidence that tells the agent what to do</h2>
           <div class="st-take"><p>Every field carries its own label, and the label says what to do: accept, verify or review by hand.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">A label only helps if the agent knows what to do with it. So each chip sits beside the field it describes, with the next step written next to it.</p>
-          <!-- RECREATED SCREEN 1: AI intake form with per-field confidence chips -->
-          <div data-reveal="1" style="border-top: 1px solid #ECEDF1; padding-top: 36px;">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">RECREATED SCREEN</div>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #6A7282; background: #F4F5F7; border: 1px solid #E2E4E9; border-radius: 999px; padding: 2px 8px;">illustrative rebuild</span>
-            </div>
-            <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">The intake screen: a label on every AI field</h3>
-            <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The agent describes the dispute in plain language. The model pre-fills the attributes, and each one carries its own confidence chip, so the agent knows which values to accept and which to check.</p>
-
-            <!-- mockup frame -->
-            <div style="border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px -16px rgba(16,24,40,0.22); background: #F7F8FA;">
-              <!-- window chrome -->
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #FFFFFF; border-bottom: 1px solid #ECEDF1;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">Cases / New dispute / Intake</span>
-                </div>
-                <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 999px; padding: 3px 9px;"><svg width="10" height="10" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#155DFC" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="#155DFC"/></svg> AI-assisted</span>
+          <!-- FIGURE: what each label asks for. Kept flat, with no buttons or cards, so it does not look clickable next to the prototype -->
+          <figure data-reveal="1" style="margin: 0; border-top: 1px solid #ECEDF1; padding-top: 36px;">
+            <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">One call, three labels</h3>
+            <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The customer says: "I was charged $47.50 twice for the same Uber ride on March 3rd. I only took one trip." This is how the AI labels what it heard, and what each label asks the agent to do.</p>
+            <div style="border-bottom: 1px solid #D5D8DF;">
+              <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF;">
+                <div><span style="display: inline-block; font-size: 13px; font-weight: 800; color: #03543F; background: #DEF7EC; border-radius: 4px; padding: 3px 9px;">High</span></div>
+                <div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Dispute type: <strong style="color: #101828;">Duplicate charge</strong></div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Amount: <strong style="color: #101828;">$47.50</strong></div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Date: <strong style="color: #101828;">Mar 3</strong></div></div>
+                <div><div style="font-size: 15px; font-weight: 800; line-height: 1.6; color: #101828;">Review and accept</div><div style="font-size: 14.5px; line-height: 1.6; color: #4A5565;">The customer said these things directly.</div></div>
               </div>
-              <div style="padding: 22px; display: grid; grid-template-columns: 1fr; gap: 16px;">
-                <!-- plain language box -->
-                <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 10px; padding: 16px 18px;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6A7282; margin-bottom: 8px;">CARDHOLDER'S DESCRIPTION</div>
-                  <div style="font-size: 14px; line-height: 1.6; color: #101828;">"I was charged $47.50 twice for the same Uber ride on March 3rd. I only took one trip."</div>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #155DFC;">AI PRE-FILLED 6 FIELDS</span>
-                  <span style="flex: 1; height: 1px; background: #ECEDF1; display: block;"></span>
-                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">accept all · review each</span>
-                </div>
-
-                <!-- field rows -->
-                <div style="display: grid; gap: 10px;">
-                  <!-- field: dispute type -->
-                  <div style="background: #FFFFFF; border: 1px solid #C7DCFF; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center;">
-                    <div style="font-size: 12.5px; font-weight: 700; color: #6A7282;">Dispute type</div>
-                    <div style="font-size: 14px; font-weight: 700; color: #101828;">Duplicate charge</div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                      <span style="background: #E7F5EF; color: #047857; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px;">HIGH</span>
-                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">Accept</span>
-                    </div>
-                  </div>
-                  <!-- field: amount -->
-                  <div style="background: #FFFFFF; border: 1px solid #C7DCFF; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center;">
-                    <div style="font-size: 12.5px; font-weight: 700; color: #6A7282;">Disputed amount</div>
-                    <div style="font-size: 14px; font-weight: 700; color: #101828; font-variant-numeric: tabular-nums;">$47.50</div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                      <span style="background: #E7F5EF; color: #047857; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px;">HIGH</span>
-                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">Accept</span>
-                    </div>
-                  </div>
-                  <!-- field: date -->
-                  <div style="background: #FFFFFF; border: 1px solid #C7DCFF; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center;">
-                    <div style="font-size: 12.5px; font-weight: 700; color: #6A7282;">Transaction date</div>
-                    <div style="font-size: 14px; font-weight: 700; color: #101828; font-variant-numeric: tabular-nums;">Mar 3, 2026</div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                      <span style="background: #E7F5EF; color: #047857; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px;">HIGH</span>
-                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">Accept</span>
-                    </div>
-                  </div>
-                  <!-- field: merchant (medium, expanded) -->
-                  <div style="background: #FFFDF7; border: 1px solid #FEDF89; border-radius: 10px; padding: 14px 16px;">
-                    <div style="display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center;">
-                      <div style="font-size: 12.5px; font-weight: 700; color: #6A7282;">Merchant</div>
-                      <div style="font-size: 14px; font-weight: 700; color: #101828;">Uber Technologies</div>
-                      <div style="display: flex; align-items: center; gap: 10px;">
-                        <span style="background: #FFFAEB; color: #B54708; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px;">MEDIUM</span>
-                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B54708;">Verify</span>
-                      </div>
-                    </div>
-                    <!-- expanded reasoning (recreated confidence detail) -->
-                    <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed #FEDF89; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start;">
-                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B54708; background: #FFFAEB; border: 1px solid #FEDF89; border-radius: 6px; padding: 4px 7px;">WHY MEDIUM</span>
-                      <div style="font-size: 12.5px; line-height: 1.6; color: #4A5565;">The descriptor reads <strong style="color: #101828;">"UBER&nbsp;*TRIP&nbsp;HELP.UBER.CO"</strong>, which maps to Uber but is not an exact biller match. Confirm the merchant before the duplicate-charge rule applies. <span style="font-family: 'JetBrains Mono', monospace; color: #8B93A3;">raw · 0.64</span></div>
-                    </div>
-                  </div>
-                  <!-- field: card network (low) -->
-                  <div style="background: #FFFCFC; border: 1px solid #FECDCA; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center;">
-                    <div style="font-size: 12.5px; font-weight: 700; color: #6A7282;">Sub-reason code</div>
-                    <div style="font-size: 14px; font-weight: 700; color: #101828;">10.4 vs 12.6.1 <span style="font-weight: 500; color: #9AA0AC; font-size: 12.5px;">(ambiguous)</span></div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                      <span style="background: #FEF3F2; color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px;">LOW</span>
-                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B42318;">Override</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- footer actions -->
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
-                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">3 high · 1 medium · 1 low · agent reviews each</div>
-                  <div style="display: flex; gap: 8px;">
-                    <span style="background: #FFFFFF; color: #4A5565; border: 1px solid #D5D8DF; border-radius: 6px; padding: 8px 14px; font-size: 12px; font-weight: 700;">Edit details</span>
-                    <span style="background: #155DFC; color: #FFFFFF; border-radius: 6px; padding: 8px 14px; font-size: 12px; font-weight: 700;">Confirm intake</span>
-                  </div>
-                </div>
+              <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF;">
+                <div><span style="display: inline-block; font-size: 13px; font-weight: 800; color: #723B13; background: #FDF6B2; border-radius: 4px; padding: 3px 9px;">Medium</span></div>
+                <div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Merchant: <strong style="color: #101828;">Uber Technologies</strong></div></div>
+                <div><div style="font-size: 15px; font-weight: 800; line-height: 1.6; color: #101828;">Check the evidence first</div><div style="font-size: 14.5px; line-height: 1.6; color: #4A5565;">The card statement says "UBER *TRIP HELP.UBER.CO". It points to Uber but is not an exact match.</div></div>
+              </div>
+              <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF;">
+                <div><span style="display: inline-block; font-size: 13px; font-weight: 800; color: #9B1C1C; background: #FDE8E8; border-radius: 4px; padding: 3px 9px;">Low</span></div>
+                <div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Reason code: <strong style="color: #101828;">10.4 or 12.6.1</strong></div></div>
+                <div><div style="font-size: 15px; font-weight: 800; line-height: 1.6; color: #101828;">Decide by hand</div><div style="font-size: 14.5px; line-height: 1.6; color: #4A5565;">The words could mean fraud or a double charge. The AI cannot tell which, so a person picks.</div></div>
               </div>
             </div>
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 12px;">recreated intake screen: per-field High / Medium / Low chips, one field expanded to show the evidence behind its level, and a confirm step the agent owns</div>
-          </div>
+            <figcaption style="font-size: 13.5px; line-height: 1.6; color: #5B6577; margin-top: 14px;">Redrawn from the intake design as a still figure. The working version is next: <a href="#s4-5" data-track="AI Intake · prototype CTA · figure" style="color: #155DFC; font-weight: 700;">try Disputes GPT</a>.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- 04.5 · TRY IT YOURSELF (interactive prototype) -->
-      <style>#s4-5 { scroll-margin-top: 64px; }</style>
+      <!-- PROTOTYPE: the one dark section, so it reads as something to use and not another chapter -->
+      <style>
+        #s4-5 { scroll-margin-top: 64px; --stage: #0F1B33; --stage-text: #F8FAFC; --stage-soft: #C7D2E4; --stage-line: #33425F; }
+        #s4-5 .st-take p { color: var(--stage-soft); }
+        .st-short #s4-5[data-st-open] .st-take { border-color: var(--stage-line); }
+      </style>
       <section id="s4-5" data-frame="s4-5" data-screen-label="AI Intake / Try It" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">▸ 04.5 · Try it yourself</span></div>
-        <div data-fg-sel="Try it yourself" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 999px; padding: 4px 12px; margin-bottom: 16px;">▶ INTERACTIVE · DRIVE IT YOURSELF</div>
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Try Disputes GPT yourself</h2>
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; font-weight: 700;">▶ Prototype · Try Disputes GPT</span></div>
+        <div data-fg-sel="Try Disputes GPT" style="background: var(--stage); border: 1px solid var(--stage); border-radius: 12px; color: var(--stage-text); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--stage-text); margin: 0 0 20px;">Try Disputes GPT yourself</h2>
           <div class="st-take"><p>Pick a wrong charge you have had yourself. Call the bank about it, then switch seats and be the agent who works with Disputes GPT.</p><button type="button" class="st-more" aria-expanded="false" data-label="Open the prototype">Open the prototype</button></div>
-          <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 72ch;">Disputes GPT reads what a customer said and fills in the dispute form. Pick a wrong charge you may have had yourself. You start as the customer, then switch seats and check the AI's work as the bank agent. It is a scripted rebuild that runs in your browser and uses no real data.</p>
+          <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: var(--stage-soft); margin: 0 0 32px; max-width: 72ch;">Disputes GPT reads what a customer said and fills in the dispute form. Pick a wrong charge you may have had yourself. You start as the customer, then switch seats and check the AI's work as the bank agent. It is a scripted rebuild that runs in your browser and uses no real data.</p>
 
           <div data-reveal="1">
             <div data-disputes-gpt></div>
-            <p style="font-size: 13.5px; line-height: 1.6; color: #5B6577; margin: 14px 0 0;">I wrote the three stories and the question to the customer for this demo. High, Medium and Low, the agent's decision on every field, and the log come from the pilot.</p>
+            <p style="font-size: 13.5px; line-height: 1.6; color: var(--stage-soft); margin: 18px auto 0; max-width: 760px;">I wrote the three stories and the question to the customer for this demo. High, Medium and Low, the agent's decision on every field, and the log come from the pilot.</p>
           </div>
           <!-- Coming soon: live version on Jev (personal project, parked until prototype usage is known) -->
-          <div data-reveal="2" style="margin-top: 20px; border: 1px dashed #C7D2E0; border-radius: 12px; background: #FBFCFE; padding: 28px 32px;">
+          <div data-reveal="2" style="margin: 40px auto 0; max-width: 760px; border-top: 1px solid var(--stage-line); padding-top: 28px;">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #B45309; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #F59E0B;"></span>COMING SOON</span>
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282;">PERSONAL PROJECT</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FCD34D; border: 1px solid #6B5A2A; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #F59E0B;"></span>COMING SOON</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: var(--stage-soft);">PERSONAL PROJECT</span>
             </div>
-            <h3 style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #101828; margin: 0 0 8px;">Try it in your own words</h3>
-            <p style="font-size: 15px; line-height: 1.65; color: #4A5565; margin: 0;">The demo above runs on scripted stories. I&rsquo;m building a version where you type your own dispute and a live model fills in the fields. It uses Jev, TypeSafe AI&rsquo;s decision model, which returns a typed answer with a confidence score instead of generated text. Those scores map onto the same High, Medium, and Low labels you just used.</p>
-            <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin: 12px 0 0;">a side project, separate from my Fiserv work</p>
+            <h3 style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--stage-text); margin: 0 0 8px;">Try it in your own words</h3>
+            <p style="font-size: 15px; line-height: 1.65; color: var(--stage-soft); margin: 0;">The demo above runs on scripted stories. I&rsquo;m building a version where you type your own dispute and a live model fills in the fields. It uses Jev, TypeSafe AI&rsquo;s decision model, which returns a typed answer with a confidence score instead of generated text. Those scores map onto the same High, Medium, and Low labels you just used.</p>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--stage-soft); margin: 12px 0 0;">a side project, separate from my Fiserv work</p>
           </div>
         </div>
       </section>

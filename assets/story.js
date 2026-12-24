@@ -83,7 +83,7 @@
 
     const row = (id) => $('[data-nav="' + id + '"]');
     // "02 · Evidence" in the Layers panel is the one name a chapter has everywhere
-    const parts = all().map((s) => { const t = row(s.id).textContent.replace(/^[^\d]*/, '').trim(), [n, ...name] = t.split('·'); return { id: s.id, n: n.trim(), name: name.join('·').trim() }; });
+    const parts = all().map((s) => { const t = row(s.id).textContent.replace(/^[^\p{L}\d]*/u, '').trim(), [n, ...name] = t.split('·'); return { id: s.id, n: n.trim(), name: name.join('·').trim() }; });
 
     // ---- reading time, at 230 words a minute ----
     const words = (el) => (el.textContent.match(/\S+/g) || []).length;
