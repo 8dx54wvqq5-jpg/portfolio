@@ -32,7 +32,8 @@
 <script src="./support.js"></script>
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
-<script defer src="/assets/section-rail.js"></script>
+<script defer src="/assets/about.js"></script>
+<script defer src="/assets/story.js"></script>
 <script defer src="/assets/connect.js"></script>
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
@@ -66,10 +67,10 @@
   <div style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
     <div style="display: flex; align-items: center; gap: 4px;">
       <a href="index.html" style="width: 30px; height: 30px; border-radius: 6px; background: #155DFC; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; margin-right: 6px; text-decoration: none;" data-tip="Home">A</a>
-      <div data-toolmsg="Select tool ✦ already active. Scroll to explore." data-tip="Move" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
-        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
-      </div>
-      <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      <button type="button" data-fg-tool="move" aria-label="Move tool" aria-pressed="true" data-tip="Move" class="fg-tool">
+        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="currentColor"></polygon></svg>
+      </button>
+      <button type="button" data-fg-tool="comment" aria-label="Comment tool" aria-pressed="false" data-tip="Comment" class="fg-tool"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14V8a6 6 0 1 1 6 6Z"></path></svg></button>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
       <a href="/work" style="color: #9AA3B2; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
@@ -79,7 +80,6 @@
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -88,17 +88,17 @@
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
-    <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
-    <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Overview</div>
-    <div data-nav="s8-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 30px; cursor: pointer; color: #155DFC; font-size: 12px; font-weight: 700;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 11px;">▸</span> 02 · AI and this system</div>
-    <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · The Problem</div>
-    <div data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Foundation</div>
-    <div data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Component Library</div>
-    <div data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Developer Adoption</div>
-    <div data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · Before / After</div>
-    <div data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 08 · Challenges</div>
-    <div data-nav="s8" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 09 · Impact</div>
-    <div data-nav="s9" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 10 · Learnings</div>
+    <button type="button" data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</button>
+    <button type="button" data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Overview</button>
+    <button type="button" data-nav="s8-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 30px; cursor: pointer; color: #155DFC; font-size: 12px; font-weight: 700;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 11px;">▸</span> 02 · AI and this system</button>
+    <button type="button" data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · The Problem</button>
+    <button type="button" data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Foundation</button>
+    <button type="button" data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Component Library</button>
+    <button type="button" data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Developer Adoption</button>
+    <button type="button" data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · Before / After</button>
+    <button type="button" data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 08 · Challenges</button>
+    <button type="button" data-nav="s8" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 09 · Impact</button>
+    <button type="button" data-nav="s9" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 10 · Learnings</button>
   </div>
 
   <!-- ====================== RIGHT PANEL ====================== -->
@@ -161,7 +161,7 @@
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="DS / Cover">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+        <div data-fg-sel="Cover" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 56px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 04 · FISERV · DESIGN SYSTEM</span>
@@ -169,22 +169,23 @@
             </div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Disputes Workspace Design System: 45+ components developers chose to use</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Nobody had designed this platform in 20 years. I built the shared system it was missing, then had to get developers with long habits of their own to use it.</p>
+            <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
-<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">For 20 years, rotating dev teams extended Fiserv's dispute platform with no designer. Buttons, spacing and status colors changed from screen to screen, and nothing met accessibility standards.</span>
+<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">For 20 years, rotating dev teams extended Fiserv's dispute platform with no designer. Buttons, spacing and status colors changed from screen to screen, and nothing met accessibility standards. <a class="st-go" href="#s2">03 · The Problem</a></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
-<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built a Figma design system of more than 45 components. It starts with spacing and color tokens, and every component meets WCAG 2.1 AA.</span>
+<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built a Figma design system of more than 45 components. It starts with spacing and color tokens, and every component meets WCAG 2.1 AA. <a class="st-go" href="#s4">05 · Component Library</a></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
-<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built each pattern from real roadmap work. There was no Storybook then, so I annotated exact spacing and states in Figma, and I asked senior developers to help name things.</span>
+<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I built each pattern from real roadmap work. There was no Storybook then, so I annotated exact spacing and states in Figma, and I asked senior developers to help name things. <a class="st-go" href="#s5">06 · Developer Adoption</a></span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
-<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Teams across Issuer Solutions adopted it, covering 12 core workflows.</span>
+<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Teams across Issuer Solutions adopted it, covering 12 core workflows. <a class="st-go" href="#s8">09 · Impact</a></span>
 </div>
 </div>
 <div data-reveal="2" style="margin-top: 28px; border: 1px solid #D6E4FF; background: #EFF6FF; border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
@@ -235,8 +236,9 @@
       <!-- 01 · OVERVIEW -->
       <section id="s1" data-frame="s1" data-screen-label="DS / Overview" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · Overview</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Project overview</h2>
+        <div data-fg-sel="Overview" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">One designer, one audit, then 45+ components</h2>
+          <div class="st-take"><p>I audited what existed, organized the system and built it. Then I had to get a team that had never worked with a designer to use it.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
             <div data-reveal="1">
               <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">My role</h3>
@@ -277,11 +279,12 @@
       <!-- 02 · AI AND THIS SYSTEM -->
       <section id="s8-5" data-frame="s8-5" data-screen-label="DS / AI and this system" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">▸ 02 · AI and this system</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="AI and this system" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <div data-reveal="0" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
             <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">AI AND THIS SYSTEM</span>
           </div>
           <h2 data-reveal="1" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 24ch;">A design system that AI can read too</h2>
+          <div class="st-take"><p>AI tools build screens from the system now, so it needs names and rules they can read. The components are in code and Storybook. The 360 Control library is still in progress.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="2" style="font-size: 16px; line-height: 1.7; color: #4A5565; margin: 0 0 40px; max-width: 64ch;">I used to design a system for designers and engineers. Now AI tools build screens from it too. So I looked at how other teams use AI with their systems this year, then started restructuring the 360 Control Figma library, which sits on this same foundation, so an agent can read it.</p>
 
           <div data-reveal="3" style="margin-bottom: 36px;">
@@ -332,8 +335,9 @@
       <!-- 03 · THE PROBLEM -->
       <section id="s2" data-frame="s2" data-screen-label="DS / The Problem" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · The Problem</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="The Problem" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">20 years of UI, zero designers</h2>
+          <div class="st-take"><p>The audit found 7 button styles, spacing with no logic, and status colors that changed meaning from screen to screen.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Rotating dev teams had extended the platform for 20 years with no designer involved. The result was a UI that looked and behaved differently across almost every workflow area.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
             <div>
@@ -358,8 +362,9 @@
       <!-- 04 · FOUNDATION -->
       <section id="s3" data-frame="s3" data-screen-label="DS / Foundation" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Foundation Setup</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Foundation" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">I started with tokens</h2>
+          <div class="st-take"><p>I set color, spacing and type as tokens before any component, so a color change later means updating one variable.</p><img src="assets/dws-7.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Before any component, I set the tokens for color, spacing, and type. When a color has to change later, you update one variable, and you don't have to open hundreds of components.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
@@ -431,8 +436,9 @@
       <!-- 05 · COMPONENT LIBRARY -->
       <section id="s4" data-frame="s4" data-screen-label="DS / Components" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Component Library</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Component Library" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">45+ components covering 12+ workflows</h2>
+          <div class="st-take"><p>Dispute work is dense tables and long forms, so most of the effort went there. The AI patterns came from the intake pilot.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Dispute work means dense tables and long forms, so most of the effort went there. The AI patterns had nothing ready-made to borrow from, so I designed those from the intake pilot.</p>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 36px;">
             <div style="padding: 22px 28px; border-bottom: 1px solid #ECEDF1;">
@@ -597,8 +603,10 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       <!-- 06 · DEVELOPER ADOPTION -->
       <section id="s5" data-frame="s5" data-screen-label="DS / Developer Adoption" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Developer Adoption</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Developer Adoption" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Making the system easier to use than not using it</h2>
+          <div class="st-take"><p>I decided not to mandate the system. I annotated exact specs, involved senior developers early, and put WCAG into the acceptance criteria.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
+          <div class="st-call"><b>Your call</b><p>Some developers have written their own CSS for years. How do you get them onto a shared system?</p><div class="st-opts"><button type="button" aria-pressed="false">Lock the components and require them</button><button type="button" aria-pressed="false" data-mine="1">Make the system easier than going around it</button></div><div class="st-ans" aria-live="polite"><strong class="st-same">Same call as mine.</strong><strong class="st-diff">I went the other way.</strong> <span class="st-why">On paper a mandate was faster. I expected it to get me resistance, so I gave them real documentation and exact values. Two senior developers became informal advocates and flagged off-system work in code review.</span></div></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">At the time there was no Storybook and no token pipeline, only Figma specs. Some developers had been writing their own CSS for years.</p>
           <div data-reveal="1" style="margin: 0 0 36px; background: #FFFBEB; border: 1px solid #FDE9C8; border-radius: 12px; padding: 22px 26px;">
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #B54708; margin-bottom: 10px;">THE TRADE-OFF</div>
@@ -628,8 +636,9 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       <!-- 07 · BEFORE / AFTER -->
       <section id="s6" data-frame="s6" data-screen-label="DS / Before After" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 07 · Before / After</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">Before / After</h2>
+        <div data-fg-sel="Before / After" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">What changed on the screens</h2>
+          <div class="st-take"><p>One spacing scale, status colors that mean one thing, focus states on every interactive element, and notes on every component.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
             <div data-reveal="1" style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 10px; padding: 28px 32px;">
               <div style="font-size: 18px; font-weight: 800; color: #B42318; margin-bottom: 20px;">Before</div>
@@ -658,8 +667,9 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       <!-- 08 · CHALLENGES -->
       <section id="s7" data-frame="s7" data-screen-label="DS / Challenges" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 08 · Challenges</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Challenges" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">The hard conversations</h2>
+          <div class="st-take"><p>Some developers saw accessibility as scope creep, and the team had no design reviews. I did my share first and kept the process light.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">Two things were harder than drawing components: accessibility in an old codebase, and a team with no design process.</p>
           <div style="display: grid; gap: 20px;">
             <div data-reveal="2" style="display: grid; grid-template-columns: 44px 1fr; gap: 24px; border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
@@ -683,9 +693,10 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       <!-- 09 · IMPACT -->
       <section id="s8" data-frame="s8" data-screen-label="DS / Impact" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 09 · Impact</span></div>
-        <div style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 64px; color: #fff;">
+        <div data-fg-sel="Impact" style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 64px; color: #fff;">
           <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7AA5FF; margin-bottom: 20px;">MEASURABLE IMPACT</div>
-          <h2 data-reveal="1" style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">Results</h2>
+          <h2 data-reveal="1" style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">Design got 65% faster and development 40%</h2>
+          <div class="st-take"><p>65% faster design output, 40% faster development, and WCAG 2.1 AA from launch.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="2" style="font-size: 15.5px; line-height: 1.7; color: #AEB4C0; margin: 0 0 40px;">Two time savings and one standard we held from launch.</p>
           <div data-reveal="3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
             <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 28px 24px;">
@@ -710,8 +721,9 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       <!-- 10 · LEARNINGS -->
       <section id="s9" data-frame="s9" data-screen-label="DS / Learnings" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 10 · Learnings</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Learnings" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 36px;">What I learned</h2>
+          <div class="st-take"><p>Set tokens even earlier, ship a first version people can use, write down the why, and talk to engineering sooner.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px;">
             <div data-reveal="1">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-bottom: 12px;">01</div>
@@ -817,6 +829,8 @@ class Component extends DCLogic {
   renderVals() { return {}; }
 
   componentDidMount() {
+    window.__aboutReady = true;
+    window.dispatchEvent(new Event("about:ready")); // assets/about.js: frame selection, comments. assets/story.js: chapters, short version
     // email links
     const addr = ["abhikant5540", "gmail.com"].join("@");
     document.querySelectorAll("[data-email]").forEach((el) => {

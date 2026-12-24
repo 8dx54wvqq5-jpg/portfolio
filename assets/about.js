@@ -1,4 +1,4 @@
-/* The working parts of the About page (Work uses the selection, stickers and comments): frame selection, portrait variants and stickers, brand stickers,
+/* The working parts of the About page (Work and the case studies use the selection and comments, Work also the stickers): frame selection, portrait variants and stickers, brand stickers,
    3D print, AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
    Reduced motion removes the movement and keeps every feature. */
 (function () {
@@ -356,7 +356,7 @@
     window.__aboutOn = true;
     document.head.appendChild(make(`<style>${CSS}</style>`));
     [selection, brands, comments].forEach((f) => f());
-    if (!$('#fg-photo')) return; // Work stops here
+    if (!$('#fg-photo')) return; // Work and the case studies stop here
     [portrait, bench, cutoff, autoLayout].forEach((f) => f());
     document.fonts.ready.then(() => setTimeout(peer, 100));
   }

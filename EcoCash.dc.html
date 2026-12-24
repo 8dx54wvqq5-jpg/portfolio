@@ -32,7 +32,8 @@
 <script src="./support.js"></script>
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
-<script defer src="/assets/section-rail.js"></script>
+<script defer src="/assets/about.js"></script>
+<script defer src="/assets/story.js"></script>
 <script defer src="/assets/connect.js"></script>
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
@@ -63,10 +64,10 @@
   <div style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
     <div style="display: flex; align-items: center; gap: 4px;">
       <a href="index.html" style="width: 30px; height: 30px; border-radius: 6px; background: #155DFC; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; margin-right: 6px; text-decoration: none;" data-tip="Home">A</a>
-      <div data-toolmsg="Select tool ✦ already active. Scroll to explore." data-tip="Move" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
-        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
-      </div>
-      <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      <button type="button" data-fg-tool="move" aria-label="Move tool" aria-pressed="true" data-tip="Move" class="fg-tool">
+        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="currentColor"></polygon></svg>
+      </button>
+      <button type="button" data-fg-tool="comment" aria-label="Comment tool" aria-pressed="false" data-tip="Comment" class="fg-tool"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14V8a6 6 0 1 1 6 6Z"></path></svg></button>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
       <a href="/work" style="color: #9AA3B2; text-decoration: none;">Academic</a>
@@ -76,7 +77,6 @@
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -85,15 +85,15 @@
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
-    <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
-    <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Overview</div>
-    <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · My Role</div>
-    <div data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · The Problem</div>
-    <div data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Research</div>
-    <div data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Insights</div>
-    <div data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Ideation</div>
-    <div data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · The Solution</div>
-    <div data-nav="s8" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 08 · Future Scope</div>
+    <button type="button" data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</button>
+    <button type="button" data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Overview</button>
+    <button type="button" data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · My Role</button>
+    <button type="button" data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · The Problem</button>
+    <button type="button" data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Research</button>
+    <button type="button" data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Insights</button>
+    <button type="button" data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Ideation</button>
+    <button type="button" data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · The Solution</button>
+    <button type="button" data-nav="s8" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 08 · Future Scope</button>
   </div>
 
   <!-- ====================== RIGHT PANEL: PROJECT META ====================== -->
@@ -139,23 +139,24 @@
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="Eco-Cash / Cover">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+        <div data-fg-sel="Cover" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 56px;">
             <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 20px;">CASE STUDY · IU GRAND CHALLENGE</div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Eco-Cash: Gamifying conservation to reconnect students with Indiana's forests</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">What would get a student out to a forest on a Saturday? Our answer was partly the trees and partly a free coffee. Eco-Cash is a student concept for IU's Grand Challenge on Environmental Change: visit a forest, finish a conservation task with AR guidance, and earn points you can spend on campus.</p>
+            <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Students care about climate change but don't know how to help. Indiana's forests keep losing canopy and wildlife habitat, and students have no easy way to take part.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Students care about climate change but don't know how to help. Indiana's forests keep losing canopy and wildlife habitat, and students have no easy way to take part. <a class="st-go" href="#s3">03 · The Problem</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I designed Eco-Cash, a mobile app concept. Students find nearby forest areas, complete AR-guided conservation tasks like planting saplings, and earn points they can redeem for rewards.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I designed Eco-Cash, a mobile app concept. Students find nearby forest areas, complete AR-guided conservation tasks like planting saplings, and earn points they can redeem for rewards. <a class="st-go" href="#s7">07 · The Solution</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I led research across forestry data, competitor apps, field visits, Indiana Forest Alliance interviews, and 10 participant interviews. We narrowed 50 ideas to Eco-Cash, then revised paper and hi-fi prototypes after a heuristic evaluation.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I led research across forestry data, competitor apps, field visits, Indiana Forest Alliance interviews, and 10 participant interviews. We narrowed 50 ideas to Eco-Cash, then revised paper and hi-fi prototypes after a heuristic evaluation. <a class="st-go" href="#s4">04 · Research</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
@@ -172,8 +173,9 @@
       <!-- 01 · OVERVIEW -->
       <section id="s1" data-frame="s1" data-screen-label="Eco-Cash / Overview" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · Overview</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Project overview</h2>
+        <div data-fg-sel="Overview" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Help a forest, earn points for campus</h2>
+          <div class="st-take"><p>Visit a forest, finish a conservation task, and earn points on the student card you already have.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
             <div data-reveal="1">
               <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 10px;">The product</h3>
@@ -194,8 +196,9 @@
       <!-- 02 · MY ROLE -->
       <section id="s2" data-frame="s2" data-screen-label="Eco-Cash / My Role" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 02 · My Role</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">My role</h2>
+        <div data-fg-sel="My Role" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">I led the research and owned the visual design</h2>
+          <div class="st-take"><p>I led user research, owned the visual design, and ran prototyping and usability testing. We had 8 weeks and a small budget.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">As a core team member on Eco-Cash, I led user research, owned the visual design, and ran usability testing and prototyping from low-fidelity sketches through to the final hi-fi screens.</p>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">We had 8 weeks, a small budget, and no direct access to forest rangers. So we went to the sites ourselves and interviewed people who protect them.</p>
           <div data-reveal="2" style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -212,8 +215,9 @@
       <!-- 03 · THE PROBLEM -->
       <section id="s3" data-frame="s3" data-screen-label="Eco-Cash / The Problem" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · The Problem</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="The Problem" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">People care about climate but don't know how they can help</h2>
+          <div class="st-take"><p>Logging in Indiana's state forests is up at least 400% since 2002, and only 4% of the state's land is protected.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div data-reveal="1" style="border-left: 3px solid #D92D20; padding: 4px 0 4px 24px; margin-bottom: 36px;">
             <p style="font-size: 17px; line-height: 1.65; color: #101828; font-weight: 600; margin: 0;">"The exploitation of the wilderness has led to various domino effects: global warming, soil erosion, loss in biodiversity. Indiana's forests are continuously going through simultaneous changes, with rising temperatures impacting everything from air quality to agriculture."</p>
           </div>
@@ -245,8 +249,9 @@
       <!-- 04 · RESEARCH -->
       <section id="s4" data-frame="s4" data-screen-label="Eco-Cash / Research" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Research</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Research" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Three methods to size the problem and see the forests firsthand</h2>
+          <div class="st-take"><p>We read the state data, compared existing apps, visited sites, and interviewed Indiana Forest Alliance officials and 10 participants.</p><img src="assets/ecocash/2.jpeg" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">We read the state data, looked at existing apps, and then went outside.</p>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 36px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px;">
@@ -297,8 +302,9 @@
       <!-- 05 · INSIGHTS -->
       <section id="s5" data-frame="s5" data-screen-label="Eco-Cash / Insights" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Insights</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Insights" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">What the research kept saying</h2>
+          <div class="st-take"><p>People already cared. They didn't know what they could do, so the app starts with a place to go.</p><img src="assets/ecocash/affinity.jpeg" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
 
           <h3 data-reveal="0" style="font-size: 18px; font-weight: 800; margin: 0 0 16px;">Affinity mapping</h3>
           <img data-reveal="1" src="assets/ecocash/affinity.jpeg" alt="Affinity diagram synthesizing research findings" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px; margin-bottom: 12px;">
@@ -344,8 +350,9 @@
       <!-- 06 · IDEATION -->
       <section id="s6" data-frame="s6" data-screen-label="Eco-Cash / Ideation" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Ideation</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Ideation" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">50 ideas, one that was technically, socially, and economically feasible</h2>
+          <div class="st-take"><p>We wrote down 50 ideas and checked the strongest: can it be built, will students use it, and who pays?</p><img src="assets/ecocash/motivation.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 36px; max-width: 70ch;">We wrote down 50 ideas and checked the strongest against three questions: can it be built, will students use it, and who pays?</p>
 
           <div data-reveal="1" style="background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 10px; padding: 24px 28px; margin-bottom: 36px;">
@@ -397,8 +404,10 @@
       <!-- 07 · THE SOLUTION -->
       <section id="s7" data-frame="s7" data-screen-label="Eco-Cash / The Solution" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 07 · The Solution</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="The Solution" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Three test-and-fix phases: paper, heuristics, hi-fi</h2>
+          <div class="st-take"><p>We went from paper to a heuristic evaluation to hi-fi. The evaluation found three critical issues, and we fixed them before hi-fi.</p><img src="assets/ecocash/Untitled 1.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
+          <div class="st-call"><b>Your call</b><p>A student is at the counter with points to spend. What do they hold up?</p><div class="st-opts"><button type="button" aria-pressed="false">Their physical student card</button><button type="button" aria-pressed="false" data-mine="1">A barcode in the app</button></div><div class="st-ans" aria-live="polite"><strong class="st-same">Same call as mine.</strong><strong class="st-diff">I went the other way.</strong> <span class="st-why">We started with the physical card. The heuristic evaluation flagged it, so the Rewards screen now has the barcode. Otherwise there was no reason to open the app at the counter.</span></div></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 48px; max-width: 70ch;">We fixed what we found in each phase before starting the next one.</p>
 
           <!-- Phase 01: Lo-fi -->
@@ -498,8 +507,9 @@
       <!-- 08 · FUTURE SCOPE -->
       <section id="s8" data-frame="s8" data-screen-label="Eco-Cash / Future Scope" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 08 · Future Scope</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Future Scope" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">Scaling through schools and conservation partners</h2>
+          <div class="st-take"><p>School trips, the AR partner and more forests would come next. I learned to change the design when the research disagreed with us.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 40px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 10px;">01</div>
@@ -540,6 +550,8 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   componentDidMount() {
+    window.__aboutReady = true;
+    window.dispatchEvent(new Event("about:ready")); // assets/about.js: frame selection, comments. assets/story.js: chapters, short version
     // ---- email links assembled at runtime ----
     const addr = ["abhikant5540", "gmail.com"].join("@");
     document.querySelectorAll("[data-email]").forEach((el) => {

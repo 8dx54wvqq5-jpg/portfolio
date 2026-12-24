@@ -32,7 +32,8 @@
 <script src="./support.js"></script>
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
-<script defer src="/assets/section-rail.js"></script>
+<script defer src="/assets/about.js"></script>
+<script defer src="/assets/story.js"></script>
 <script defer src="/assets/connect.js"></script>
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
@@ -62,10 +63,10 @@
   <div style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
     <div style="display: flex; align-items: center; gap: 4px;">
       <a href="index.html" style="width: 30px; height: 30px; border-radius: 6px; background: #155DFC; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; margin-right: 6px; text-decoration: none;" data-tip="Home">A</a>
-      <div data-toolmsg="Select tool ✦ already active. Scroll to explore." data-tip="Move" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
-        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
-      </div>
-      <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      <button type="button" data-fg-tool="move" aria-label="Move tool" aria-pressed="true" data-tip="Move" class="fg-tool">
+        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="currentColor"></polygon></svg>
+      </button>
+      <button type="button" data-fg-tool="comment" aria-label="Comment tool" aria-pressed="false" data-tip="Comment" class="fg-tool"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14V8a6 6 0 1 1 6 6Z"></path></svg></button>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
       <a href="/work" style="color: #9AA3B2; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
@@ -75,7 +76,6 @@
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -84,13 +84,13 @@
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
-    <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
-    <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · The numbers</div>
-    <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · From, to</div>
-    <div data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · Evidence</div>
-    <div data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · What I tried</div>
-    <div data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Constraints</div>
-    <div data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · System and close</div>
+    <button type="button" data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</button>
+    <button type="button" data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · The numbers</button>
+    <button type="button" data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · From, to</button>
+    <button type="button" data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · Evidence</button>
+    <button type="button" data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · What I tried</button>
+    <button type="button" data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Constraints</button>
+    <button type="button" data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · System and close</button>
   </div>
 
   <!-- ====================== RIGHT PANEL: PROJECT META ====================== -->
@@ -126,7 +126,7 @@
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="CPQ / Cover">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+        <div data-fg-sel="Cover" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 40px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 03 · ZYWAVE</span>
@@ -134,10 +134,11 @@
             </div>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Quote time for 500+ brokers fell from 18 to 10 minutes</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0 0 28px; max-width: 64ch;">Everyone assumed the pricing screen was the problem. I watched brokers work and redesigned the quote workflow around what they did to get around the tool.</p>
+            <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">A standard quote took at least 12 clicks. Brokers kept variations in outside spreadsheets, and pricing errors came back because commission logic was unclear and validation was weak.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">A standard quote took at least 12 clicks. Brokers kept variations in outside spreadsheets, and pricing errors came back because commission logic was unclear and validation was weak. <a class="st-go" href="#s2">02 · From, to</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
@@ -145,11 +146,11 @@
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I planned to redesign the pricing screen. Interviews, contextual inquiry, six months of analytics and seven stakeholder workshops showed that duplication and validation cost more, so I changed course.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I planned to redesign the pricing screen. Interviews, contextual inquiry, six months of analytics and seven stakeholder workshops showed that duplication and validation cost more, so I changed course. <a class="st-go" href="#s4">04 · What I tried</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Average quote time fell from 18 to 10 minutes, 44% shorter. The other baselines (12 clicks, 82% spreadsheet use, 2 to 3 weeks to ramp up) have no recorded after.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Average quote time fell from 18 to 10 minutes, 44% shorter. The other baselines (12 clicks, 82% spreadsheet use, 2 to 3 weeks to ramp up) have no recorded after. <a class="st-go" href="#s1">01 · The numbers</a></span>
               </div>
             </div>
             <div data-reveal="2" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565;">
@@ -167,8 +168,9 @@
       <!-- 01 · The numbers -->
       <section id="s1" data-frame="s1" data-screen-label="CPQ / 01 · The numbers" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · The numbers</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="The numbers" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">Quote time fell by 44%. The other three have no recorded after.</h2>
+          <div class="st-take"><p>Average quote time went from 18 to 10 minutes. The other three numbers have a before and no recorded after, and I say so.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">CPQ is Zywave's quoting product for insurance brokers. These are the numbers I can stand behind. Only quote time has a recorded after.</p>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 28px;">
             <div style="display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; background: #F9FAFB;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">MEASURE</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">BEFORE</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">AFTER</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">CHANGE</div></div>
@@ -183,8 +185,9 @@
       <!-- 02 · From, to -->
       <section id="s2" data-frame="s2" data-screen-label="CPQ / 02 · From, to" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 02 · From, to</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="From, to" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 28px;">From a quote tool brokers worked around to one they could work in</h2>
+          <div class="st-take"><p>Brokers can now duplicate a quote, see its status first, and get validation where the error happens.</p><img src="assets/cpq-2.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
             <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px;">
               <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #B42318; margin-bottom: 10px;">BEFORE</div>
@@ -211,8 +214,9 @@
       <!-- 03 · Evidence -->
       <section id="s3" data-frame="s3" data-screen-label="CPQ / 03 · Evidence" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · Evidence</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Evidence" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where the evidence came from</h2>
+          <div class="st-take"><p>I ran the research myself: broker interviews, contextual inquiry, six months of analytics and seven stakeholder workshops.</p><img src="assets/cpq-6.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">I was the only designer on CPQ, so I ran the research myself. I held interviews and contextual inquiry sessions with brokers and operations staff. I reviewed six months of product usage analytics. I ran seven stakeholder workshops with the product owner and sales team, and we agreed on how success would be measured before I designed any screens.</p>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 0px; max-width: 70ch;">So the evidence is a mix of observation, usage data, and stakeholder input. It was not a large primary study.</p>
           <div data-reveal="2" style="margin-top: 36px;">
@@ -225,8 +229,9 @@
       <!-- 04 · What I tried -->
       <section id="s4" data-frame="s4" data-screen-label="CPQ / 04 · What I tried" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · What I tried</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="What I tried" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">What I tried before it worked</h2>
+          <div class="st-take"><p>I planned to redesign the pricing screen. Contextual inquiry showed that missing duplication and weak validation cost more, so I dropped the plan.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">The plan I started with was to redesign the pricing screen. Everyone on the team believed it was the slow step, and I did too.</p>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">Contextual inquiry did not support it. Brokers had built outside spreadsheets because the tool could not duplicate a quote, and weak validation was making errors expensive. Those two problems cost more than the screen we had blamed.</p>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 0px; max-width: 70ch;">I dropped the pricing-screen plan and rebuilt the work around quote duplication and inline validation. That is what shipped.</p>
@@ -236,8 +241,9 @@
       <!-- 05 · Constraints -->
       <section id="s5" data-frame="s5" data-screen-label="CPQ / 05 · Constraints" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Constraints</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 24px;">Constraints and what we did</h2>
+        <div data-fg-sel="Constraints" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 24px;">What I had to design around</h2>
+          <div class="st-take"><p>An existing design system, long-time users with habits, and technical limits that showed up late.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div data-reveal="1" style="border: 1px solid #ECEDF1; border-radius: 10px; overflow: hidden; margin-bottom: 28px;">
             <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; background: #F9FAFB;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">CONSTRAINT</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282;">WHAT WE DID</div></div>
             <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 20px; padding: 14px 20px; border-bottom: 1px solid #ECEDF1; "><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; font-weight: 800; color: #101828;">The product already had a design system</p><p style="font-size: 14.5px; line-height: 1.6; color: #364153; margin: 0; ">I worked inside it and contributed reusable product patterns.</p></div>
@@ -251,13 +257,15 @@
       <!-- 06 · System and close -->
       <section id="s6" data-frame="s6" data-screen-label="CPQ / 06 · System and close" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · System and close</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="System and close" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where the design system took over</h2>
+          <div class="st-take"><p>I designed with the components CPQ already had and added patterns where there were gaps. Next time I would involve engineering from the first week.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">CPQ already had a design system, and I did not build it. Duplication, status, and validation were designed with its components, so they look and behave like the rest of the product. I added reusable patterns where it had gaps.</p>
+          <div class="st-call"><b>Your call</b><p>The new quote flow is ready. How do you launch it?</p><div class="st-opts"><button type="button" aria-pressed="false" data-mine="1">Everything at once</button><button type="button" aria-pressed="false">In stages</button></div><div class="st-ans" aria-live="polite"><strong class="st-same">Same as we did.</strong><strong class="st-diff">You have the better plan.</strong> <span class="st-why">We launched everything at once. A staged release would have let us learn from real use, so that is what I would do now.</span></div></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">If I did this again, I would involve engineering from the first week and plan a phased rollout. We launched everything at once, and a staged release would have let us learn from real use.</p>
           <div data-reveal="2" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 24px;"></div>
         </div>
-        <div data-footer="case" data-next="/dispute-workspace" data-next-title="Disputes Workspace: AI-assisted dispute management"></div>
+        <div data-footer="case" data-next="/dispute-workspace" data-next-title="Agents now work a dispute without leaving one workspace"></div>
       </section>
 
     </div>
@@ -268,6 +276,8 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   componentDidMount() {
+    window.__aboutReady = true;
+    window.dispatchEvent(new Event("about:ready")); // assets/about.js: frame selection, comments. assets/story.js: chapters, short version
     // ---- email links assembled at runtime (avoids static-HTML email rewriting) ----
     const addr = ["abhikant5540", "gmail.com"].join("@");
     document.querySelectorAll("[data-email]").forEach((el) => {

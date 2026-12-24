@@ -32,7 +32,8 @@
 <script src="./support.js"></script>
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
-<script defer src="/assets/section-rail.js"></script>
+<script defer src="/assets/about.js"></script>
+<script defer src="/assets/story.js"></script>
 <script defer src="/assets/connect.js"></script>
 <script defer src="/assets/footer.js"></script>
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
@@ -62,10 +63,10 @@
   <div style="position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #15171C; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; z-index: 100; box-sizing: border-box;">
     <div style="display: flex; align-items: center; gap: 4px;">
       <a href="index.html" style="width: 30px; height: 30px; border-radius: 6px; background: #155DFC; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; margin-right: 6px; text-decoration: none;" data-tip="Home">A</a>
-      <div data-toolmsg="Select tool ✦ already active. Scroll to explore." data-tip="Move" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
-        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
-      </div>
-      <div data-toolmsg="Comment tool ✦ the pins are decorative. Say hi from the footer." data-tip="Comment" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      <button type="button" data-fg-tool="move" aria-label="Move tool" aria-pressed="true" data-tip="Move" class="fg-tool">
+        <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="currentColor"></polygon></svg>
+      </button>
+      <button type="button" data-fg-tool="comment" aria-label="Comment tool" aria-pressed="false" data-tip="Comment" class="fg-tool"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 14V8a6 6 0 1 1 6 6Z"></path></svg></button>
     </div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; display: flex; align-items: center; gap: 8px;">
       <a href="/work" style="color: #9AA3B2; text-decoration: none;" style-hover="color: #E7E9EE;">Work</a>
@@ -75,7 +76,6 @@
     </div>
     <div style="display: flex; align-items: center; gap: 10px;">
       <span data-connect></span>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #AEB4C0; padding: 4px 6px;">100% ▾</div>
     </div>
   </div>
   <div id="progress" style="position: fixed; top: 48px; left: 0; height: 3px; width: 0%; background: #155DFC; z-index: 101; border-radius: 0 2px 2px 0; box-shadow: 0 1px 4px rgba(16,24,40,0.22); transition: width 80ms linear;"></div>
@@ -84,15 +84,15 @@
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="case"></div>
     <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">SECTIONS</div>
-    <div data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</div>
-    <div data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · From manual to checked</div>
-    <div data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · The evidence</div>
-    <div data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · What I tried</div>
-    <div data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Confidence</div>
-    <div data-nav="s4-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 30px; cursor: pointer; color: #155DFC; font-size: 12px; font-weight: 700;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 11px;">▸</span> 04.5 · Try it yourself</div>
-    <div data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Where the agent overrules</div>
-    <div data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Constraints</div>
-    <div data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · Where AI stops</div>
+    <button type="button" data-nav="s0" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 00 · Cover</button>
+    <button type="button" data-nav="s1" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · From manual to checked</button>
+    <button type="button" data-nav="s2" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · The evidence</button>
+    <button type="button" data-nav="s3" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · What I tried</button>
+    <button type="button" data-nav="s4" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Confidence</button>
+    <button type="button" data-nav="s4-5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 30px; cursor: pointer; color: #155DFC; font-size: 12px; font-weight: 700;" style-hover="background: #F4F5F7;"><span style="color: #155DFC; font-size: 11px;">▸</span> 04.5 · Try it yourself</button>
+    <button type="button" data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 05 · Where the agent overrules</button>
+    <button type="button" data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Constraints</button>
+    <button type="button" data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · Where AI stops</button>
   </div>
 
   <!-- ====================== RIGHT PANEL: PROJECT META ====================== -->
@@ -128,7 +128,7 @@
       <!-- 00 · COVER -->
       <section id="s0" data-frame="s0" data-screen-label="AI Intake / Cover">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 00 · Cover</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+        <div data-fg-sel="Cover" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 40px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY · FISERV</span>
@@ -139,22 +139,23 @@
             </a>
             <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 20ch; text-wrap: pretty;">The AI suggests. The agent decides.</h1>
             <p data-reveal="2" style="font-size: 18px; line-height: 1.65; color: #101828; font-weight: 600; margin: 0 0 18px; max-width: 60ch;">I designed how an LLM pilot pre-fills dispute intake, shows how sure it is, and leaves every final call to the agent.</p>
+            <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE PROBLEM</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Agents typed each dispute into intake fields by hand, from memory, under regulatory deadlines.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Agents typed each dispute into intake fields by hand, from memory, under regulatory deadlines. <a class="st-go" href="#s1">01 · From manual to checked</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">WHAT I DID</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I designed a pilot where the AI reads a dispute written in plain language and pre-fills 6 to 10 intake fields, each marked High, Medium or Low confidence. The agent confirms, edits or overrides each one.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I designed a pilot where the AI reads a dispute written in plain language and pre-fills 6 to 10 intake fields, each marked High, Medium or Low confidence. The agent confirms, edits or overrides each one. <a class="st-go" href="#s4">04 · Confidence</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">HOW WE GOT THERE</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I dropped full automation. I replaced numeric confidence too, because a percentage does not tell an agent what to do, and moved to High, Medium and Low with a next step.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">I dropped full automation. I replaced numeric confidence too, because a percentage does not tell an agent what to do, and moved to High, Medium and Low with a next step. <a class="st-go" href="#s3">03 · What I tried</a></span>
               </div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
                 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
-                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">This is a pilot with no measured outcomes. The AI never approves or denies a dispute, and the audit log keeps both the suggestion and the final value.</span>
+                <span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">This is a pilot with no measured outcomes. The AI never approves or denies a dispute, and the audit log keeps both the suggestion and the final value. <a class="st-go" href="#s7">07 · Where AI stops</a></span>
               </div>
             </div>
             <p data-reveal="2" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; color: #6A7282; margin: 0; max-width: 72ch;">Role: Sole UX designer on Fiserv Disputes Workspace. Scope: end-to-end design of the Disputes GPT pilot. Built with: AI/ML engineers, product managers, business analysts, engineers, and internal SMEs.</p>
@@ -198,8 +199,9 @@
 
       <section id="s1" data-frame="s1" data-screen-label="AI Intake / 01 · From manual to checked" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 01 · From manual to checked</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="From manual to checked" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">From typing from memory to checking a suggestion</h2>
+          <div class="st-take"><p>Agents picked the dispute type from memory and typed each detail. In the pilot they describe the dispute, the AI pre-fills 6 to 10 fields, and they check each one.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 28px; max-width: 70ch;">Every dispute starts with intake. An agent listens to a cardholder and decides what kind of dispute it is. Agents carried roughly 30 to 50 active cases under FCBA and Reg E deadlines, so intake happened fast, with a customer waiting.</p>
           <div data-reveal="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
             <div style="border: 1px solid #FECDCA; border-radius: 12px; background: #FFFBFA; padding: 24px 28px;">
@@ -226,8 +228,9 @@
 
       <section id="s2" data-frame="s2" data-screen-label="AI Intake / 02 · The evidence" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 02 · The evidence</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="The evidence" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where the evidence came from</h2>
+          <div class="st-take"><p>This rests on interviews and walkthroughs with stakeholders and SMEs. It is not a study of agents using it, and I did not train the model.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">For much of this work I could not reach agents directly. I learned from product managers, operations leaders, compliance partners, and internal SMEs, through interviews and walkthroughs. I checked what I heard against requirements reviews and QA feedback.</p>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 0px; max-width: 70ch;">So the reasoning behind this pilot comes from stakeholders and SMEs, not from a study of agents using it. I did not have access to the formal evaluation rubric, and I did not train or tune the model. This page shows the design and the signals it can produce. It does not report model performance.</p>
         </div>
@@ -235,8 +238,9 @@
 
       <section id="s3" data-frame="s3" data-screen-label="AI Intake / 03 · What I tried" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · What I tried</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="What I tried" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">What I tried before it worked</h2>
+          <div class="st-take"><p>I dropped full automation, and I dropped the percentage. What stayed is High, Medium or Low, each with a next step.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;"><strong>Automate intake outright.</strong> The model would classify the dispute and fill the fields. I dropped it. An agent cannot defend a value they cannot inspect, and the regulator holds the agent responsible, not the model.</p>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;"><strong>Show a confidence percentage.</strong> An early version of the pilot showed numbers. Stakeholders told me a percentage did not tell an agent what to do next.</p>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 0px; max-width: 70ch;"><strong>What I settled on.</strong> Each field shows High, Medium, or Low, paired with a next step. High means review and accept. Medium means verify before continuing. Low means manual review is recommended. This was a decision about how to communicate uncertainty. I have no evidence about how well the model was calibrated.</p>
@@ -245,8 +249,9 @@
 
       <section id="s4" data-frame="s4" data-screen-label="AI Intake / 04 · Confidence" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · Confidence</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Confidence" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Confidence that tells the agent what to do</h2>
+          <div class="st-take"><p>Every field carries its own label, and the label says what to do: accept, verify or review by hand.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">A label only helps if the agent knows what to do with it. So each chip sits beside the field it describes, with the next step written next to it.</p>
           <!-- RECREATED SCREEN 1: AI intake form with per-field confidence chips -->
           <div data-reveal="1" style="border-top: 1px solid #ECEDF1; padding-top: 36px;">
@@ -397,9 +402,10 @@
       </style>
       <section id="s4-5" data-frame="s4-5" data-screen-label="AI Intake / Try It" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">▸ 04.5 · Try it yourself</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Try it yourself" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 999px; padding: 4px 12px; margin-bottom: 16px;">▶ INTERACTIVE · DRIVE IT YOURSELF</div>
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Try the AI intake yourself</h2>
+          <div class="st-take"><p>Play the agent for 90 seconds. Accept what the AI got right, check what it is unsure of, and catch the one thing it got wrong.</p><button type="button" class="st-more" aria-expanded="false" data-label="Open the prototype">Open the prototype</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 72ch;">This is a simulated rebuild of the pilot screen in the DWS design system. It runs in your browser and uses no real data. The AI has already read the cardholder's complaint and pre-filled six fields, each tagged with how sure it is. Press start and do the agent's job yourself. Nothing is submitted for you.</p>
 
           <!-- mobile fallback -->
@@ -782,8 +788,9 @@
 
       <section id="s5" data-frame="s5" data-screen-label="AI Intake / 05 · Where the agent overrules" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 05 · Where the agent overrules</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Where the agent overrules" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where a person overrules the model</h2>
+          <div class="st-take"><p>An agent can accept, correct or override. An override needs a reason, and the log keeps the AI's suggestion next to the final value.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">The agent can accept a suggestion, correct it, or override it. An override needs a documented reason, and the final value is logged next to what the AI suggested. The agent stays accountable for what gets submitted.</p>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">Because the pilot was new, there was no earlier baseline. I designed the log to serve compliance first and to show the team where the model gets corrected. The signals it can produce are acceptance rate, override rate by confidence level, and the fields overridden most often. These are signals the design supports, not results I measured.</p>
           <!-- RECREATED SCREEN 2: audit-log table -->
@@ -857,8 +864,9 @@
 
       <section id="s6" data-frame="s6" data-screen-label="AI Intake / 06 · Constraints" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 06 · Constraints</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Constraints</h2>
+        <div data-fg-sel="Constraints" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Regulated work, limited access and no baseline</h2>
+          <div class="st-take"><p>The work is regulated, my access to agents was limited, and there was no baseline. The audit log records what the team needs to study it later.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <div data-reveal="1" style="border: 1px solid #E2E4E9; border-radius: 12px; overflow-x: auto; margin: 0 0 16px;">
             <table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; min-width: 560px;">
               <thead><tr style="background: #FAFBFC;"><th style="padding: 12px 16px; border-bottom: 1px solid #E2E4E9; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; font-weight: 500; width: 34%;">CONSTRAINT</th><th style="padding: 12px 16px; border-bottom: 1px solid #E2E4E9; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; font-weight: 500;">WHAT WE DID</th></tr></thead>
@@ -876,15 +884,16 @@
 
       <section id="s7" data-frame="s7" data-screen-label="AI Intake / Where AI Stops" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 07 · Where AI Stops</span></div>
-        <div style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
+        <div data-fg-sel="Where AI stops" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Where AI helps, and where it stops</h2>
+          <div class="st-take"><p>AI reads a description and pre-fills the intake fields. After that, a person decides or a rule a person wrote runs.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 16px; max-width: 70ch;">AI helps at one moment: reading a plain-language description and pre-filling the intake fields. It stops there. Everything after that is a person making a decision or a rule a person wrote.</p>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The Virtual Analyst, the Match Index, and the advanced search in the workspace use no AI. Administrators define the rules, and the system runs them. I cover those in <a href="/dispute-workspace" style="color: #155DFC; font-weight: 700; text-decoration: none;">Disputes Workspace</a>, and the shared components in the <a href="/design-system" style="color: #155DFC; font-weight: 700; text-decoration: none;">design system</a> case study.</p>
           <div data-reveal="2" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 24px;">
             <p style="font-size: 19px; line-height: 1.55; font-weight: 600; color: #101828; margin: 0;">The next thing I would want is real usage. Until agents work with this for a while, I can show how the design should behave, and I can't tell you how well it does.</p>
           </div>
         </div>
-        <div data-footer="case" data-next="/360-control" data-next-title="360 Control: rebuilding an issuer console from the IA up"></div>
+        <div data-footer="case" data-next="/360-control" data-next-title="I rebuilt a card admin console around four roles and delivered Phase 1 early"></div>
       </section>
 
 
@@ -909,6 +918,8 @@ class Component extends DCLogic {
   };
 
   componentDidMount() {
+    window.__aboutReady = true;
+    window.dispatchEvent(new Event("about:ready")); // assets/about.js: frame selection, comments. assets/story.js: chapters, short version
     this.initPage();
   }
 
