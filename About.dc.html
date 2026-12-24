@@ -69,6 +69,7 @@
     }
     [data-nav] { transition: transform 140ms ease; }
     [data-nav]:active { transform: scale(0.97); }
+    #canvas { overflow-x: clip; } /* a sticker's drawing area is wider than the sticker */
     .mc-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; margin-bottom: 48px; }
     .mc { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; border: 1px solid #E2E4E9; border-radius: 14px; }
     .mc-stage { position: relative; min-height: 460px; overflow: hidden; border-radius: 13px 0 0 13px; background: radial-gradient(circle at 50% 42%, #2C313C, #15171C 72%); }
