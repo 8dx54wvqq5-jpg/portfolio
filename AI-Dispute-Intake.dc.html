@@ -33,6 +33,7 @@
 <script defer src="/assets/studies.js"></script>
 <script defer src="/assets/leftnav.js"></script>
 <script defer src="/assets/about.js"></script>
+<script defer src="/assets/disputes-gpt.js"></script>
 <script defer src="/assets/story.js"></script>
 <script defer src="/assets/connect.js"></script>
 <script defer src="/assets/footer.js"></script>
@@ -159,7 +160,7 @@
               </div>
             </div>
             <p data-reveal="2" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; color: #6A7282; margin: 0; max-width: 72ch;">Role: Sole UX designer on Fiserv Disputes Workspace. Scope: end-to-end design of the Disputes GPT pilot. Built with: AI/ML engineers, product managers, business analysts, engineers, and internal SMEs.</p>
-            <div data-reveal="2"><a href="#s4-5" data-track="AI Intake · prototype CTA · cover" class="cta-btn" style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; background: #155DFC; color: #FFFFFF; font-size: 15px; font-weight: 800; padding: 13px 20px; border-radius: 10px; text-decoration: none; box-shadow: 0 8px 20px -8px rgba(21,93,252,0.55);"><span aria-hidden="true">▶</span> Try the interactive prototype <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; opacity: 0.85;">90 sec · you play the agent</span></a></div>
+            <div data-reveal="2"><a href="#s4-5" data-track="AI Intake · prototype CTA · cover" class="cta-btn" style="display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; background: #155DFC; color: #FFFFFF; font-size: 15px; font-weight: 800; padding: 13px 20px; border-radius: 10px; text-decoration: none; box-shadow: 0 8px 20px -8px rgba(21,93,252,0.55);"><span aria-hidden="true">▶</span> Try Disputes GPT <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; opacity: 0.85;">prototype · start with a wrong charge</span></a></div>
           </div>
           <div data-reveal="2" style="padding: 8px 64px 0;">
           <div data-reveal="1" style="border: 1px solid #E2E4E9; border-radius: 12px; overflow-x: auto; margin: 0 0 16px;">
@@ -355,423 +356,18 @@
       </section>
 
       <!-- 04.5 · TRY IT YOURSELF (interactive prototype) -->
-      <style>
-        @keyframes ptRowIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-        @keyframes ptPulse { 0% { box-shadow: 0 0 0 0 rgba(26,86,219,0.35); } 70% { box-shadow: 0 0 0 10px rgba(26,86,219,0); } 100% { box-shadow: 0 0 0 0 rgba(26,86,219,0); } }
-        #s4-5 { scroll-margin-top: 64px; }
-        #s4-5 .pt-mobile { display: none; }
-        @media (max-width: 880px) {
-          #s4-5 .pt-desktop { display: none; }
-          #s4-5 .pt-mobile { display: block; }
-        }
-        @keyframes ptSwapIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
-        @keyframes ptCheckPop { 0% { opacity: 0; transform: scale(0.5); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-        /* press feedback: site vocabulary, skipped on buttons that are still locked */
-        #s4-5 .pt-desktop button, #s4-5 .pt-opt { transition: transform 140ms cubic-bezier(0.16,1,0.3,1), background-color 200ms ease, border-color 200ms ease; }
-        #s4-5 .pt-desktop button:not([style*="not-allowed"]):active, #s4-5 .pt-opt:active { transform: scale(0.97); }
-        #s4-5 .pt-field { transition: border-color 200ms ease; }
-        #s4-5 .pt-opt > div:first-child { transition: border-color 150ms ease, background-color 150ms ease; }
-        #s4-5 .pt-status { animation: ptSwapIn 180ms cubic-bezier(0.16,1,0.3,1); }
-        /* completion: the one rare moment, a check pop plus a short stagger */
-        #s4-5 .pt-check { animation: ptCheckPop 420ms cubic-bezier(0.34,1.56,0.64,1) both; }
-        #s4-5 .pt-done > * { animation: ptRowIn 260ms cubic-bezier(0.16,1,0.3,1) both; }
-        #s4-5 .pt-done > :nth-child(2) { animation-delay: 60ms; }
-        #s4-5 .pt-done > :nth-child(3) { animation-delay: 120ms; }
-        #s4-5 .pt-done > :nth-child(4) { animation-delay: 180ms; }
-        @media (prefers-reduced-motion: reduce) {
-          /* keep the fades that explain state, drop the movement */
-          @keyframes ptRowIn { from { opacity: 0; } to { opacity: 1; } }
-          @keyframes ptSwapIn { from { opacity: 0; } to { opacity: 1; } }
-          @keyframes ptCheckPop { from { opacity: 0; } to { opacity: 1; } }
-          #s4-5 [style*="ptPulse"] { animation: none !important; }
-          #s4-5 .pt-desktop button, #s4-5 .pt-opt { transition: transform 50ms linear, background-color 200ms ease, border-color 200ms ease; }
-          #s4-5 .pt-desktop button:not([style*="not-allowed"]):active, #s4-5 .pt-opt:active { transform: scale(0.99); }
-        }
-        /* The frame inherits the case-study column, far narrower than the 1400px
-           design canvas. Shed workspace chrome as the container shrinks. */
-        #s4-5 .pt-desktop { container-type: inline-size; }
-        @container (max-width: 1150px) {
-          #s4-5 .pt-rail { display: none !important; }
-          #s4-5 .pt-audit { width: 260px !important; }
-          #s4-5 .pt-flabel { width: 140px !important; }
-          #s4-5 .pt-search { display: none !important; }
-        }
-        @container (max-width: 640px) {
-          #s4-5 .pt-audit { display: none !important; }
-        }
-      </style>
+      <style>#s4-5 { scroll-margin-top: 64px; }</style>
       <section id="s4-5" data-frame="s4-5" data-screen-label="AI Intake / Try It" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC;">▸ 04.5 · Try it yourself</span></div>
         <div data-fg-sel="Try it yourself" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <div data-reveal="0" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC; background: #EFF6FF; border: 1px solid #D6E4FF; border-radius: 999px; padding: 4px 12px; margin-bottom: 16px;">▶ INTERACTIVE · DRIVE IT YOURSELF</div>
-          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Try the AI intake yourself</h2>
-          <div class="st-take"><p>Play the agent for 90 seconds. Accept what the AI got right, check what it is unsure of, and catch the one thing it got wrong.</p><button type="button" class="st-more" aria-expanded="false" data-label="Open the prototype">Open the prototype</button></div>
-          <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 72ch;">This is a simulated rebuild of the pilot screen in the DWS design system. It runs in your browser and uses no real data. The AI has already read the cardholder's complaint and pre-filled six fields, each tagged with how sure it is. Press start and do the agent's job yourself. Nothing is submitted for you.</p>
+          <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Try Disputes GPT yourself</h2>
+          <div class="st-take"><p>Pick a wrong charge you have had yourself. Call the bank about it, then switch seats and be the agent who works with Disputes GPT.</p><button type="button" class="st-more" aria-expanded="false" data-label="Open the prototype">Open the prototype</button></div>
+          <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 72ch;">Disputes GPT reads what a customer said and fills in the dispute form. Pick a wrong charge you may have had yourself. You start as the customer, then switch seats and check the AI's work as the bank agent. It is a scripted rebuild that runs in your browser and uses no real data.</p>
 
-          <!-- mobile fallback -->
-          <div class="pt-mobile" data-reveal="1">
-            <div style="border: 1px solid #E2E4E9; border-radius: 12px; background: #F7F8FA; padding: 24px 20px;">
-              <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 21px; color: #101828; line-height: 1.2; margin-bottom: 10px;">For the next minute, you're the bank agent.</div>
-              <p style="font-size: 14px; line-height: 1.65; color: #4A5565; margin: 0 0 16px;">A guided 90-second walkthrough of the AI intake: accept what the AI got right, check what it is unsure of, and catch the one thing it got wrong. Every decision you make writes itself into a live audit log.</p>
-              <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
-                <div style="border: 1px solid #E5E7EB; border-radius: 6px; background: #fff; padding: 9px 12px;"><span style="font-size: 13px; font-weight: 700; color: #1A56DB;">AI classifies</span> <span style="font-size: 12px; color: #6B7280;">pre-fills the fields</span></div>
-                <div style="border: 1px solid #E5E7EB; border-radius: 6px; background: #fff; padding: 9px 12px;"><span style="font-size: 13px; font-weight: 700; color: #1A56DB;">You confirm</span> <span style="font-size: 12px; color: #6B7280;">every single field</span></div>
-                <div style="border: 1px solid #E5E7EB; border-radius: 6px; background: #fff; padding: 9px 12px;"><span style="font-size: 13px; font-weight: 700; color: #1A56DB;">All auditable</span> <span style="font-size: 12px; color: #6B7280;">watch the log fill up</span></div>
-              </div>
-              <div style="display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 999px; padding: 6px 12px;">⤢ Open this page on a laptop to drive it</div>
-            </div>
-          </div>
-
-          <!-- desktop prototype -->
-          <div class="pt-desktop" data-reveal="1">
-            <div style="position: relative; width: 100%; height: 880px; background: #fff; border: 1px solid #D5D8DE; border-radius: 10px; box-shadow: 0 24px 60px rgba(21,23,28,0.14); overflow: hidden; display: flex; flex-direction: column;">
-
-              <!-- top bar -->
-              <div style="height: 56px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 14px; padding: 0 20px; flex-shrink: 0; background: #fff;">
-                <div style="width: 30px; height: 30px; background: #1A56DB; border-radius: 6px; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;">D</div>
-                <div style="font-size: 15px; font-weight: 700; color: #111928;">Disputes Workspace</div>
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; background: #FEF3C7; color: #92400E; padding: 3px 8px; border-radius: 4px;">PORTFOLIO DEMO</div>
-                <div style="margin-left: auto; display: flex; align-items: center; gap: 14px;">
-                  <div class="pt-search" style="width: 220px; height: 32px; border: 1px solid #E5E7EB; border-radius: 4px; background: #F9FAFB; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #9CA3AF; font-size: 13px;">⌕ Search cases, accounts…</div>
-                  <div style="display: flex; align-items: center; gap: 8px;">
-                    <div style="width: 30px; height: 30px; border-radius: 50%; background: #DCE6FE; color: #1A56DB; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;">AR</div>
-                    <div>
-                      <div style="font-size: 12px; font-weight: 700; color: #111928; line-height: 1.2;">A. Rivera</div>
-                      <div style="font-size: 10px; color: #6B7280; line-height: 1.2;">Dispute Agent · you</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- body -->
-              <div style="flex: 1; display: flex; min-height: 0;">
-
-                <!-- left rail -->
-                <div class="pt-rail" style="width: 180px; flex-shrink: 0; border-right: 1px solid #E5E7EB; background: #F9FAFB; padding: 14px 10px; display: flex; flex-direction: column; gap: 2px;">
-                  <div style="font-size: 10px; letter-spacing: 1.5px; color: #9CA3AF; font-weight: 700; padding: 4px 10px 8px;">WORKSPACE</div>
-                  <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; background: #EBF2FF; color: #1A56DB; font-size: 13px; font-weight: 700;"><span>▤</span> Cases</div>
-                  <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; color: #4B5563; font-size: 13px; font-weight: 600;"><span>☰</span> Work Queues</div>
-                  <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; color: #4B5563; font-size: 13px; font-weight: 600;"><span>▥</span> Reports</div>
-                  <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; color: #4B5563; font-size: 13px; font-weight: 600;"><span>⚙</span> Admin</div>
-                  <div style="margin-top: auto; background: #fff; border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 12px;">
-                    <div style="font-size: 10px; letter-spacing: 1px; color: #9CA3AF; font-weight: 700; margin-bottom: 6px;">YOUR QUEUE</div>
-                    <div style="font-size: 13px; color: #111928; font-weight: 700;">34 open cases</div>
-                    <div style="font-size: 11px; color: #C81E1E; margin-top: 2px;">3 near Reg E deadline</div>
-                  </div>
-                </div>
-
-                <!-- main column -->
-                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; background: #F9FAFB;">
-
-                  <!-- breadcrumb bar -->
-                  <div style="height: 46px; flex-shrink: 0; border-bottom: 1px solid #E5E7EB; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 24px;">
-                    <div style="font-size: 13px; color: #6B7280;">Cases / New dispute / <span style="color: #111928; font-weight: 700;">Intake</span></div>
-                    <div style="display: flex; align-items: center; gap: 6px; background: #EBF2FF; border: 1px solid #C3D4F8; color: #1A56DB; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;">✦ AI-assisted</div>
-                    <div style="display: flex; align-items: center; gap: 6px; background: #FEF3F2; border: 1px solid #FECDCA; color: #C81E1E; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;">⏱ REG E · 9 DAYS LEFT</div>
-                    <div style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9CA3AF;">case draft · DIS-8842-013</div>
-                  </div>
-
-                  <!-- guide bar: in flow so it never covers the fields it points at -->
-                  <sc-if value="{{ started }}" hint-placeholder-val="{{ false }}">
-                    <div style="flex-shrink: 0; background: #fff; border-bottom: 2px solid #C3D4F8; padding: 12px 24px; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                      <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
-                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #1A56DB; font-weight: 700; white-space: nowrap;">✦ GUIDE · STEP {{ guideStep }} OF 6</div>
-                        <div style="font-size: 14px; font-weight: 700; color: #111928;">{{ guideTitle }}</div>
-                      </div>
-                      <div style="font-size: 13px; color: #4B5563; line-height: 1.5; margin-top: 3px;">{{ guideBody }}</div>
-                      <sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
-                        <div style="margin-top: 8px; background: #F8F5FF; border: 1px solid #E2D6FE; border-radius: 4px; padding: 7px 12px;">
-                          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #7E3AF2; font-weight: 700;">WHY I DESIGNED IT THIS WAY&nbsp;&nbsp;</span><span style="font-size: 12px; color: #4B5563; line-height: 1.5;">{{ guideNote }}</span>
-                        </div>
-                      </sc-if>
-                    </div>
-                  </sc-if>
-
-                  <!-- scrollable content -->
-                  <div style="flex: 1; overflow-y: auto; padding: 20px 24px 130px; min-height: 0;">
-
-                    <!-- NOT CONFIRMED: the intake form -->
-                    <sc-if value="{{ notConfirmed }}" hint-placeholder-val="{{ true }}">
-
-                      <!-- cardholder description -->
-                      <div style="background: #fff; border: 1px solid #E5E7EB; border-radius: 6px; padding: 16px 18px; margin-bottom: 14px;">
-                        <div style="font-size: 10px; letter-spacing: 1.5px; color: #9CA3AF; font-weight: 700; margin-bottom: 8px;">CARDHOLDER'S DESCRIPTION · RECEIVED VIA CALL CENTER</div>
-                        <div style="font-size: 16px; color: #111928; line-height: 1.5;">“I was charged <b>$47.50 twice</b> for the same <b>Uber</b> ride on <b>March 3rd</b>. I only took one trip.”</div>
-                        <div style="margin-top: 12px; background: #EBF2FF; border: 1px solid #C3D4F8; border-radius: 4px; padding: 10px 12px; display: flex; align-items: center; gap: 10px;">
-                          <div style="font-size: 15px; color: #1A56DB;">✦</div>
-                          <div style="font-size: 13px; color: #1E429F;">The AI read these words and pre-filled the 6 fields below. Each one is rated by how sure the AI is. <b>The rating tells you what to do next.</b></div>
-                        </div>
-                      </div>
-
-                      <!-- legend -->
-                      <div style="display: flex; gap: 10px; margin-bottom: 14px;">
-                        <div style="flex: 1; background: #fff; border: 1px solid #E5E7EB; border-left: 3px solid #0E9F6E; border-radius: 4px; padding: 8px 12px;">
-                          <span style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 2px 8px; border-radius: 3px;">HIGH</span>
-                          <span style="font-size: 12px; color: #4B5563; margin-left: 8px;">the AI is sure → review &amp; accept</span>
-                        </div>
-                        <div style="flex: 1; background: #fff; border: 1px solid #E5E7EB; border-left: 3px solid #C27803; border-radius: 4px; padding: 8px 12px;">
-                          <span style="font-size: 11px; font-weight: 700; color: #92400E; background: #FEF3C7; padding: 2px 8px; border-radius: 3px;">MEDIUM</span>
-                          <span style="font-size: 12px; color: #4B5563; margin-left: 8px;">a maybe → check the evidence first</span>
-                        </div>
-                        <div style="flex: 1; background: #fff; border: 1px solid #E5E7EB; border-left: 3px solid #C81E1E; border-radius: 4px; padding: 8px 12px;">
-                          <span style="font-size: 11px; font-weight: 700; color: #9B1C1C; background: #FDE8E8; padding: 2px 8px; border-radius: 3px;">LOW</span>
-                          <span style="font-size: 12px; color: #4B5563; margin-left: 8px;">a guess → a person decides</span>
-                        </div>
-                      </div>
-
-                      <!-- banner -->
-                      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-                        <div style="font-size: 13px; font-weight: 700; color: #111928;">✦ AI pre-filled 6 fields</div>
-                        <div style="font-size: 12px; color: #6B7280;">{{ decidedCount }} of 5 decided by you</div>
-                        <button onClick="{{ acceptAll }}" style="margin-left: auto; height: 28px; padding: 0 12px; border-radius: 4px; border: 1px solid #C3D4F8; background: #fff; color: #1A56DB; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Accept all</button>
-                      </div>
-                      <sc-if value="{{ acceptAllNote }}" hint-placeholder-val="{{ false }}">
-                        <div style="background: #FFFBEB; border: 1px solid #FACA15; border-radius: 4px; padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: #723B13; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                          <b><b>Tempting, right?</b> That urge is called <b>automation bias</b>, so “Accept all” only works on the green fields. You still have to look at the amber and red ones.
-                        </div>
-                      </sc-if>
-
-                      <!-- FIELD: dispute type -->
-                      <div class="pt-field" style="background: #fff; border: 1px solid {{ typeBorder }}; border-radius: 6px; padding: 14px 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 16px;">
-                        <div class="pt-flabel" style="width: 200px; flex-shrink: 0;">
-                          <div style="font-size: 10px; letter-spacing: 1px; color: #9CA3AF; font-weight: 700;">DISPUTE TYPE</div>
-                          <div style="font-size: 15px; font-weight: 700; color: #111928; margin-top: 3px;">Duplicate charge</div>
-                        </div>
-                        <div style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 3px 10px; border-radius: 3px; flex-shrink: 0;">HIGH</div>
-                        <div style="font-size: 12px; color: #6B7280; flex: 1;">Matches the cardholder's own words: “charged twice”. → Review and accept.</div>
-                        <sc-if value="{{ typePending }}" hint-placeholder-val="{{ true }}">
-                          <button onClick="{{ acceptType }}" style="height: 36px; padding: 8px 16px; min-width: 80px; border-radius: 4px; border: none; background: #1A56DB; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Accept</button>
-                        </sc-if>
-                        <sc-if value="{{ typeDone }}" hint-placeholder-val="{{ false }}">
-                          <div class="pt-status" style="font-size: 13px; font-weight: 700; color: #0E9F6E;">Accepted ✓</div>
-                        </sc-if>
-                      </div>
-
-                      <!-- FIELD: amount -->
-                      <div class="pt-field" style="background: #fff; border: 1px solid {{ amountBorder }}; border-radius: 6px; padding: 14px 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 16px;">
-                        <div class="pt-flabel" style="width: 200px; flex-shrink: 0;">
-                          <div style="font-size: 10px; letter-spacing: 1px; color: #9CA3AF; font-weight: 700;">DISPUTED AMOUNT</div>
-                          <div style="font-size: 15px; font-weight: 700; color: #111928; margin-top: 3px;">$47.50</div>
-                        </div>
-                        <div style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 3px 10px; border-radius: 3px; flex-shrink: 0;">HIGH</div>
-                        <div style="font-size: 12px; color: #6B7280; flex: 1;">The exact amount stated on the call. → Review and accept.</div>
-                        <sc-if value="{{ amountPending }}" hint-placeholder-val="{{ true }}">
-                          <button onClick="{{ acceptAmount }}" style="height: 36px; padding: 8px 16px; min-width: 80px; border-radius: 4px; border: none; background: #1A56DB; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Accept</button>
-                        </sc-if>
-                        <sc-if value="{{ amountDone }}" hint-placeholder-val="{{ false }}">
-                          <div class="pt-status" style="font-size: 13px; font-weight: 700; color: #0E9F6E;">Accepted ✓</div>
-                        </sc-if>
-                      </div>
-
-                      <!-- FIELD: date -->
-                      <div class="pt-field" style="background: #fff; border: 1px solid {{ dateBorder }}; border-radius: 6px; padding: 14px 18px; margin-bottom: 8px; display: flex; align-items: center; gap: 16px;">
-                        <div class="pt-flabel" style="width: 200px; flex-shrink: 0;">
-                          <div style="font-size: 10px; letter-spacing: 1px; color: #9CA3AF; font-weight: 700;">TRANSACTION DATE</div>
-                          <div style="font-size: 15px; font-weight: 700; color: #111928; margin-top: 3px;">Mar 3, 2026</div>
-                        </div>
-                        <div style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 3px 10px; border-radius: 3px; flex-shrink: 0;">HIGH</div>
-                        <div style="font-size: 12px; color: #6B7280; flex: 1;">Stated directly: “on March 3rd”. → Review and accept.</div>
-                        <sc-if value="{{ datePending }}" hint-placeholder-val="{{ true }}">
-                          <button onClick="{{ acceptDate }}" style="height: 36px; padding: 8px 16px; min-width: 80px; border-radius: 4px; border: none; background: #1A56DB; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Accept</button>
-                        </sc-if>
-                        <sc-if value="{{ dateDone }}" hint-placeholder-val="{{ false }}">
-                          <div class="pt-status" style="font-size: 13px; font-weight: 700; color: #0E9F6E;">Accepted ✓</div>
-                        </sc-if>
-                      </div>
-
-                      <!-- FIELD: merchant (MEDIUM) -->
-                      <div class="pt-field" style="background: #fff; border: 1px solid {{ merchantBorder }}; border-radius: 6px; margin-bottom: 8px;">
-                        <div style="padding: 14px 18px; display: flex; align-items: center; gap: 16px;">
-                          <div class="pt-flabel" style="width: 200px; flex-shrink: 0;">
-                            <div style="font-size: 10px; letter-spacing: 1px; color: #9CA3AF; font-weight: 700;">MERCHANT</div>
-                            <div style="font-size: 15px; font-weight: 700; color: #111928; margin-top: 3px;">Uber Technologies</div>
-                          </div>
-                          <div style="font-size: 11px; font-weight: 700; color: #92400E; background: #FEF3C7; padding: 3px 10px; border-radius: 3px; flex-shrink: 0;">MEDIUM</div>
-                          <div style="font-size: 12px; color: #6B7280; flex: 1;">The AI is only partly sure. → Verify before continuing.</div>
-                          <sc-if value="{{ merchantPending }}" hint-placeholder-val="{{ true }}">
-                            <button onClick="{{ toggleEvidence }}" style="height: 36px; padding: 8px 16px; border-radius: 4px; border: 1px solid #C3D4F8; background: #EBF2FF; color: #1A56DB; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Why MEDIUM?</button>
-                            <sc-if value="{{ evidenceOpen }}" hint-placeholder-val="{{ false }}">
-                              <button onClick="{{ verifyMerchant }}" style="height: 36px; padding: 8px 16px; min-width: 80px; border-radius: 4px; border: none; background: #1A56DB; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Verify</button>
-                            </sc-if>
-                          </sc-if>
-                          <sc-if value="{{ merchantDone }}" hint-placeholder-val="{{ false }}">
-                            <div class="pt-status" style="font-size: 13px; font-weight: 700; color: #0E9F6E;">Verified ✓</div>
-                          </sc-if>
-                        </div>
-                        <sc-if value="{{ showEvidence }}" hint-placeholder-val="{{ false }}">
-                          <div style="border-top: 1px solid #E5E7EB; background: #EBF2FF; padding: 12px 18px; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                            <div style="font-size: 10px; letter-spacing: 1.5px; color: #1E429F; font-weight: 700; margin-bottom: 6px;">✦ THE AI'S EVIDENCE. READ THIS BEFORE THE SCORE</div>
-                            <div style="font-size: 13px; color: #1E429F; line-height: 1.55;">The card statement reads <span style="font-family: 'JetBrains Mono', monospace; background: #fff; border: 1px solid #C3D4F8; border-radius: 3px; padding: 1px 6px; font-size: 12px;">UBER *TRIP HELP.UBER.CO</span>, a messy “descriptor”, not a clean name. It maps to Uber, but it is not an exact match to a known biller. If you agree it's Uber, verify it. <span style="color: #6B7280;">raw score · 0.64 (kept last, on purpose)</span></div>
-                          </div>
-                        </sc-if>
-                      </div>
-
-                      <!-- FIELD: sub-reason (LOW) -->
-                      <div class="pt-field" style="background: #fff; border: 1px solid {{ subBorder }}; border-radius: 6px; margin-bottom: 8px;">
-                        <div style="padding: 14px 18px; display: flex; align-items: center; gap: 16px;">
-                          <div class="pt-flabel" style="width: 200px; flex-shrink: 0;">
-                            <div style="font-size: 10px; letter-spacing: 1px; color: #9CA3AF; font-weight: 700;">SUB-REASON CODE</div>
-                            <div style="font-size: 15px; font-weight: 700; color: {{ subValueColor }}; margin-top: 3px;">{{ subValue }}</div>
-                          </div>
-                          <div style="font-size: 11px; font-weight: 700; color: #9B1C1C; background: #FDE8E8; padding: 3px 10px; border-radius: 3px; flex-shrink: 0;">LOW</div>
-                          <div style="font-size: 12px; color: #6B7280; flex: 1;">This code decides which card-network rules the case follows. The AI is guessing between two. → Manual review.</div>
-                          <sc-if value="{{ subPending }}" hint-placeholder-val="{{ true }}">
-                            <button onClick="{{ toggleSub }}" style="height: 36px; padding: 8px 16px; min-width: 80px; border-radius: 4px; border: 1px solid #F8B4B4; background: #FDF2F2; color: #9B1C1C; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">Override</button>
-                          </sc-if>
-                          <sc-if value="{{ subDone }}" hint-placeholder-val="{{ false }}">
-                            <div class="pt-status" style="font-size: 13px; font-weight: 700; color: #0E9F6E;">Overridden ✓</div>
-                          </sc-if>
-                        </div>
-                        <sc-if value="{{ subOpen }}" hint-placeholder-val="{{ false }}">
-                          <div style="border-top: 1px solid #E5E7EB; background: #F9FAFB; padding: 14px 18px; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                            <div style="font-size: 10px; letter-spacing: 1.5px; color: #6B7280; font-weight: 700; margin-bottom: 10px;">YOUR CALL. WHICH CODE FITS “CHARGED TWICE FOR ONE RIDE”?</div>
-                            <div style="display: flex; flex-direction: column; gap: 8px;">
-                              <div class="pt-opt" onClick="{{ choose104 }}" style="display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid {{ b104 }}; border-radius: 4px; padding: 10px 14px; cursor: pointer;">
-                                <div style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid {{ r104 }}; background: {{ f104 }}; box-sizing: border-box;"></div>
-                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #111928; width: 60px;">10.4</div>
-                                <div style="font-size: 13px; color: #4B5563;">Fraud, card-absent environment <span style="color: #9CA3AF;">· the AI's guess (raw 0.38)</span></div>
-                              </div>
-                              <div class="pt-opt" onClick="{{ choose1261 }}" style="display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid {{ b1261 }}; border-radius: 4px; padding: 10px 14px; cursor: pointer;">
-                                <div style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid {{ r1261 }}; background: {{ f1261 }}; box-sizing: border-box;"></div>
-                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #111928; width: 60px;">12.6.1</div>
-                                <div style="font-size: 13px; color: #4B5563;">Duplicate processing, same charge billed twice</div>
-                              </div>
-                              <div class="pt-opt" onClick="{{ choose131 }}" style="display: flex; align-items: center; gap: 12px; background: #fff; border: 1.5px solid {{ b131 }}; border-radius: 4px; padding: 10px 14px; cursor: pointer;">
-                                <div style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid {{ r131 }}; background: {{ f131 }}; box-sizing: border-box;"></div>
-                                <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #111928; width: 60px;">13.1</div>
-                                <div style="font-size: 13px; color: #4B5563;">Merchandise / services not received</div>
-                              </div>
-                            </div>
-                            <sc-if value="{{ subHint }}" hint-placeholder-val="{{ false }}">
-                              <div style="margin-top: 10px; background: #FDF2F2; border: 1px solid #F8B4B4; border-radius: 4px; padding: 8px 12px; font-size: 13px; color: #9B1C1C; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">Re-read the cardholder: “charged <b>twice</b> for <b>one</b> ride.” One real charge, billed twice. That is <b>duplicate processing</b>.</div>
-                            </sc-if>
-                            <div style="margin-top: 12px; display: flex; align-items: center; gap: 10px;">
-                              <button onClick="{{ saveSub }}" style="flex-shrink: 0; white-space: nowrap; height: 36px; padding: 8px 16px; border-radius: 4px; border: none; background: {{ saveSubBg }}; color: #fff; font-size: 14px; font-weight: 600; cursor: {{ saveSubCursor }}; font-family: inherit;">Save correction</button>
-                              <div style="font-size: 12px; color: #6B7280;">your correction is logged with a reason, so the team can see it</div>
-                            </div>
-                          </div>
-                        </sc-if>
-                      </div>
-                    </sc-if>
-
-                    <!-- CONFIRMED: the read-back -->
-                    <sc-if value="{{ confirmed }}" hint-placeholder-val="{{ false }}">
-                      <div class="pt-done">
-                        <div style="background: #DEF7EC; border: 1px solid #84E1BC; border-radius: 6px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
-                          <div class="pt-check" style="width: 36px; height: 36px; border-radius: 50%; background: #0E9F6E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px;">✓</div>
-                          <div>
-                            <div style="font-size: 15px; font-weight: 700; color: #03543F;">Intake confirmed. Case DIS-8842-013 created</div>
-                            <div style="font-size: 13px; color: #046C4E;">Routed to the duplicate-processing queue with the correct code. The Reg E clock starts with clean data.</div>
-                          </div>
-                        </div>
-
-                        <div style="background: #fff; border: 1px solid #E5E7EB; border-radius: 6px; padding: 18px 20px; margin-bottom: 14px;">
-                          <div style="font-size: 10px; letter-spacing: 1.5px; color: #9CA3AF; font-weight: 700; margin-bottom: 12px;">YOUR SESSION, READ BACK</div>
-                          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #111928;">
-                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #03543F; background: #DEF7EC; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;"><strong>3 HIGH</strong> accepted as they were.</div>
-                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #92400E; background: #FEF3C7; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;">1 MEDIUM</span> verified, but only after you opened the evidence and agreed.</div>
-                            <div style="display: flex; gap: 10px; align-items: baseline;"><span style="font-size: 11px; font-weight: 700; color: #9B1C1C; background: #FDE8E8; padding: 2px 8px; border-radius: 3px; flex-shrink: 0;">1 LOW</span> overridden, 10.4 → 12.6.1. This is the one the team most needs to see.</div>
-                          </div>
-                        </div>
-
-                        <div style="background: #15171C; border-radius: 6px; padding: 18px 20px; margin-bottom: 14px;">
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #9FB6F9; margin-bottom: 10px;">★ WHY THE LOG MATTERS</div>
-                          <div style="font-size: 14px; color: #E5E7EB; line-height: 1.6;">A <b style="color: #fff;">compliance reviewer</b> can read the log you just wrote and see who decided what, when, and why. The <b style="color: #fff;">product team</b> can read the same log another way. If many agents make your 10.4 → 12.6.1 correction, the team knows which field to look at first.</span></div>
-                        </div>
-
-                        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-                          <button onClick="{{ replay }}" style="height: 36px; padding: 8px 16px; border-radius: 4px; border: 1px solid #C3D4F8; background: #fff; color: #1A56DB; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;">↻ Replay the walkthrough</button>
-                          <a href="#s6" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #155DFC; text-decoration: none;">See the real audit log ↓</a>
-                        </div>
-                      </div>
-                    </sc-if>
-                  </div>
-
-                  <!-- footer confirm bar -->
-                  <sc-if value="{{ notConfirmed }}" hint-placeholder-val="{{ true }}">
-                    <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #E5E7EB; padding: 12px 24px; display: flex; align-items: center; gap: 14px;">
-                      <div style="display: flex; gap: 5px;">
-                        <div style="width: 24px; height: 6px; border-radius: 3px; background: {{ dot1 }};"></div>
-                        <div style="width: 24px; height: 6px; border-radius: 3px; background: {{ dot2 }};"></div>
-                        <div style="width: 24px; height: 6px; border-radius: 3px; background: {{ dot3 }};"></div>
-                        <div style="width: 24px; height: 6px; border-radius: 3px; background: {{ dot4 }};"></div>
-                        <div style="width: 24px; height: 6px; border-radius: 3px; background: {{ dot5 }};"></div>
-                      </div>
-                      <div style="font-size: 13px; color: #6B7280;">{{ footerHint }}</div>
-                      <button onClick="{{ confirmIntake }}" style="flex-shrink: 0; white-space: nowrap; margin-left: auto; height: 36px; padding: 8px 20px; border-radius: 4px; border: none; background: {{ confirmBg }}; color: #fff; font-size: 14px; font-weight: 600; cursor: {{ confirmCursor }}; font-family: inherit; animation: {{ confirmAnim }};">Confirm intake</button>
-                    </div>
-                  </sc-if>
-
-                  <!-- intro overlay -->
-                  <sc-if value="{{ notStarted }}" hint-placeholder-val="{{ false }}">
-                    <div style="position: absolute; inset: 0; background: rgba(249,250,251,0.92); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; z-index: 40;">
-                      <div style="width: 560px; max-width: 92%; background: #fff; border: 1px solid #D5D8DE; border-radius: 10px; box-shadow: 0 24px 60px rgba(21,23,28,0.18); padding: 28px 30px;">
-                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #1A56DB; font-weight: 700; margin-bottom: 10px;">▶ DRIVE IT YOURSELF · ~90 SECONDS</div>
-                        <div style="font-family: 'Fraunces', serif; font-weight: 900; font-size: 28px; color: #111928; line-height: 1.15; margin-bottom: 12px;">For the next minute, you're the bank agent.</div>
-                        <div style="font-size: 14px; color: #4B5563; line-height: 1.65; margin-bottom: 10px;"><b style="color: #111928;">New to disputes?</b> When you spot a charge on your card that's wrong (billed twice, never received, fraud) you call your bank. That call is a <b style="color: #111928;">dispute</b>. The person answering has a customer on the line, 30 to 50 other open cases, and federal deadlines ticking.</div>
-                        <div style="font-size: 14px; color: #4B5563; line-height: 1.65; margin-bottom: 18px;">A cardholder just said: <i>“charged twice for one Uber ride.”</i> The AI already read their words and filled the form, <b style="color: #111928;">but it decides nothing.</b> Your job: accept what it got right, check what it's unsure of, and catch the one thing it got wrong.</div>
-                        <div style="display: flex; gap: 8px; margin-bottom: 20px;">
-                          <div style="flex: 1; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 10px; text-align: center;"><div style="font-size: 13px; font-weight: 700; color: #1A56DB;">AI classifies</div><div style="font-size: 11px; color: #6B7280;">pre-fills the fields</div></div>
-                          <div style="flex: 1; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 10px; text-align: center;"><div style="font-size: 13px; font-weight: 700; color: #1A56DB;">You confirm</div><div style="font-size: 11px; color: #6B7280;">every single field</div></div>
-                          <div style="flex: 1; border: 1px solid #E5E7EB; border-radius: 4px; padding: 8px 10px; text-align: center;"><div style="font-size: 13px; font-weight: 700; color: #1A56DB;">All auditable</div><div style="font-size: 11px; color: #6B7280;">watch the log fill up</div></div>
-                        </div>
-                        <button onClick="{{ start }}" style="width: 100%; height: 44px; border-radius: 4px; border: none; background: #1A56DB; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;">▶ Start the walkthrough</button>
-                        <div style="text-align: center; margin-top: 10px;"><button onClick="{{ skip }}" style="border: none; background: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280; cursor: pointer; text-decoration: underline;">In a hurry? Skip to the summary</button></div>
-                      </div>
-                    </div>
-                  </sc-if>
-                </div>
-
-                <!-- AUDIT LOG PANEL -->
-                <div class="pt-audit" style="width: 300px; flex-shrink: 0; background: #15171C; display: flex; flex-direction: column; min-height: 0;">
-                  <div style="padding: 16px 18px; border-bottom: 1px solid #2A2E38;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                      <div style="width: 7px; height: 7px; border-radius: 50%; background: #7CE3A1;"></div>
-                      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #fff; font-weight: 700;">AUDIT LOG · LIVE</div>
-                      <div style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8F99;">{{ logCount }} / 5</div>
-                    </div>
-                    <div style="font-size: 11px; color: #8A8F99; margin-top: 5px;">every decision is recorded the moment you make it</div>
-                  </div>
-                  <div style="flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;">
-                    <sc-if value="{{ logEmpty }}" hint-placeholder-val="{{ true }}">
-                      <div style="border: 1px dashed #3A3F4B; border-radius: 6px; padding: 18px 14px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280; line-height: 1.8;">your decisions appear here<br>one row per field</div>
-                    </sc-if>
-                    <sc-for list="{{ log }}" as="row" hint-placeholder-count="0">
-                      <div style="background: #1D2027; border: 1px solid #2A2E38; border-left: 3px solid {{ row.accent }}; border-radius: 5px; padding: 10px 12px; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #fff;">{{ row.field }}</div>
-                          <div style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280;">{{ row.time }}</div>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap;">
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B9BDC6;">AI: {{ row.ai }}</div>
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: {{ row.confColor }}; border: 1px solid {{ row.confColor }}; border-radius: 3px; padding: 1px 5px;">{{ row.conf }}</div>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 6px; margin-top: 4px;">
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: {{ row.accent }};">{{ row.action }}</div>
-                          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E5E7EB;">→ {{ row.final }}</div>
-                        </div>
-                        <sc-if value="{{ row.reason }}" hint-placeholder-val="{{ false }}">
-                          <div style="margin-top: 5px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8F99;">reason: {{ row.reason }}</div>
-                        </sc-if>
-                      </div>
-                    </sc-for>
-                    <sc-if value="{{ showOverrideInsight }}" hint-placeholder-val="{{ false }}">
-                      <div style="background: #1E2A45; border: 1px solid #2F4A85; border-radius: 5px; padding: 12px; animation: ptRowIn 0.22s cubic-bezier(0.16,1,0.3,1);">
-                        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1.5px; color: #9FB6F9; font-weight: 700; margin-bottom: 6px;">✦ SIGNAL DETECTED</div>
-                        <div style="font-size: 12px; color: #C9D6F5; line-height: 1.6;">One agent correcting 10.4 → 12.6.1 could be a one-off. If the same correction keeps showing up, the team has a good reason to check how this field gets filled.</div>
-                      </div>
-                    </sc-if>
-                  </div>
-                  <div style="padding: 12px 18px; border-top: 1px solid #2A2E38; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7280; line-height: 1.7;">FCBA · REG E COMPLIANT TRAIL<br>suggestion → confidence → human action → final value → time</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- below-frame caption -->
-            <div style="display: flex; gap: 14px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8F99;">
-              <div>↑ recreated in the DWS design system: semantic color, per-field confidence, explicit human boundary</div>
-              <div style="margin-left: auto;">simulated screen · no real data</div>
-            </div>
+          <div data-reveal="1">
+            <div data-disputes-gpt></div>
+            <p style="font-size: 13.5px; line-height: 1.6; color: #5B6577; margin: 14px 0 0;">I wrote the three stories and the question to the customer for this demo. High, Medium and Low, the agent's decision on every field, and the log come from the pilot.</p>
           </div>
           <!-- Coming soon: live version on Jev (personal project, parked until prototype usage is known) -->
           <div data-reveal="2" style="margin-top: 20px; border: 1px dashed #C7D2E0; border-radius: 12px; background: #FBFCFE; padding: 28px 32px;">
@@ -780,7 +376,7 @@
               <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6A7282;">PERSONAL PROJECT</span>
             </div>
             <h3 style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: #101828; margin: 0 0 8px;">Try it in your own words</h3>
-            <p style="font-size: 15px; line-height: 1.65; color: #4A5565; margin: 0;">The walkthrough above runs on a scripted case. I&rsquo;m building a version where you type your own dispute and a live model fills in the fields. It uses Jev, TypeSafe AI&rsquo;s decision model, which returns a typed answer with a confidence score instead of generated text. Those scores map onto the same High, Medium, and Low labels you just used.</p>
+            <p style="font-size: 15px; line-height: 1.65; color: #4A5565; margin: 0;">The demo above runs on scripted stories. I&rsquo;m building a version where you type your own dispute and a live model fills in the fields. It uses Jev, TypeSafe AI&rsquo;s decision model, which returns a typed answer with a confidence score instead of generated text. Those scores map onto the same High, Medium, and Low labels you just used.</p>
             <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin: 12px 0 0;">a side project, separate from my Fiserv work</p>
           </div>
         </div>
@@ -805,7 +401,7 @@
             <div style="border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px -16px rgba(16,24,40,0.22); background: #FFFFFF;">
               <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #FAFBFC; border-bottom: 1px solid #ECEDF1;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">Reports / Audit log / Case 8842-013</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">6 fields · 1 override</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">4 of 6 fields shown · 1 override</span>
               </div>
               <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px;">
@@ -840,8 +436,8 @@
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; font-weight: 700; color: #364153;">Merchant</td>
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #101828;">Uber Technologies</td>
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5;"><span style="background: #FFFAEB; color: #B54708; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 999px;">MEDIUM</span></td>
-                      <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #B54708; font-weight: 700;">Corrected</td>
-                      <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #101828;">Uber Trip</td>
+                      <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #B54708; font-weight: 700;">Verified</td>
+                      <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #101828;">Uber Technologies</td>
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; font-family: 'JetBrains Mono', monospace; color: #6A7282; font-size: 11px;">14:02:31</td>
                     </tr>
                     <tr style="background: #FFFCFC;">
@@ -904,19 +500,6 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = {
-    ptStarted: false,
-    ptFields: { type: "pending", amount: "pending", date: "pending", merchant: "pending", sub: "pending" },
-    ptEvidenceOpen: false,
-    ptSubOpen: false,
-    ptSubChoice: null,
-    ptSubHint: false,
-    ptConfirmed: false,
-    ptLog: [],
-    ptClock: 14 * 3600 + 2 * 60 + 5,
-    ptAcceptAllNote: false
-  };
-
   componentDidMount() {
     window.__aboutReady = true;
     window.dispatchEvent(new Event("about:ready")); // assets/about.js: frame selection, comments. assets/story.js: chapters, short version
@@ -1115,157 +698,6 @@ class Component extends DCLogic {
     this._applyNarrow = applyNarrow;
     window.addEventListener("resize", applyNarrow);
     applyNarrow();
-  }
-
-  // ---- interactive "Try it" prototype (section 04.5): state + bindings ----
-  ptAddLog(entry) {
-    this.setState((st) => {
-      const ptClock = st.ptClock + 6 + Math.floor(Math.random() * 12);
-      return { ptClock, ptLog: [...st.ptLog, { ...entry, time: this.ptFmtTime(ptClock) }] };
-    });
-  }
-
-  ptFmtTime(s) {
-    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-    return h + ":" + String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
-  }
-
-  ptAccept(key, field, ai) {
-    if (this.state.ptFields[key] !== "pending") return;
-    this.setState((st) => ({ ptFields: { ...st.ptFields, [key]: "done" }, ptAcceptAllNote: false }));
-    this.ptAddLog({ field, ai, conf: "HIGH", confColor: "#7CE3A1", accent: "#7CE3A1", action: "ACCEPTED", final: ai, reason: "" });
-  }
-
-  renderVals() {
-    const st = this.state;
-    const f = st.ptFields;
-    const decided = Object.values(f).filter((v) => v === "done").length;
-    const all = decided === 5;
-    const highsLeft = ["type", "amount", "date"].filter((k) => f[k] === "pending").length;
-
-    let g = { n: 1, title: "", body: "", note: "" };
-    if (st.ptConfirmed) {
-      g = { n: 6, title: "You're done. Here's what you left behind", body: "Your override (10.4 to 12.6.1) is now a data point. It's in the log with your reason. Read the summary, then replay if you like.", note: "Compliance needed a record of each decision anyway. I designed that record so the product team could use it to spot fields the AI keeps getting wrong." };
-    } else if (all) {
-      g = { n: 6, title: "Nothing happened without you", body: "Six fields, six human decisions, all logged on the right. Now press Confirm intake. This is the only moment anything is actually committed.", note: "The AI never submits. The agent is the one accountable under FCBA and Reg E, so the agent presses the button." };
-    } else if (st.ptSubOpen) {
-      g = { n: 5, title: "Pick the right code", body: "The cardholder said “charged twice for one ride.” One real charge, billed twice. That is duplicate processing, code 12.6.1. Select it and save your correction.", note: "Overrides require a choice plus a logged reason. The extra step is deliberate, because a correction without a reason is hard to learn from." };
-    } else if (highsLeft === 0 && f.merchant === "done" && f.sub === "pending") {
-      g = { n: 4, title: "The red one: the AI guessed wrong", body: "LOW means the AI is guessing between codes, and this code decides which card-network rules the case follows. Press Override and fix it yourself.", note: "The model can suggest a code, but it can't submit one. A person has to pick." };
-    } else if (highsLeft === 0 && f.merchant === "pending" && st.ptEvidenceOpen) {
-      g = { n: 3, title: "Judge the evidence yourself", body: "The statement descriptor is messy, but it maps to Uber. If you agree, press Verify. Now the call is yours, and the log says so.", note: "The evidence comes first and the raw score last, so the agent reads the reason before seeing a number." };
-    } else if (highsLeft === 0 && f.merchant === "pending") {
-      g = { n: 2, title: "This one's a maybe", body: "MEDIUM means the AI is only partly sure. Don't take its word for it. Press “Why MEDIUM?” and look at the evidence it found.", note: "V1 showed “64% confident”. Stakeholders pointed out that a number didn't tell the agent what to do, so I replaced it with a label and a next step: verify before continuing." };
-    } else {
-      g = { n: 1, title: "Start with the green fields", body: "HIGH means the AI found this exact information in the cardholder's own words. The label already tells you what to do: review and accept. Accept the three green fields.", note: "Early versions showed raw percentages like “91%”. They looked precise, but a percentage doesn't tell you what to do. So each label comes with a next step." };
-    }
-
-    const border = (k) => (f[k] === "done" ? "#84E1BC" : "#E5E7EB");
-    const dot = (k) => (f[k] === "done" ? "#0E9F6E" : "#D5D8DE");
-    const choice = st.ptSubChoice;
-    const radio = (c) => (choice === c ? "#1A56DB" : "#D1D5DB");
-    const fill = (c) => (choice === c ? "#1A56DB" : "#fff");
-    const bord = (c) => (choice === c ? "#1A56DB" : "#E5E7EB");
-
-    return {
-      started: st.ptStarted,
-      notStarted: !st.ptStarted,
-      confirmed: st.ptConfirmed,
-      notConfirmed: !st.ptConfirmed,
-      decidedCount: decided,
-      acceptAllNote: st.ptAcceptAllNote,
-      showNote: !!g.note,
-
-      typePending: f.type === "pending", typeDone: f.type === "done", typeBorder: border("type"),
-      amountPending: f.amount === "pending", amountDone: f.amount === "done", amountBorder: border("amount"),
-      datePending: f.date === "pending", dateDone: f.date === "done", dateBorder: border("date"),
-      merchantPending: f.merchant === "pending", merchantDone: f.merchant === "done", merchantBorder: border("merchant"),
-      evidenceOpen: st.ptEvidenceOpen,
-      showEvidence: st.ptEvidenceOpen && f.merchant === "pending",
-      subPending: f.sub === "pending", subDone: f.sub === "done", subBorder: border("sub"),
-      subOpen: st.ptSubOpen && f.sub === "pending",
-      subValue: f.sub === "done" ? "12.6.1 · Duplicate processing" : "10.4 (ambiguous)",
-      subValueColor: f.sub === "done" ? "#111928" : "#9B1C1C",
-      subHint: st.ptSubHint,
-      b104: bord("10.4"), r104: radio("10.4"), f104: fill("10.4"),
-      b1261: bord("12.6.1"), r1261: radio("12.6.1"), f1261: fill("12.6.1"),
-      b131: bord("13.1"), r131: radio("13.1"), f131: fill("13.1"),
-      saveSubBg: choice ? "#1A56DB" : "#9CA3AF",
-      saveSubCursor: choice ? "pointer" : "not-allowed",
-
-      dot1: dot("type"), dot2: dot("amount"), dot3: dot("date"), dot4: dot("merchant"), dot5: dot("sub"),
-      footerHint: all ? "All 6 fields decided by you. Nothing was committed automatically." : "Review each field. Nothing is submitted until you confirm.",
-      confirmBg: all ? "#0E9F6E" : "#9CA3AF",
-      confirmCursor: all ? "pointer" : "not-allowed",
-      confirmAnim: all ? "ptPulse 1.6s ease infinite" : "none",
-
-      log: st.ptLog,
-      logCount: st.ptLog.length,
-      logEmpty: st.ptLog.length === 0,
-      showOverrideInsight: f.sub === "done",
-
-      guideStep: g.n, guideTitle: g.title, guideBody: g.body, guideNote: g.note,
-
-      start: () => {
-        this.setState({ ptStarted: true });
-        window.va && window.va("event", { name: "AI Intake · prototype started" });
-      },
-      skip: () => {
-        this.setState({
-          ptStarted: true, ptConfirmed: true,
-          ptFields: { type: "done", amount: "done", date: "done", merchant: "done", sub: "done" },
-          ptLog: [
-            { field: "Dispute type", ai: "Duplicate charge", conf: "HIGH", confColor: "#7CE3A1", accent: "#7CE3A1", action: "ACCEPTED", final: "Duplicate charge", reason: "", time: "14:02:14" },
-            { field: "Amount", ai: "$47.50", conf: "HIGH", confColor: "#7CE3A1", accent: "#7CE3A1", action: "ACCEPTED", final: "$47.50", reason: "", time: "14:02:22" },
-            { field: "Txn date", ai: "Mar 3, 2026", conf: "HIGH", confColor: "#7CE3A1", accent: "#7CE3A1", action: "ACCEPTED", final: "Mar 3, 2026", reason: "", time: "14:02:29" },
-            { field: "Merchant", ai: "Uber Technologies", conf: "MED", confColor: "#FACA15", accent: "#FACA15", action: "VERIFIED", final: "Uber Technologies", reason: "descriptor mapped to known biller", time: "14:02:47" },
-            { field: "Sub-reason", ai: "10.4", conf: "LOW", confColor: "#F98080", accent: "#F98080", action: "OVERRIDDEN", final: "12.6.1", reason: "one charge billed twice = duplicate processing", time: "14:03:05" }
-          ]
-        });
-        window.va && window.va("event", { name: "AI Intake · prototype skipped to summary" });
-      },
-      acceptType: () => this.ptAccept("type", "Dispute type", "Duplicate charge"),
-      acceptAmount: () => this.ptAccept("amount", "Amount", "$47.50"),
-      acceptDate: () => this.ptAccept("date", "Txn date", "Mar 3, 2026"),
-      acceptAll: () => {
-        this.setState({ ptAcceptAllNote: true });
-        ["type", "amount", "date"].forEach((k) => {
-          if (this.state.ptFields[k] === "pending") {
-            const map = { type: ["Dispute type", "Duplicate charge"], amount: ["Amount", "$47.50"], date: ["Txn date", "Mar 3, 2026"] };
-            this.setState((s) => ({ ptFields: { ...s.ptFields, [k]: "done" } }));
-            this.ptAddLog({ field: map[k][0], ai: map[k][1], conf: "HIGH", confColor: "#7CE3A1", accent: "#7CE3A1", action: "ACCEPTED", final: map[k][1], reason: "" });
-          }
-        });
-        this.setState({ ptAcceptAllNote: true });
-      },
-      toggleEvidence: () => this.setState((s) => ({ ptEvidenceOpen: !s.ptEvidenceOpen })),
-      verifyMerchant: () => {
-        if (this.state.ptFields.merchant !== "pending") return;
-        this.setState((s) => ({ ptFields: { ...s.ptFields, merchant: "done" } }));
-        this.ptAddLog({ field: "Merchant", ai: "Uber Technologies", conf: "MED", confColor: "#FACA15", accent: "#FACA15", action: "VERIFIED", final: "Uber Technologies", reason: "descriptor mapped to known biller" });
-      },
-      toggleSub: () => this.setState((s) => ({ ptSubOpen: !s.ptSubOpen })),
-      choose104: () => this.setState({ ptSubChoice: "10.4", ptSubHint: false }),
-      choose1261: () => this.setState({ ptSubChoice: "12.6.1", ptSubHint: false }),
-      choose131: () => this.setState({ ptSubChoice: "13.1", ptSubHint: false }),
-      saveSub: () => {
-        const c = this.state.ptSubChoice;
-        if (!c) return;
-        if (c !== "12.6.1") { this.setState({ ptSubHint: true }); return; }
-        this.setState((s) => ({ ptFields: { ...s.ptFields, sub: "done" }, ptSubOpen: false }));
-        this.ptAddLog({ field: "Sub-reason", ai: "10.4", conf: "LOW", confColor: "#F98080", accent: "#F98080", action: "OVERRIDDEN", final: "12.6.1", reason: "one charge billed twice = duplicate processing" });
-      },
-      confirmIntake: () => {
-        if (!all || this.state.ptConfirmed) return;
-        this.setState({ ptConfirmed: true });
-        window.va && window.va("event", { name: "AI Intake · prototype completed" });
-      },
-      replay: () => this.setState({
-        ptStarted: true, ptConfirmed: false, ptEvidenceOpen: false, ptSubOpen: false, ptSubChoice: null, ptSubHint: false, ptAcceptAllNote: false,
-        ptFields: { type: "pending", amount: "pending", date: "pending", merchant: "pending", sub: "pending" },
-        ptLog: [], ptClock: 14 * 3600 + 2 * 60 + 5
-      })
-    };
   }
 
   // ---- interactive Trust Loop explainer ----

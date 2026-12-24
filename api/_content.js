@@ -49,6 +49,7 @@ exports.projects = [
     path: '/ai-dispute-intake', name: 'AI-Assisted Dispute Intake', thumb: 'ai-intake-thumb-hero.webp', line: 'Fiserv · LLM pilot',
     facts: `Disputes GPT, a pilot inside Disputes Workspace. It reads a dispute in plain language and pre-fills 6 to 10 fields with High, Medium or Low confidence. Agents confirm, edit or override each one, and an audit log keeps both values.
 - Always call it a pilot. It has no measured results, and corrections do not train the model.
+- The case study has a scripted demo to try. You pick a wrong charge (billed twice, never arrived, or cancelled but still charged), call the bank as the customer, then check the AI's work as the agent. No live model runs in it, and I wrote the stories and the question to the customer for the demo.
 - I replaced numeric confidence with labels because a percentage does not tell an agent what to do next.`,
     starters: ['Why does a confidence label beat a raw number?', 'What does the audit log keep, and who reads it?', 'Where can the agent overrule the AI?'],
   },
