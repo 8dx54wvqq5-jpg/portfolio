@@ -36,13 +36,16 @@
       <path d="M212 203 190 222 222 252 250 284ZM292 203 314 222 282 252 254 284Z" fill="#E893A5"/>
     </g>
     <g class="head">
+      <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="116"><stop stop-color="#241D1D"/><stop offset=".45" stop-color="#241D1D" stop-opacity=".7"/><stop offset="1" stop-color="#241D1D" stop-opacity=".06"/></linearGradient>
+      <linearGradient id="beard" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="146"><stop stop-color="#241D1D" stop-opacity=".25"/><stop offset="1" stop-color="#241D1D"/></linearGradient>
       <g class="prop loop back"><ellipse cx="252" cy="70" rx="90" ry="22" fill="none" stroke="#155DFC" stroke-width="10"/></g>
       <ellipse cx="193" cy="124" rx="13" ry="18" fill="${SKIN}"/><ellipse cx="311" cy="124" rx="13" ry="18" fill="${SKIN}"/>
       <path d="M190 122q5 1 6 9M314 122q-5 1-6 9" fill="none" stroke-width="3"/>
-      <path d="M197 96C194 152 202 198 252 203 302 198 310 152 307 96 306 52 198 52 197 96Z" fill="${SKIN}"/>
-      <path d="M197 110C195 156 203 201 252 206 301 201 309 156 307 110 306 138 304 160 291 171 283 154 266 149 252 153 238 149 221 154 213 171 200 160 198 138 197 110Z" fill="#241D1D"/>
-      <path d="M195 112C186 72 194 46 214 40 216 24 238 18 250 24 264 12 288 18 294 32 314 38 318 74 309 112L302 86C300 74 292 70 280 72 262 78 238 66 218 74 206 78 203 92 201 106Z" fill="#241D1D"/>
-      <path d="M220 48Q232 36 246 42M256 36Q274 30 284 44" fill="none" stroke="#5A4A47" stroke-width="4"/>
+      <path d="M197 96C194 152 202 198 252 203 302 198 310 152 307 96 306 44 198 44 197 96Z" fill="${SKIN}"/>
+      <path d="M197 110C195 156 203 201 252 206 301 201 309 156 307 110 306 138 304 160 291 171 283 154 266 149 252 153 238 149 221 154 213 171 200 160 198 138 197 110Z" fill="url(#beard)"/>
+      <path d="M197 118C194 104 193 90 194 80 191 71 196 64 200 59 201 50 209 44 216 43 221 35 233 33 241 35 250 28 265 30 271 35 281 33 290 39 292 45 301 48 306 57 305 64 311 71 311 82 310 90 310 102 309 110 307 118L297 114C298 102 297 92 293 84 288 70 272 61 251 61 232 61 217 70 211 84 207 94 207 104 207 114Z" fill="url(#fade)" stroke="none"/>
+      <path d="M197 118C194 104 193 90 194 80 191 71 196 64 200 59 201 50 209 44 216 43 221 35 233 33 241 35 250 28 265 30 271 35 281 33 290 39 292 45 301 48 306 57 305 64 311 71 311 82 310 90 310 102 309 110 307 118" fill="none"/>
+      <path d="M206 72Q210 58 224 52M221 59Q229 47 246 45M242 53Q253 43 269 45M264 54Q276 50 285 56M285 63Q294 66 299 76" fill="none" stroke="#5A4A47" stroke-width="3.5"/>
       <g class="face">
         <g class="eyes"><ellipse cx="229" cy="116" rx="14" ry="13" fill="#fff" stroke-width="3.5"/><ellipse cx="275" cy="116" rx="14" ry="13" fill="#fff" stroke-width="3.5"/>
           <g class="pupils" stroke="none"><circle cx="229" cy="116" r="8" fill="#3B2417"/><circle cx="275" cy="116" r="8" fill="#3B2417"/><circle cx="232" cy="113" r="2.8" fill="#fff"/><circle cx="278" cy="113" r="2.8" fill="#fff"/></g><path class="lids" d="M215 109Q229 95 243 109ZM261 109Q275 95 289 109Z" fill="${SKIN}" stroke-width="3.5"/></g>
