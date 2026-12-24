@@ -55,6 +55,14 @@
     '#toolbar-center{display:none!important}',                         // homepage "Drafts / … Portfolio" title
     '#toolbar-center+div>div:nth-child(2){display:none!important}',    // homepage "N here now"
     '}',
+    // Small controls keep their look on phones but answer to a tap in a 44px area around them.
+    // Add a selector here for any new control shorter or narrower than 44px. Links inside sentences are fine as they are.
+    '@media (max-width:880px),(pointer:coarse){',
+    ':is([data-tip="Home"],[data-toolfit],.logo,:has(> #panel-left) > :first-child a[href="/work"],a[href="/privacy"],.st-seg button,[data-stage],a[data-reveal][href="/dispute-workspace"],a[data-track$="prototype CTA · video"],a[data-motion-pill],#canvas a[style*="999px"]:is([href="/ecocash"],[href="/gea"],[href="/studytable"])){position:relative}',
+    ':is([data-tip="Home"],[data-toolfit],.logo,:has(> #panel-left) > :first-child a[href="/work"],a[href="/privacy"],.st-seg button,[data-stage],a[data-reveal][href="/dispute-workspace"],a[data-track$="prototype CTA · video"],a[data-motion-pill],#canvas a[style*="999px"]:is([href="/ecocash"],[href="/gea"],[href="/studytable"]),[data-sound-toggle])::before{content:"";position:absolute;top:50%;left:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}',
+    '#canvas a[style*="999px"]::before{height:calc(100% + 8px)!important}', // rows of pills 8px apart: 44px would overlap
+    '#fg-conf{height:44px}',
+    '}',
     // Touch devices fire :hover on tap → hover tooltips stick and leak off the
     // edge ("Reset view" under the logo). Useless on touch; suppress them.
     '@media (hover:none){[data-tip]::after,.presence-av::after{display:none!important}}'
