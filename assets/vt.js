@@ -12,7 +12,8 @@
   s.id = 'vt-css';
   s.textContent = [
     '@view-transition{navigation:auto}',
-    'body{margin:0}', // each page sets this too, but only once support.js has drawn it, which nudged everything 8px
+    'body{margin:0;display:flow-root}', // set before support.js draws the page, so the page does not move; flow-root keeps #canvas's top margin inside
+    'html.vt-font body{visibility:hidden}',
     '@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}',
     // Names exist only while changing pages (vt-nav), so the lightbox, the Work
     // filters and the short version can run their own transitions. Each name must
@@ -69,15 +70,22 @@
   ] } }] });
   document.head.appendChild(rules);
 
-  // The site's fonts. They used to start loading only once support.js had drawn the
-  // page, so text changed shape and pushed the page down. Ask for them right away.
+  var root = document.documentElement;
+  // The site's fonts, asked for before the page is drawn. The page stays hidden until
+  // they arrive (0.6s at most), because text that changes font moves everything below it.
+  var fontsIn = false;
+  function showText() { fontsIn = true; root.classList.remove('vt-font'); }
+  root.classList.add('vt-font');
+  setTimeout(showText, 600);
   var fonts = document.createElement('link');
   fonts.rel = 'stylesheet';
   fonts.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;600;700&display=swap';
-  fonts.onload = function () { ['600 48px Fraunces', '400 16px Manrope', '400 12px "JetBrains Mono"'].forEach(function (f) { document.fonts.load(f).catch(function () {}); }); };
+  fonts.onload = function () {
+    Promise.all(['600 48px Fraunces', '400 16px Manrope', '400 12px "JetBrains Mono"'].map(function (f) { return document.fonts.load(f); })).then(showText, showText);
+  };
+  fonts.onerror = showText;
   document.head.appendChild(fonts);
 
-  var root = document.documentElement;
   function path(url) { return new URL(url, location.href).pathname.replace(/index\.html$/, ''); }
   function onScreen(el) { var r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; }
   // the visible card (a link around a -hero screenshot) that leads to a page
@@ -104,6 +112,7 @@
     root.classList.remove('vt-nav');
     var vt = e.viewTransition, trip = {};
     if (!vt) return;
+    root.classList.remove('vt-font'); // here the old page stays up instead, see ready()
     try { trip = JSON.parse(sessionStorage.getItem('vt')) || {}; } catch (err) {}
     if (trip.to !== path(location.href)) trip = {};
     root.classList.add('vt-nav', 'vt-in');
@@ -113,7 +122,7 @@
 
     // The page is drawn by support.js, sometimes after this point. Keep the old
     // page on screen until the new one has content, instead of fading to blank.
-    var ready = function () { return !document.querySelector('x-dc') && document.querySelector('#panel-left [data-leftnav] a'); }; // inside <x-dc> it is still a hidden template
+    var ready = function () { return fontsIn && !document.querySelector('x-dc') && document.querySelector('#panel-left [data-leftnav] a'); }; // inside <x-dc> it is still a hidden template
     vt.ready.then(function () {
       if (ready()) return;
       var held = document.getAnimations().filter(function (a) { return a.effect && /^::view-transition/.test(a.effect.pseudoElement || ''); });
