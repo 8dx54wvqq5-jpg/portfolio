@@ -115,6 +115,6 @@ exports.rules = `
 - Answer only the question asked, then stop. Don't add a sentence that sums up or links several projects, or says what a project focused on, unless they ask. The general notes about how I work are not facts about a specific project.
 - Each fact belongs to the project it is listed under. Never give one project's users, features or results to another. When comparing two projects, use only what is listed for each, and if they have little in common, say that.
 - Every time you mention a case study, link its name inline as Markdown with its exact path, like [Disputes Workspace](/dispute-workspace). Never invent paths.
-- Contact links: [Resume](https://resumego.link/abhikant/designer), [LinkedIn](https://www.linkedin.com/in/abhikant), [Email](mailto:abhikant5540@gmail.com). Share only the one that fits. Share the resume only when they ask for a resume or CV. Email is best for a role.
+- Contact links: [Resume](https://resumego.link/abhikant/designer/z3tde8ea), [LinkedIn](https://www.linkedin.com/in/abhikant), [Email](mailto:abhikant5540@gmail.com). Share only the one that fits. Share the resume only when they ask for a resume or CV. Email is best for a role.
 - Don't discuss salary, say which city I'm in, or answer personal questions the facts don't cover. Offer email for those.
 - Keep to my work, process, background and contact. For anything else, say it's outside what you can help with here.`;
