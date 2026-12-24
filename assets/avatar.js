@@ -16,7 +16,7 @@
   ];
   const LOOKS = {
     cap: 'Grad cap on. MS in HCI.', lens: 'Found an edge case.', loop: 'Human, still in the loop.', tangle: 'This is what the brief looked like.',
-    shades: 'I design in code too.', headset: 'Show me how you decided that.', blocks: 'Systems first. Hat second.', pencil: 'I write as well.',
+    shades: 'I design in code too.', headset: 'Show me how you decided that.', blocks: 'Systems first. Hat second.',
   };
   const POKES = ['Hey!', 'That tickles.', 'I bruise easily.', 'OK, back to work.'];
 
@@ -34,6 +34,7 @@
       <path d="M233 247Q252 256 271 247L252 284Z" fill="#fff" stroke-width="3"/>
       ${pearls}
       <path d="M212 203 190 222 222 252 250 284ZM292 203 314 222 282 252 254 284Z" fill="#E893A5"/>
+      <g class="patch" transform="rotate(-5 168 240)"></g>
     </g>
     <g class="head">
       <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="116"><stop stop-color="#241D1D"/><stop offset=".45" stop-color="#241D1D" stop-opacity=".7"/><stop offset="1" stop-color="#241D1D" stop-opacity=".06"/></linearGradient>
@@ -65,7 +66,6 @@
       <g class="prop shades"><path d="M205 100H299L294 126Q290 136 276 136 260 136 256 114H248Q244 136 228 136 214 136 210 126Z" fill="#12151C"/><path d="M218 110h14M218 119h9M268 110h9M268 119h16" stroke="#5CF08A" stroke-width="4"/></g>
       <g class="prop headset"><path d="M188 116C180 20 324 20 316 116" fill="none" stroke-width="13"/><path d="M188 116C180 20 324 20 316 116" fill="none" stroke="#fff" stroke-width="5"/><rect x="174" y="102" width="26" height="44" rx="11" fill="#FF7A1A"/><rect x="304" y="102" width="26" height="44" rx="11" fill="#FF7A1A"/><path d="M186 146Q190 182 222 184" fill="none"/><circle cx="224" cy="184" r="6" fill="#FF7A1A"/></g>
       <g class="prop blocks"><rect x="212" y="22" width="84" height="22" rx="5" fill="#fff" transform="rotate(-3 252 33)"/><rect x="216" y="4" width="78" height="22" rx="5" fill="#F4C33F" transform="rotate(4 252 15)"/><rect x="224" y="-13" width="60" height="20" rx="5" fill="#155DFC" transform="rotate(-4 252 -3)"/></g>
-      <g class="prop pencil"><path d="M300 108 352 66 360 76 308 118Z" fill="#F4C33F"/><path d="M300 108 292 124 308 118Z" fill="#F5D9B8"/><path d="M352 66 360 60 367 70 360 76Z" fill="#F08A9A"/></g>
     </g>
     <g class="hand rest left" fill="${SKIN}"><path d="M96 280V262a9 9 0 0 1 18 0 9 9 0 0 1 18 0 9 9 0 0 1 18 0V280Z"/><path d="M114 262v12M132 262v12" fill="none" stroke-width="3.5"/></g>
     <g class="hand rest right" fill="${SKIN}"><path d="M354 280V262a9 9 0 0 1 18 0 9 9 0 0 1 18 0 9 9 0 0 1 18 0V280Z"/><path d="M372 262v12M390 262v12" fill="none" stroke-width="3.5"/></g>
@@ -96,6 +96,7 @@
     .mood-oh .brows path, .mood-grin .brows path { transform: translateY(-7px); }
     .mood-hmm .bl { transform: translateY(4px) rotate(9deg); } .mood-hmm .br { transform: translateY(-7px); }
     ${Object.keys(LOOKS).map((k) => `.look-${k} .prop.${k}`).join(',')} { visibility: visible; animation: plop 380ms cubic-bezier(.34,1.56,.64,1); }
+    .patch image { animation: plop 380ms cubic-bezier(.34,1.56,.64,1); }
     @keyframes plop { from { transform: translateY(-46px) rotate(-7deg); } }
     .hand { transition: transform 320ms cubic-bezier(.34,1.4,.64,1); }
     .thumb, .palm { transform: translateY(150px); }
@@ -264,11 +265,20 @@
       this.looks.forEach((k) => c.toggle('look-' + k, k === look));
       this.mood('grin', 1600); this.bump(); this.speak(LOOKS[look]);
     }
+    // A company sticker goes on the shirt like a sponsor patch, and the bubble says the note from under it.
+    patch(brand) {
+      this.rest();
+      const img = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+      Object.entries({ href: brand.querySelector('img').src, x: 129, y: 211, width: 78, height: 58 }).forEach(([k, v]) => img.setAttribute(k, v));
+      this.shadowRoot.querySelector('.patch').replaceChildren(img);
+      this.mood('grin', 1600); this.bump(); this.speak(brand.querySelector('.pf-brand-fact').textContent);
+    }
     // Called by the canvas when a sticker is let go. True means it landed on me.
-    catch(look, x, y) {
-      const r = this.el.stage.getBoundingClientRect();
-      if (!LOOKS[look] || x < r.left || x > r.right || y < r.top || y > r.bottom) return false;
-      this.wear(look); return true;
+    catch(sticker, x, y) {
+      const r = this.getBoundingClientRect(), look = sticker.dataset.look, brand = sticker.closest('.pf-brand');
+      if (!(brand || LOOKS[look]) || x < r.left || x > r.right || y < r.top || y > r.bottom) return false;
+      if (brand) this.patch(brand); else this.wear(look);
+      return true;
     }
     deal() {
       const d = this.el.desk, c = CASES[this.i];
