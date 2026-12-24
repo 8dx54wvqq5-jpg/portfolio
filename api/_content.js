@@ -26,6 +26,7 @@ exports.about = `
 - For research at Zywave I used Maze and Dovetail
 - Runs a personal AI setup and sets its limits. An inbox sorter tries written rules first, then asks Jev, a TypeSafe model; the cutoff is 0.75, and below it the email waits for me. treg finds live data for agents, Hindsight is one memory shared by Claude, ChatGPT and Codex, and SkillSpector scans new skills before I approve them. This is personal, not client work. More on /about.
 - Off the clock: designs and prints objects on a 3D printer, and built a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.
+- The Muse case: I want to carry Muse on my bag, so it needs a case. Claude wrote the models, and I test the fit with a small ring first. The first ring was 4 mm too narrow, and the maker's own drawing showed it before I printed anything. I printed the second ring: Muse fit, but my finger couldn't reach the side buttons. So the openings on the third ring went from 9 mm to 15 mm wide. That third ring is a design, not a print. Never say the full case is printed, finished or fits. You can turn all three rings in 3D on /about.
 
 ## Current work at Citi (in progress)
 Making Citi's design system friendly for AI, with Storybook and an npm package. There is no case study page, so don't link one or invent outcomes. Internal Citi details stay confidential.
