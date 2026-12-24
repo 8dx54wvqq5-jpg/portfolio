@@ -8,12 +8,12 @@
 <text x="78" y="550" fill="#FFFFFF" font-family="Inter" font-weight="600" font-size="76" letter-spacing="-2">Nirbhavane</text>
 
 <rect x="742" y="30" width="428" height="272" rx="18" fill="#1D9E75"/>
-<text x="784" y="156" fill="#04241A" font-family="Inter" font-weight="600" font-size="38" letter-spacing="-1">Senior UX</text>
-<text x="784" y="202" fill="#04241A" font-family="Inter" font-weight="600" font-size="38" letter-spacing="-1">Designer</text>
+<text x="784" y="156" fill="#04241A" font-family="Inter" font-weight="600" font-size="38" letter-spacing="-1">Design</text>
+<text x="784" y="202" fill="#04241A" font-family="Inter" font-weight="600" font-size="38" letter-spacing="-1">Engineer</text>
 
 <rect x="742" y="328" width="428" height="272" rx="18" fill="#141416"/>
 <text x="784" y="392" fill="#6E7E78" font-family="JetBrains Mono" font-size="19" letter-spacing="3">FOCUS</text>
-<text x="784" y="450" fill="#E8E8E8" font-family="Inter" font-weight="500" font-size="29">Complex enterprise</text>
-<text x="784" y="490" fill="#E8E8E8" font-family="Inter" font-weight="500" font-size="29">SaaS, with AI that's</text>
-<text x="784" y="530" fill="#E8E8E8" font-family="Inter" font-weight="500" font-size="29">shipped and ready.</text>
+<text x="784" y="450" fill="#E8E8E8" font-family="Inter" font-weight="500" font-size="29">Enterprise tools and</text>
+<text x="784" y="490" fill="#E8E8E8" font-family="Inter" font-weight="500" font-size="29">AI interfaces, designed</text>
+<text x="784" y="530" fill="#E8E8E8" font-family="Inter" font-weight="500" font-size="29">and prototyped in code.</text>
 </svg>

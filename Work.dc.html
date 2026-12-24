@@ -10,12 +10,12 @@
     [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
-<meta name="description" content="Case studies by Abhikant Nirbhavane: bank disputes, card administration, insurance quoting, food safety, veterinary care, and school libraries.">
+<meta name="description" content="Case studies by Abhikant Nirbhavane, design engineer: card administration, AI intake, design systems, insurance quoting, food safety, veterinary care, and school libraries.">
 <link rel="canonical" href="https://abhikant.com/work">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abhikant.com/work">
 <meta property="og:title" content="Work · Abhikant Nirbhavane">
-<meta property="og:description" content="Case studies on bank disputes, card controls, insurance quotes, and grocery safety logs.">
+<meta property="og:description" content="Case studies on card controls, AI intake, design systems, insurance quotes, and grocery safety logs.">
 <meta property="og:image" content="https://abhikant.com/assets/og-work.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -124,7 +124,7 @@
       <div data-reveal="0" style="margin: 8px 8px 36px;">
         <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC; margin-bottom: 16px;">ALL CASE STUDIES</div>
         <h1 style="font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 14px;">Work</h1>
-        <p style="font-size: 16.5px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 60ch;">Bank disputes, card controls, insurance quotes, grocery safety logs. The people using these tools have rules to follow and someone waiting on them. If you only read one, make it Disputes Workspace.</p>
+        <p style="font-size: 16.5px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 60ch;">Card controls, insurance quotes, grocery safety logs, a school library app. Each one covers the problem, what I decided, what I made, and what I still don't know. If you'd rather click than read, <a href="/ai-dispute-intake#s4-5" style="color: #155DFC; font-weight: 700;">try the AI intake prototype</a>.</p>
       </div>
 
       <div id="wk-bar" data-reveal="0" class="wk-bar">
@@ -143,9 +143,93 @@
       </div>
 
       <div id="wk-list" class="wk-list">
+      <!-- 360 -->
+      <article class="wk" data-open="1" data-tags="banking touch">
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="c360" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 01 · 360-control · fiserv × desjardins</span></div>
+        <div class="wk-card" data-fg-sel="360 Control" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
+            <div class="wk-tx" style="padding: 40px; order: 1;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/360-control">360 Control</a></h2>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">The console banks use to run commercial card programs. I was designer and product owner, prototyped it with Claude Code, and left AI out of the product.</p>
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
+              </div>
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">phase 1</span><span style="color: #00825A;">April 2026</span></div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">prototypes</span><span style="color: #00825A;">VS Code + Claude Code</span></div>
+                <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">platform</span><span>desktop + mobile, FR/EN</span></div>
+              </div>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
+            </div>
+            <a class="wk-img" href="/360-control" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+              <img loading="lazy" data-zoom="1" src="assets/c360-thumb-hero.webp" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+          </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-desjardins.webp'); --w: 78px; --h: 88px; --r: -6deg;"><span class="pf-brand-fact" aria-hidden="true">Phase 1 shipped early</span><a class="pf-sticker" href="/360-control" draggable="false" aria-label="Desjardins sticker. Phase 1 shipped early. Opens 360 Control."><pf-vinyl data-edge="17 99"><img src="/assets/vinyl-desjardins.webp" width="78" height="88" alt=""></pf-vinyl></a></div></div>
+        </div>
+      </article>
+
+      <!-- AI-Assisted Dispute Intake (companion to DWS) -->
+      <article class="wk" data-open="1" data-tags="ai banking">
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ai-dispute-intake" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 02 · ai-dispute-intake · fiserv</span></div>
+        <div class="wk-card" data-fg-sel="AI-Assisted Dispute Intake" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
+            <a class="wk-img" href="/ai-dispute-intake" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+              <img data-zoom="1" src="assets/ai-intake-thumb-hero.webp" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+            <div class="wk-tx" style="padding: 40px;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/ai-dispute-intake">AI-Assisted Dispute Intake</a></h2>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">A pilot where AI fills in a bank's intake form, marks how sure it is, and leaves the decision with the agent. The prototype runs in your browser.</p>
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Agentic UX</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Human-in-the-loop</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI Trust</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
+              </div>
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">AI fields per case</span><span style="color: #364153;">6 to 10</span></div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">confidence</span><span style="color: #364153;">High / Med / Low</span></div>
+                <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">every decision</span><span style="color: #364153;">audited</span></div>
+              </div>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
+              <a href="/ai-dispute-intake#s4-5" data-track="Work · prototype CTA · card" class="cta-btn" style="text-decoration: none; position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; margin-left: 16px; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #155DFC; border-radius: 8px; padding: 7px 12px;"><span aria-hidden="true">▶</span> Try the prototype</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DS -->
+      <article class="wk" data-open="1" data-tags="banking design-systems">
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ds" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 03 · design-system · fiserv</span></div>
+        <div class="wk-card" data-fg-sel="Fiserv Design System" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
+          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
+            <div class="wk-tx" style="padding: 40px; order: 1; overflow: hidden;">
+              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/design-system">Fiserv Design System</a></h2>
+              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">A platform that grew for 20 years without a designer. I set the tokens, built 45+ components, and wrote specs developers could copy values from.</p>
+              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
+              </div>
+              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">design output</span><span style="color: #00825A;">65% faster</span></div>
+                <div style="display: flex; justify-content: space-between; "><span style="color: #5B6577;">development</span><span style="color: #00825A;">40% faster</span></div>
+              </div>
+              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
+            </div>
+            <a class="wk-img" href="/design-system" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+              <img loading="lazy" data-zoom="1" src="assets/ds-thumb-hero.webp" alt="Fiserv Design System, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
+            </a>
+          </div>
+          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-fiserv.webp'); --w: 86px; --h: 86px; --r: -7deg;"><span class="pf-brand-fact" aria-hidden="true">65% faster design</span><a class="pf-sticker" href="/design-system" draggable="false" aria-label="Fiserv sticker. 65% faster design. Opens the design system."><pf-vinyl data-edge="20 101"><img src="/assets/vinyl-fiserv.webp" width="86" height="86" alt=""></pf-vinyl></a></div></div>
+        </div>
+      </article>
+
       <!-- DWS -->
       <article class="wk" data-open="1" data-tags="ai banking">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="dws" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 01 · disputes-workspace · fiserv</span></div>
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="dws" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 04 · disputes-workspace · fiserv</span></div>
         <div class="wk-card" data-fg-sel="Disputes Workspace" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
             <a class="wk-img" href="/dispute-workspace" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
@@ -172,93 +256,9 @@
         </div>
       </article>
 
-      <!-- AI-Assisted Dispute Intake (companion to DWS) -->
-      <article class="wk" data-open="1" data-tags="ai banking">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ai-dispute-intake" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">↳ ai-dispute-intake · the AI deep dive · fiserv</span></div>
-        <div class="wk-card" data-fg-sel="AI-Assisted Dispute Intake" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
-          <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <a class="wk-img" href="/ai-dispute-intake" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
-              <img data-zoom="1" src="assets/ai-intake-thumb-hero.webp" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
-            </a>
-            <div class="wk-tx" style="padding: 40px;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/ai-dispute-intake">AI-Assisted Dispute Intake</a></h2>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">The pilot inside Disputes Workspace. AI fills in the intake form, marks how sure it is, and leaves the decision with the agent. You can try it yourself.</p>
-              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Agentic UX</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Human-in-the-loop</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">AI Trust</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
-              </div>
-              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">AI fields per case</span><span style="color: #364153;">6 to 10</span></div>
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">confidence</span><span style="color: #364153;">High / Med / Low</span></div>
-                <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">every decision</span><span style="color: #364153;">audited</span></div>
-              </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
-              <a href="/ai-dispute-intake#s4-5" data-track="Work · prototype CTA · card" class="cta-btn" style="text-decoration: none; position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; margin-left: 16px; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #155DFC; border-radius: 8px; padding: 7px 12px;"><span aria-hidden="true">▶</span> Try the prototype</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 360 -->
-      <article class="wk" data-open="1" data-tags="banking touch">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="c360" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 02 · 360-control · fiserv × desjardins</span></div>
-        <div class="wk-card" data-fg-sel="360 Control" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
-          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
-            <div class="wk-tx" style="padding: 40px; order: 1;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/360-control">360 Control</a></h2>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">The console banks use to run commercial card programs, rebuilt around four roles for Desjardins. I was designer and product owner, and I chose to leave AI out.</p>
-              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">SaaS</span>
-              </div>
-              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">deadline</span><span style="color: #00825A;">met, contractual</span></div>
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">design system</span><span style="color: #00825A;">division-wide</span></div>
-                <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">platform</span><span>desktop + mobile, FR/EN</span></div>
-              </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
-            </div>
-            <a class="wk-img" href="/360-control" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
-              <img loading="lazy" data-zoom="1" src="assets/c360-thumb-hero.webp" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
-            </a>
-          </div>
-          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-desjardins.webp'); --w: 78px; --h: 88px; --r: -6deg;"><span class="pf-brand-fact" aria-hidden="true">Phase 1 shipped early</span><a class="pf-sticker" href="/360-control" draggable="false" aria-label="Desjardins sticker. Phase 1 shipped early. Opens 360 Control."><pf-vinyl data-edge="17 99"><img src="/assets/vinyl-desjardins.webp" width="78" height="88" alt=""></pf-vinyl></a></div></div>
-        </div>
-      </article>
-
-      <!-- DS -->
-      <article class="wk" data-open="1" data-tags="banking design-systems">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ds" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 03 · design-system · fiserv</span></div>
-        <div class="wk-card" data-fg-sel="DWS Design System" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
-          <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
-            <div class="wk-tx" style="padding: 40px; order: 1; overflow: hidden;">
-              <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px;"><a class="wk-t" href="/design-system">DWS Design System</a></h2>
-              <p style="font-size: 14.5px; line-height: 1.7; color: #4A5565; margin: 0 0 20px;">A dispute platform that grew for 20 years without a designer. I built the 45+ components behind it, and nobody was forced to use them.</p>
-              <div class="wk-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Enterprise</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Design System</span>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #364153; border: 1px solid #D5D8DF; border-radius: 999px; padding: 4px 10px;">Fintech</span>
-              </div>
-              <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">design output</span><span style="color: #00825A;">65% faster</span></div>
-                <div style="display: flex; justify-content: space-between; "><span style="color: #5B6577;">development</span><span style="color: #00825A;">40% faster</span></div>
-              </div>
-              <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
-            </div>
-            <a class="wk-img" href="/design-system" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
-              <img loading="lazy" data-zoom="1" src="assets/ds-thumb-hero.webp" alt="DWS Design System, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
-            </a>
-          </div>
-          <div class="wk-stk"><div class="pf-brand" style="--m: url('/assets/vinyl-fiserv.webp'); --w: 86px; --h: 86px; --r: -7deg;"><span class="pf-brand-fact" aria-hidden="true">65% faster design</span><a class="pf-sticker" href="/design-system" draggable="false" aria-label="Fiserv sticker. 65% faster design. Opens the design system."><pf-vinyl data-edge="20 101"><img src="/assets/vinyl-fiserv.webp" width="86" height="86" alt=""></pf-vinyl></a></div></div>
-        </div>
-      </article>
-
       <!-- CPQ -->
       <article class="wk" data-open="1" data-tags="">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="cpq" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 04 · cpq · zywave</span></div>
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="cpq" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 05 · cpq · zywave</span></div>
         <div class="wk-card" data-fg-sel="CPQ" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
             <a class="wk-img" href="/cpq" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
@@ -275,7 +275,7 @@
               <div class="wk-m" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 7px; margin-bottom: 20px;">
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">quote time</span><span style="color: #00825A;">18 → 10 min</span></div>
                 <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 7px;"><span style="color: #5B6577;">brokers</span><span style="color: #00825A;">500+</span></div>
-                <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">spreadsheets</span><span style="color: #00825A;">retired</span></div>
+                <div style="display: flex; justify-content: space-between;"><span style="color: #5B6577;">workshops</span><span style="color: #00825A;">7</span></div>
               </div>
               <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
@@ -285,7 +285,7 @@
 
       <!-- Food Safety -->
       <article class="wk" data-open="1" data-tags="touch">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="fs" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 05 · food-safety · logile</span></div>
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="fs" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 06 · food-safety · logile</span></div>
         <div class="wk-card" data-fg-sel="Food Safety" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
             <div class="wk-tx" style="padding: 40px; order: 1;">
@@ -313,7 +313,7 @@
 
       <!-- Engage -->
       <article class="wk" data-open="1" data-tags="touch">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="engage" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 06 · engage · photon × follett</span></div>
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="engage" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 07 · engage · photon × follett</span></div>
         <div class="wk-card" data-fg-sel="Engage" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
             <a class="wk-img" href="/engage" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
@@ -340,7 +340,7 @@
 
       <!-- Banfield -->
       <article class="wk" data-open="1" data-tags="touch">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="banfield" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 07 · banfield · photon</span></div>
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="banfield" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 08 · banfield · photon</span></div>
         <div class="wk-card" data-fg-sel="Banfield" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 0.85fr 1.15fr; height: 420px;">
             <div class="wk-tx" style="padding: 40px; order: 1;">
@@ -398,7 +398,7 @@
 
       <!-- EcoCash -->
       <article class="wk" data-open="1" data-tags="">
-        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="eco" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 08 · academic work · indiana university</span></div>
+        <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="eco" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 09 · academic work · indiana university</span></div>
         <div class="wk-card" data-fg-sel="Academic Work" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
             <a class="wk-img" href="/ecocash" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #2A2E37;">

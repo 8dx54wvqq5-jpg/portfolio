@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Disputes Workspace Design System · Abhikant Nirbhavane</title>
+<title>Fiserv Design System · Abhikant Nirbhavane</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15171C">
@@ -10,14 +10,14 @@
     [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
-<meta name="description" content="Disputes Workspace Design System: a 45+ component foundation built from scratch for Fiserv. How I got developers to choose it without a mandate.">
+<meta name="description" content="Fiserv design system: tokens, 45+ components, and the specs developers built from. Now in code and Storybook, with rules AI tools can read.">
 <link rel="icon" type="image/png" href="/assets/favicon-memoji.png">
 <link rel="apple-touch-icon" href="/assets/favicon-memoji.png">
 <link rel="canonical" href="https://abhikant.com/design-system">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://abhikant.com/design-system">
-<meta property="og:title" content="Disputes Workspace Design System">
-<meta property="og:description" content="Twenty years of screens, no designer, and developers who wrote their own CSS. How I built 45+ components they chose to use.">
+<meta property="og:title" content="Fiserv Design System">
+<meta property="og:description" content="Twenty years of screens, no designer, and developers who wrote their own CSS. How I built 45+ components and the specs behind them.">
 <meta property="og:image" content="https://abhikant.com/assets/og-ds.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -97,7 +97,7 @@
     <button type="button" data-nav="s5" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 06 · Developer Adoption</button>
     <button type="button" data-nav="s6" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 07 · Before / After</button>
     <button type="button" data-nav="s7" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 08 · Challenges</button>
-    <button type="button" data-nav="s8" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 09 · Impact</button>
+    <button type="button" data-nav="s8" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 09 · Results</button>
     <button type="button" data-nav="s9" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px; cursor: pointer; color: #364153; font-size: 12.5px; font-weight: 600;" style-hover="background: #F4F5F7;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 10 · Learnings</button>
   </div>
 
@@ -129,7 +129,7 @@
     </div>
     <div style="padding: 16px;">
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 12px;">PROJECT</div>
-      <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">Dispute Workspace DS</div>
+      <div style="font-size: 14px; font-weight: 800; margin-bottom: 16px;">Fiserv Design System</div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565; display: grid; gap: 8px;">
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">client</span><span>Fiserv</span></div>
         <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #F1F2F5; padding-bottom: 8px;"><span style="color: #6A7282;">role</span><span>UX Designer</span></div>
@@ -164,11 +164,11 @@
         <div data-fg-sel="Cover" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 56px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 04 · FISERV · DESIGN SYSTEM</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 03 · FISERV · DESIGN SYSTEM</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED</span>
             </div>
-            <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Disputes Workspace Design System: 45+ components developers chose to use</h1>
-            <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Nobody had designed this platform in 20 years. I built the shared system it was missing, then had to get developers with long habits of their own to use it.</p>
+            <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">A shared design system for a 20-year-old platform</h1>
+            <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 64ch;">Nobody had designed this Fiserv platform in 20 years. I set the tokens, built 45+ components, and wrote specs developers could build from. Now the components are in code too, with rules AI tools can read.</p>
             <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0;">
@@ -185,7 +185,7 @@
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #ECEDF1;">
 <span style="flex: 0 0 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #155DFC;">THE OUTCOME</span>
-<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Teams across Issuer Solutions adopted it, covering 12 core workflows. <a class="st-go" href="#s8">09 · Impact</a></span>
+<span style="flex: 1 1 280px; font-size: 14.5px; line-height: 1.65; color: #364153;">Teams across Issuer Solutions adopted it, covering 12 core workflows. <a class="st-go" href="#s8">09 · Results</a></span>
 </div>
 </div>
 <div data-reveal="2" style="margin-top: 28px; border: 1px solid #D6E4FF; background: #EFF6FF; border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
@@ -205,7 +205,7 @@
             </div>
           </div>
           <div data-reveal="2" style="padding: 0 64px 64px;">
-            <img src="assets/ds-thumb-hero.webp" alt="DWS Design System, Fiserv" style="display: block; width: 100%; height: auto; border: 1px solid #1A2A4A; border-radius: 10px; box-shadow: 0 24px 48px -24px rgba(6,13,26,0.6);">
+            <img src="assets/ds-thumb-hero.webp" alt="Fiserv Design System, Fiserv" style="display: block; width: 100%; height: auto; border: 1px solid #1A2A4A; border-radius: 10px; box-shadow: 0 24px 48px -24px rgba(6,13,26,0.6);">
           </div>
           <div data-reveal="3" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; border-top: 1px solid #ECEDF1; background: #15171C; padding: 32px 28px;">
             <div style="border-left: 2px solid #7AA5FF; padding-left: 18px;"><div style="font-size: clamp(26px, 3.6vw, 34px); font-weight: 800; color: #34D399; letter-spacing: -0.03em; line-height: 1;">65%</div><div style="font-size: 12px; font-weight: 500; color: #AEB4C0; margin-top: 9px; line-height: 1.45;">Faster design output</div></div>
@@ -258,7 +258,7 @@
         <!-- What We Shipped -->
         <div data-reveal="4" style="background: linear-gradient(107deg, #155DFC 0%, #1E3CB8 100%); border-radius: 12px; padding: 56px 64px; margin-top: 16px;">
           <h3 style="font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-align: center; margin: 0 0 6px;">What we shipped</h3>
-          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; text-align: center; margin: 0 0 36px; letter-spacing: 0.08em;">KEY METRICS FROM THE DESIGN SYSTEM IMPLEMENTATION</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #93C5FD; text-align: center; margin: 0 0 36px; letter-spacing: 0.08em;">THE NUMBERS</p>
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
             <div style="text-align: center; padding: 28px 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;">
               <div style="font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.03em;">45+</div>
@@ -691,10 +691,10 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
       </section>
 
       <!-- 09 · IMPACT -->
-      <section id="s8" data-frame="s8" data-screen-label="DS / Impact" style="margin-top: 64px;">
-        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 09 · Impact</span></div>
-        <div data-fg-sel="Impact" style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 64px; color: #fff;">
-          <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7AA5FF; margin-bottom: 20px;">MEASURABLE IMPACT</div>
+      <section id="s8" data-frame="s8" data-screen-label="DS / Results" style="margin-top: 64px;">
+        <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 09 · Results</span></div>
+        <div data-fg-sel="Results" style="background: #15171C; border: 1px solid #15171C; border-radius: 12px; padding: 64px; color: #fff;">
+          <div data-reveal="0" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #7AA5FF; margin-bottom: 20px;">THE NUMBERS</div>
           <h2 data-reveal="1" style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px;">Design got 65% faster and development 40%</h2>
           <div class="st-take"><p>65% faster design output, 40% faster development, and WCAG 2.1 AA from launch.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="2" style="font-size: 15.5px; line-height: 1.7; color: #AEB4C0; margin: 0 0 40px;">Two time savings and one standard we held from launch.</p>
@@ -760,7 +760,7 @@ tokens.control.button.default = { height: 36, paddingInline: 16 };</pre>
             <a href="index.html" style="font-size: 14px; font-weight: 800; color: #155DFC; text-decoration: none;" style-hover="opacity: 0.8;">Back to portfolio →</a>
           </div>
         </div>
-        <div data-footer="case"></div>
+        <div data-footer="case" data-next="/ai-dispute-intake" data-next-title="The AI suggests. The agent decides."></div>
       </section>
 
     </div>

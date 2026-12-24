@@ -50,9 +50,6 @@
     var active = isActive(link);
     var delay = 'animation-delay:' + (i * 30) + 'ms;';
     var cls = 'ln-row' + (active ? ' ln-active' : ' ln-hover');
-    if (link.nested) {
-      return '<a href="' + link.route + '" class="' + cls + '" style="' + delay + ' display: flex; align-items: center; gap: 6px; margin: 1px 8px; border-radius: 10px; padding: 4px 12px 4px 34px; text-decoration: none; font-family: Manrope, sans-serif; letter-spacing: -0.01em; color: ' + (active ? '#155DFC' : '#344054') + '; font-size: 12.5px; font-weight: ' + (active ? '700; background: #EFF6FF;' : '500;') + '"><span style="color: ' + (active ? '#155DFC' : '#C9CDD6') + '; font-size: 10px;">&#8627;</span> ' + link.label + '</a>';
-    }
     return '<a href="' + link.route + '" class="' + cls + '" style="' + delay + ' display: flex; align-items: center; gap: 8px; margin: 1px 8px; border-radius: 10px; padding: 6px 12px 6px 14px; text-decoration: none; font-family: Manrope, sans-serif; letter-spacing: -0.01em; color: ' + (active ? '#155DFC' : '#344054') + '; font-size: 12.5px; font-weight: ' + (active ? '700; background: #EFF6FF;' : '500;') + '">' + caseIcon(active) + ' ' + link.label + '</a>';
   }
 
@@ -69,7 +66,7 @@
       '<div style="width:34px;height:34px;border-radius:50%;background:#155DFC;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;">A</div>' +
       '<div style="min-width:0;">' +
       '<div style="font-family:Fraunces,serif;font-weight:600;font-size:14.5px;letter-spacing:-0.01em;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Abhikant Nirbhavane</div>' +
-      '<div style="font-family:Manrope,sans-serif;font-size:11px;color:#9AA0AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Senior UX Designer</div>' +
+      '<div style="font-family:Manrope,sans-serif;font-size:11px;color:#9AA0AC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Design Engineer</div>' +
       '</div></div>' +
       '<div style="height:1px;background:#ECEDF1;margin:0 16px 14px;"></div>';
   }

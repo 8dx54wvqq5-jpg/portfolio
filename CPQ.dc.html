@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>CPQ: Quote Time From 18 to 10 Minutes · Abhikant Nirbhavane</title>
+<title>CPQ: Insurance Quoting · Abhikant Nirbhavane</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15171C">
@@ -10,14 +10,14 @@
     [data-tip]::after { content: attr(data-tip); position: absolute; top: 38px; left: 50%; transform: translateX(-50%) translateY(-4px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.03em; white-space: nowrap; padding: 4px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; box-shadow: 0 6px 18px rgba(16,24,40,0.28); z-index: 120; }
     [data-tip]:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
-<meta name="description" content="CPQ: I redesigned Zywave's quoting workflow around what brokers did to get around it. Average quote time for 500+ brokers fell from 18 to 10 minutes.">
+<meta name="description" content="CPQ: I redesigned Zywave's quoting workflow around what brokers did to get around it. The plan changed once I watched them work.">
 <link rel="icon" type="image/png" href="/assets/favicon-memoji.png">
 <link rel="apple-touch-icon" href="/assets/favicon-memoji.png">
 <link rel="canonical" href="https://abhikant.com/cpq">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://abhikant.com/cpq">
-<meta property="og:title" content="CPQ: quote time from 18 to 10 minutes">
-<meta property="og:description" content="Redesigning Zywave's quoting workflow around broker workarounds. Quote time fell from 18 to 10 minutes.">
+<meta property="og:title" content="CPQ: what brokers were doing outside the quoting tool">
+<meta property="og:description" content="Redesigning Zywave's quoting workflow around the spreadsheets brokers kept on the side.">
 <meta property="og:image" content="https://abhikant.com/assets/og-cpq.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -112,9 +112,9 @@
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">UP NEXT</div>
-      <a href="/dispute-workspace" style="display: block; border: 1px solid #ECEDF1; border-radius: 8px; padding: 12px; text-decoration: none; color: #101828;" style-hover="border-color: #155DFC;">
-        <div style="font-size: 13px; font-weight: 800; margin-bottom: 2px;">Disputes Workspace →</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">AI-assisted dispute management</div>
+      <a href="/food-safety" style="display: block; border: 1px solid #ECEDF1; border-radius: 8px; padding: 12px; text-decoration: none; color: #101828;" style-hover="border-color: #155DFC;">
+        <div style="font-size: 13px; font-weight: 800; margin-bottom: 2px;">Food Safety →</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">from paper logs to a daily score</div>
       </a>
     </div>
   </div>
@@ -129,10 +129,10 @@
         <div data-fg-sel="Cover" style="background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div style="padding: 72px 64px 40px;">
             <div data-reveal="0" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
-              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 03 · ZYWAVE</span>
-              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED TO PRODUCTION</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #155DFC;">CASE STUDY 05 · ZYWAVE</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #047857; background: #E7F5EF; border: 1px solid #B6E3D0; border-radius: 999px; padding: 3px 10px;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #009966; display: inline-block;"></span>SHIPPED</span>
             </div>
-            <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">Quote time for 500+ brokers fell from 18 to 10 minutes</h1>
+            <h1 data-reveal="1" style="font-size: 48px; line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 22px; max-width: 22ch; text-wrap: pretty;">CPQ: what brokers were doing outside the quoting tool</h1>
             <p data-reveal="2" style="font-size: 17px; line-height: 1.7; color: #4A5565; margin: 0 0 28px; max-width: 64ch;">Everyone assumed the pricing screen was the problem. I watched brokers work and redesigned the quote workflow around what they did to get around the tool.</p>
             <div class="st-seg" data-reveal="2" role="group" aria-label="Length"><button type="button" data-st-mode="short">Short version <span data-st-time="short"></span></button><button type="button" data-st-mode="full">Full story <span data-st-time="full"></span></button></div>
             <div data-reveal="2" style="margin-top: 28px; border: 1px solid #E2E4E9; border-radius: 10px; background: #FAFBFC; padding: 4px 22px;">
@@ -265,7 +265,7 @@
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">If I did this again, I would involve engineering from the first week and plan a phased rollout. We launched everything at once, and a staged release would have let us learn from real use.</p>
           <div data-reveal="2" style="border-left: 3px solid #155DFC; padding: 4px 0 4px 24px;"></div>
         </div>
-        <div data-footer="case" data-next="/dispute-workspace" data-next-title="Agents now work a dispute without leaving one workspace"></div>
+        <div data-footer="case" data-next="/food-safety" data-next-title="Food Safety: from paper logs to a daily score"></div>
       </section>
 
     </div>

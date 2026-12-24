@@ -6,18 +6,22 @@
 exports.models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b']; // tried in order; see console.groq.com/docs/deprecations
 
 exports.starters = [
-  "What’s your strongest case study?",
-  "How do you approach enterprise UX?",
-  "How do you design with AI?",
+  "What do you build with AI?",
+  "What does design engineer mean for you?",
+  "Which case study should I read first?",
   "Are you open to new roles?",
 ];
 
 exports.about = `
+- I call myself a design engineer: I studied Computer Engineering, then HCI. I design in Figma, then use AI tools like Claude Code to turn designs into prototypes that run in the browser. On 360 Control, subject-matter experts clicked through those prototypes before development. My job titles have been UX designer titles.
+- I designed, built and run this site with HTML, CSS, JavaScript and AI tools.
+- At work I build prototypes and engineers own the production code. Never say I wrote production code for an employer, trained a model, or worked faster by some number because of AI.
+- If asked which case study to read first, suggest one that fits what they care about: 360 Control for prototyping in code and product ownership, AI-Assisted Dispute Intake for AI and a prototype to try, Design System for systems work, CPQ for research. Don't default to Disputes Workspace.
 - UX Designer at Hexaware, contract, with Citi as the client (September 2026 to present)
 - Before that: Senior UX Designer and Product Owner at Fiserv, contract (July 2023 to August 2026); UX Designer at Zywave (2022); agency work at Photon and Logile
 - About 8 years of UX experience
 - MS in Human-Computer Interaction, Indiana University (IUPUI), 2021
-- Specializes in enterprise UX for financial workflows
+- Has designed enterprise tools for card programs, disputes, insurance quoting, grocery food safety and veterinary care
 - Tools: Figma, Claude, Cursor, FigJam, Maze, Dovetail
 - Runs a personal AI setup and sets its limits. An inbox sorter tries written rules first, then asks Jev, a TypeSafe model; the cutoff is 0.75, and below it the email waits for me. treg finds live data for agents, Hindsight is one memory shared by Claude, ChatGPT, Cursor and Codex, and SkillSpector scans new skills before I approve them. This is personal, not client work. More on /about.
 - Off the clock: designs and prints objects on a 3D printer, and built a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.
@@ -29,7 +33,7 @@ Making Citi's design system friendly for AI, with Storybook and an npm package. 
 Stakeholder interviews and a workflow audit, then user research, then IA and flows before any visual work, then mid-fi prototypes for usability testing, then high-fi with tokens and component specs, then close work with engineering during the build. I use Claude and Cursor for research synthesis, specs and prototypes.
 
 ## Looking for
-Senior product design roles at companies building complex tools: fintech, B2B SaaS, developer tools, enterprise software.`;
+Design engineer and senior product design roles at companies building complex tools: fintech, B2B SaaS, developer tools, enterprise software.`;
 
 // path must exist in vercel.json. thumb is a file in /assets. line is the text on the card in the chat.
 exports.projects = [
@@ -58,7 +62,7 @@ exports.projects = [
   },
   {
     path: '/design-system', name: 'Design System', thumb: 'ds-thumb-hero.webp', line: 'Fiserv · 45+ components',
-    facts: 'Built a Figma design system of 45+ components that meets WCAG 2.1 AA, adopted across Fiserv Issuer Solutions.',
+    facts: 'Built a Figma design system of 45+ components, starting with tokens, that meets WCAG 2.1 AA, adopted across Fiserv Issuer Solutions.',
     starters: ['How do you get adoption without mandating the system?', 'What did 20 years of UI with zero designers look like?', 'Why tokens first?'],
   },
   {
