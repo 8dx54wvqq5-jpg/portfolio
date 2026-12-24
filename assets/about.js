@@ -1,5 +1,5 @@
 /* The working parts of the About page (Work and the case studies use the selection and comments, Work also the stickers): frame selection, portrait variants and stickers, brand stickers,
-   3D print, AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
+   AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
    Reduced motion removes the movement and keeps every feature. */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +53,6 @@
     .pf-brand-fact { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font: 700 14px/1.05 "Bradley Hand", "Segoe Print", cursive; color: #1F2937; }
     .pf-brand .pf-sticker { position: absolute; left: 0; top: 0; z-index: 7; border-radius: 24px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
-    .fg-bench { position: relative; border: 1px solid #E2E4E9; border-radius: 12px; background: #fff; } #fg-bench-art { border-radius: 11px; overflow: hidden; }
     .fg-bench-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid #E2E4E9; }
     .fg-bench-bar input { flex: 1; min-width: 60px; accent-color: #155DFC; } .fg-bench-bar output { min-width: 116px; text-align: right; font: 600 12.5px/1 'JetBrains Mono', monospace; color: #4A5565; }
 
@@ -215,45 +214,6 @@
     });
   }
 
-  function bench() {
-    const N = 24, art = $('#fg-bench-art');
-    fetch('/assets/build-bench.svg').then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((svg) => {
-      const root = art.attachShadow({ mode: 'open' }); // keeps the drawing's own styles off the page
-      root.innerHTML = `${svg}<style>
-        svg { display: block; width: 100%; height: auto; } .l0, .l1, .l2, .l3, .l4 { display: none; }
-        .gantry { animation: none; transition: transform 120ms linear; } .nozzle { animation-play-state: paused; } .going .nozzle { animation: sweep 260ms ease-in-out infinite alternate; }
-        .ghost rect { opacity: .14; } .ghost rect.in { opacity: 1; } .gadget { cursor: var(--cur-link, pointer); } .gadget:focus-visible { outline: 3px solid #155DFC; outline-offset: 4px; }
-        @media (prefers-reduced-motion: reduce) { .gantry { transition: none; } }</style>`;
-      const pic = $('svg', root), gantry = $('.gantry', root), gadget = $('.gadget', root), critter = $('.critter', root);
-      const ghost = document.createElementNS('http://www.w3.org/2000/svg', 'g'); ghost.setAttribute('class', 'ghost');
-      ghost.innerHTML = Array.from({ length: N }, (_, i) => { // a vase: round belly, narrow neck, open lip
-        const t = i / (N - 1), w = 62 + 44 * Math.sin(t * 4.1 + .35);
-        return `<rect x="${(195 - w / 2).toFixed(1)}" y="${257 - i * 5}" width="${w.toFixed(1)}" height="5" rx="2.5" fill="${i % 2 ? '#155DFC' : '#3F7BFF'}"/>`;
-      }).join('');
-      gantry.before(ghost);
-      const rects = $$('rect', ghost);
-      const set = (n) => {
-        rects.forEach((r, i) => r.classList.toggle('in', i < n));
-        gantry.style.transform = `translateY(${12 - n * 5}px)`;
-      };
-      const hop = () => { if (!reduce.matches) critter.animate([{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-6deg)', offset: .4 }, { transform: 'none' }], { duration: 420, easing: OUT, iterations: 2 }); };
-      gadget.setAttribute('role', 'button'); gadget.setAttribute('tabindex', '0'); gadget.setAttribute('aria-label', 'Tap the Muse gadget');
-      pic.setAttribute('role', 'group');
-      gadget.addEventListener('click', hop);
-      gadget.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hop(); } });
-      if (reduce.matches) { set(N); return; }
-      set(0);
-      onSeen(art, () => { // prints once by itself
-        let n = 0;
-        pic.classList.add('going');
-        const timer = setInterval(() => {
-          set(++n);
-          if (n >= N) { clearInterval(timer); pic.classList.remove('going'); hop(); }
-        }, 140);
-      });
-    }).catch(() => {}); // the plain picture stays
-  }
-
   // The same cutoff as JEV_MIN_PROB in the real inbox sorter.
   function cutoff() {
     const box = $('#fg-flow'), input = $('#fg-conf'), sure = $('#fg-sure'), verdict = $('#fg-verdict');
@@ -352,7 +312,7 @@
     document.head.appendChild(make(`<style>${CSS}</style>`));
     [selection, brands, comments].forEach((f) => f());
     if (!$('#fg-photo')) return; // Work and the case studies stop here
-    [portrait, bench, cutoff, autoLayout].forEach((f) => f());
+    [portrait, cutoff, autoLayout].forEach((f) => f());
     document.fonts.ready.then(() => setTimeout(peer, 100));
   }
   if (window.__aboutReady) init(); else addEventListener('about:ready', init, { once: true });

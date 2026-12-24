@@ -36,6 +36,7 @@
 <script defer src="/assets/avatar.js"></script>
 <script defer src="/assets/vinyl.js"></script>
 <script defer src="/assets/about.js"></script>
+<script defer src="/assets/muse-case.js"></script>
 
 </head>
 <body>
@@ -68,7 +69,23 @@
     }
     [data-nav] { transition: transform 140ms ease; }
     [data-nav]:active { transform: scale(0.97); }
+    .mc-top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; margin-bottom: 48px; }
+    .mc { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; border: 1px solid #E2E4E9; border-radius: 14px; }
+    .mc-stage { position: relative; min-height: 460px; overflow: hidden; border-radius: 13px 0 0 13px; background: radial-gradient(circle at 50% 42%, #2C313C, #15171C 72%); }
+    .mc-stage img, .mc-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .mc-stage img { object-fit: cover; } .mc-stage canvas { opacity: 0; cursor: grab; touch-action: pan-y; }
+    .mc-stage.live canvas { opacity: 1; } .mc-stage.held canvas { cursor: grabbing; }
+    .mc-tag, .mc-drag { position: absolute; left: 18px; font: 600 12px/1.3 'JetBrains Mono', monospace; color: #D7DAE1; pointer-events: none; }
+    .mc-tag { top: 18px; padding: 5px 9px; border-radius: 6px; background: #2F3541; letter-spacing: .02em; } .mc-drag { bottom: 18px; color: #AEB4C0; } .mc-stage:not(.live) span { display: none; }
+    .mc-side { padding: 28px 24px 24px; } .mc-side h3 { margin: 0 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; } .mc-side > p { margin: 0 0 18px; font-size: 14.5px; line-height: 1.6; color: #4A5565; }
+    .mc-step { display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; border-radius: 10px; background: none; text-align: left; font-family: inherit; color: #101828; cursor: pointer; transition: background-color 160ms ease, transform 160ms cubic-bezier(.23,1,.32,1); }
+    .mc-step + .mc-step { margin-top: 4px; } .mc-step b { display: block; font-size: 14.5px; font-weight: 800; } .mc-step span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: #4A5565; }
+    .mc-step[aria-pressed="true"] { background: #EFF5FF; } .mc-step[aria-pressed="true"] b { color: #155DFC; } .mc-step:active { transform: scale(.98); }
+    :is(.mc-step, .mc-stage canvas):focus-visible { outline: 3px solid #155DFC; outline-offset: -3px; } .mc-stage canvas:focus-visible { outline-color: #8AB4FF; border-radius: 13px 0 0 13px; }
+    @media (hover: hover) and (pointer: fine) { .mc-step[aria-pressed="false"]:hover { background: #F4F5F7; } }
+    @media (max-width: 879px) { .mc-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; } .mc { grid-template-columns: 1fr; } .mc-stage { min-height: 0; aspect-ratio: 1.05; border-radius: 13px 13px 0 0; } .mc-side { padding: 22px 12px 14px; } .mc-side h3, .mc-side > p { padding: 0 14px; } }
     @media (prefers-reduced-motion: reduce) {
+      .mc-step { transition: none; }
       [data-text-focus], [data-text-focus]::before, [data-motion-pill] { transition: none; transform: none; }
       [data-copy-email].copied { animation: none; opacity: 1; transform: none; }
       [data-nav]:active { transform: none; }
@@ -252,16 +269,29 @@
       <section id="s1b" data-frame="s1b" data-screen-label="About / 3D printing" style="margin-top: 64px;">
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 03 · Beyond work</span></div>
         <div data-fg-sel="Beyond work" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
-          <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px;">Off the clock, I make things with AI</h2>
-          <p data-reveal="0" style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0 0 36px; max-width: 62ch;">I love making physical things. I design and print objects on a 3D printer, and I built and flashed the firmware for a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.</p>
-          <div class="fg-bench" data-fg-sel="Workbench">
-            <div id="fg-bench-art"><img src="/assets/build-bench.svg" alt="Illustration of a 3D printer building a vase next to a small round touchscreen gadget" style="display: block; width: 100%; height: auto;"></div>
+          <div class="mc-top">
+            <div>
+              <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 12px;">Off the clock, I make things with AI</h2>
+              <p data-reveal="0" style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0; max-width: 62ch;">I love making physical things. I design and print objects on a 3D printer, and I built and flashed the firmware for a small round touchscreen gadget called Muse. Claude does the checking and the writing, and I make the calls.</p>
+            </div>
+            <figure style="margin: 0;">
+              <img src="assets/muse-gadget.webp" alt="The Muse gadget resting on a laptop. Its round screen shows a cartoon superhero, the word Ready, and the line Saved note: will try again." width="920" height="640" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 12px;">
+              <figcaption style="margin-top: 10px; font-size: 13px; line-height: 1.5; color: #5B6577;">This is Muse. It saves my notes, dressed as Batman.</figcaption>
+            </figure>
           </div>
-          <p class="fg-hint">Claude checks the file, and I decide when it prints.</p>
-          <figure style="margin: 32px 0 0; max-width: 560px;">
-            <img src="assets/muse-gadget.webp" alt="The Muse gadget resting on a laptop. Its round screen shows a cartoon superhero, the word Ready, and the line Saved note: will try again." width="920" height="640" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 12px;">
-            <figcaption style="margin-top: 12px; font-size: 13px; line-height: 1.5; color: #5B6577;">This is Muse. It saves my notes, dressed as Batman.</figcaption>
-          </figure>
+          <div class="mc" data-fg-sel="Muse case">
+            <div class="mc-stage">
+              <canvas tabindex="0" role="img" aria-label="3D model of the Muse gadget and its test ring. Drag it, or use the arrow keys, to turn it."></canvas>
+              <span class="mc-tag">PRINTED</span><span class="mc-drag" aria-hidden="true">Drag to turn it</span>
+            </div>
+            <div class="mc-side">
+              <h3>Getting a case to fit</h3>
+              <p>I want to carry Muse on my bag, so it needs a case. Claude wrote the models. I print a small ring first and try it by hand.</p>
+              <button type="button" class="mc-step" aria-pressed="false"><b>Too small, caught in time</b><span>The first ring was 4 mm too narrow. The maker's own drawing showed it before I printed anything.</span></button>
+              <button type="button" class="mc-step" aria-pressed="true"><b>It fits, but I can't press it</b><span>I printed this one and Muse went in. My finger couldn't reach the side buttons.</span></button>
+              <button type="button" class="mc-step" aria-pressed="false"><b>Wider openings</b><span>The button openings went from 9 mm to 15 mm wide, here and in the full case design.</span></button>
+            </div>
+          </div>
         </div>
       </section>
 
