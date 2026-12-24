@@ -15,42 +15,42 @@
     return item.files.indexOf(file) !== -1;
   }
 
-  function pageKey() {
-    if (caseLinks.some(isActive)) return 'work';
-    var active = pageLinks.find(isActive);
-    return active ? active.key : '';
+  // One set for the whole site: 16px grid, 1.5 line. Any empty [data-ico] gets filled by renderAll.
+  var ICONS = {
+    home: '<path d="M2.5 7 8 2.5 13.5 7v6.5h-11z"/><path d="M6.5 13.5V10h3v3.5"/>',
+    work: '<rect x="2" y="5" width="12" height="8.5" rx="1.5"/><path d="M5.5 5V3.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V5"/>',
+    about: '<circle cx="8" cy="5.25" r="2.75"/><path d="M2.75 13.5c.5-2.6 2.6-4 5.25-4s4.75 1.4 5.25 4"/>',
+    product: '<rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.25h12"/>',
+    ai: '<path d="M8 2c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/>',
+    system: '<path d="m8 1.75 2 2-2 2-2-2zM8 10.25l2 2-2 2-2-2zM3.75 6l2 2-2 2-2-2zM12.25 6l2 2-2 2-2-2z"/>',
+    tablet: '<rect x="3.5" y="2" width="9" height="12" rx="1.5"/><path d="M7 11.5h2"/>',
+    academic: '<path d="M1.5 6.5 8 3.5l6.5 3L8 9.5z"/><path d="M4.5 8v3c1.8 1.6 5.2 1.6 7 0V8"/>',
+    frame: '<path d="M5 2v12M11 2v12M2 5h12M2 11h12"/>',
+    fit: '<path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5l-4 4M2.5 13.5l4-4"/>',
+    pan: '<path d="M8 2v12M2 8h12M6.25 3.75 8 2l1.75 1.75M6.25 12.25 8 14l1.75-1.75M3.75 6.25 2 8l1.75 1.75M12.25 6.25 14 8l-1.75 1.75"/>',
+    comment: '<path d="M2 14V8a6 6 0 1 1 6 6Z"/>'
+  };
+
+  function svg(key) {
+    return '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[key] + '</svg>';
   }
 
-  function pageLabel(link) {
-    var activeCase = caseLinks.find(isActive);
-    if (link.key === 'work' && activeCase) return 'Work / ' + activeCase.short;
-    return link.label;
-  }
-
-  function pageIcon(key, active) {
-    var icons = {
-      home: '<path d="M2 5.5 6 2l4 3.5V10H2z"/><path d="M4.5 10V7h3v3"/>',
-      work: '<rect x="1.5" y="4" width="9" height="6" rx="1"/><path d="M4 4V2.5A1 1 0 0 1 5 1.5h2A1 1 0 0 1 8 2.5V4"/>',
-      about: '<circle cx="6" cy="4" r="2"/><path d="M2 10c0-2.2 1.8-4 4-4s4 1.8 4 4"/>'
-    };
-    return '<span style="color: ' + (active ? '#155DFC' : '#C9CDD6') + '; display: inline-flex; width: 14px; flex-shrink: 0;"><svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">' + (icons[key] || '') + '</svg></span>';
+  function icon(key) {
+    return '<span data-ico="' + key + '">' + svg(key) + '</span>';
   }
 
   function pageRow(link, i) {
-    var active = link.key === pageKey();
+    // on a case study the study itself is the selected row, not Work
+    var active = isActive(link);
     var cls = 'ln-row' + (active ? ' ln-active' : ' ln-hover');
-    return '<a href="' + link.href + '" class="' + cls + '" style="animation-delay:' + (i * 30) + 'ms; display: flex; align-items: center; gap: 8px; margin: 2px 8px; border-radius: 10px; padding: 8px 12px 8px 14px; text-decoration: none; font-family: Manrope, sans-serif; letter-spacing: -0.01em; color: ' + (active ? '#155DFC' : '#101828') + '; font-size: 13px; font-weight: ' + (active ? '700; background: #EFF6FF;' : '600;') + '">' + pageIcon(link.key, active) + pageLabel(link) + '</a>';
-  }
-
-  function caseIcon(active) {
-    return '<span style="color: ' + (active ? '#155DFC' : '#C9CDD6') + '; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span>';
+    return '<a href="' + link.href + '"' + (active ? ' aria-current="page"' : '') + ' class="' + cls + '" style="animation-delay:' + (i * 30) + 'ms; display: flex; align-items: center; gap: 8px; margin: 2px 8px; border-radius: 10px; padding: 8px 12px 8px 14px; text-decoration: none; font-family: Manrope, sans-serif; letter-spacing: -0.01em; color: ' + (active ? '#155DFC' : '#101828') + '; font-size: 13px; font-weight: ' + (active ? '700; background: #EFF6FF;' : '600;') + '">' + icon(link.key) + link.label + '</a>';
   }
 
   function caseRow(link, i) {
     var active = isActive(link);
     var delay = 'animation-delay:' + (i * 30) + 'ms;';
     var cls = 'ln-row' + (active ? ' ln-active' : ' ln-hover');
-    return '<a href="' + link.route + '" class="' + cls + '" style="' + delay + ' display: flex; align-items: center; gap: 8px; margin: 1px 8px; border-radius: 10px; padding: 6px 12px 6px 14px; text-decoration: none; font-family: Manrope, sans-serif; letter-spacing: -0.01em; color: ' + (active ? '#155DFC' : '#344054') + '; font-size: 12.5px; font-weight: ' + (active ? '700; background: #EFF6FF;' : '500;') + '">' + caseIcon(active) + ' ' + link.label + '</a>';
+    return '<a href="' + link.route + '"' + (active ? ' aria-current="page"' : '') + ' class="' + cls + '" style="' + delay + ' display: flex; align-items: center; gap: 8px; margin: 1px 8px; border-radius: 10px; padding: 6px 12px 6px 14px; text-decoration: none; font-family: Manrope, sans-serif; letter-spacing: -0.01em; color: ' + (active ? '#155DFC' : '#344054') + '; font-size: 12.5px; font-weight: ' + (active ? '700; background: #EFF6FF;' : '500;') + '">' + icon(link.icon) + link.label + '</a>';
   }
 
   function label(text, color) {
@@ -77,7 +77,9 @@
     // [data-nav] covers the per-page SECTIONS/LAYERS rows — their markup carried a
     // made-up style-hover attribute that browsers ignore, so hover never worked
     // there. !important because the scroll-spy writes inline background on rows.
-    s.textContent = '.ln-hover{transition:background-color 150ms ease;}.ln-hover:hover{background:#F4F5F7 !important;}[data-nav]:hover{background:#F4F5F7 !important;}' +
+    s.textContent = '[data-ico]{display:inline-flex;flex:none;}#panel-left [data-ico],#ln-drawer [data-ico]{color:#6A7282;}#panel-left [aria-current] > [data-ico],#ln-drawer [aria-current] > [data-ico]{color:inherit;}' +
+      '#panel-left [data-nav],#panel-left [data-layer]{margin:1px 8px;border-radius:10px;}#panel-left button[data-nav]{width:calc(100% - 16px);padding-left:38px !important;}' +
+      '.ln-hover{transition:background-color 150ms ease;}.ln-hover:hover{background:#F4F5F7 !important;}[data-nav]:hover{background:#F4F5F7 !important;}' +
       '#ln-burger{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;border:1px solid #E2E4E9;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(17,24,39,.12);display:flex;align-items:center;justify-content:center;z-index:302;color:#364153;cursor:pointer;transition:transform 220ms cubic-bezier(0.23,1,0.32,1),opacity 160ms ease-out;}' +
       '#ln-burger:active{transform:scale(0.94);}#ln-burger.ln-away{transform:translateY(80px);opacity:0;pointer-events:none;}' +
       '#ln-burger span,#ln-burger span:before,#ln-burger span:after{display:block;width:18px;height:2px;background:#364153;border-radius:2px;transition:transform 200ms ease,opacity 150ms ease,background 150ms ease;}' +
@@ -203,10 +205,11 @@
   function render(mount) {
     var mode = mount.getAttribute('data-leftnav');
     var color = '#6A7282';
-    var html = label('PAGES', color) + pageLinks.map(pageRow).join('');
-    if (mode === 'case') {
-      html += divider() + label('CASE STUDIES', color) + caseLinks.map(function (l, i) { return caseRow(l, i + pageLinks.length); }).join('') + divider();
-    }
+    var rows = caseLinks.map(function (l, i) { return caseRow(l, i + pageLinks.length); });
+    // the page's own section rows sit between these two mounts, under the open study
+    var split = caseLinks.findIndex(isActive) + 1 || rows.length;
+    var html = mode === 'rest' ? rows.slice(split).join('') : label('PAGES', color) + pageLinks.map(pageRow).join('');
+    if (mode === 'case') html += divider() + label('CASE STUDIES', color) + rows.slice(0, split).join('');
     mount.innerHTML = html;
   }
 
@@ -215,6 +218,7 @@
     document.querySelectorAll('[data-leftnav]').forEach(function (m) {
       if (m.children.length === 0) render(m);
     });
+    document.querySelectorAll('[data-ico]:empty').forEach(function (el) { el.innerHTML = svg(el.getAttribute('data-ico')); });
   }
 
   // x-dc (support.js) rebuilds the DOM after this script runs and wipes the

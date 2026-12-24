@@ -57,6 +57,10 @@
     #st-list a i { font: 500 12px/1.4 'JetBrains Mono', monospace; color: #5B6577; } #st-list a[aria-current] { background: #EFF6FF; color: #155DFC; }
     #st-list .st-seg { display: none; margin-bottom: 6px; } #st-list .st-seg button { flex: 1; min-height: 40px; }
 
+    /* right panel: the main point of the chapter in view. The short version already shows it on the page. */
+    [data-st-live] { box-sizing: border-box; margin-top: 16px; padding: 14px; border-radius: 10px; background: #EFF6FF; } .st-short [data-st-live], [data-st-live]:empty { display: none; }
+    [data-st-live] i { display: block; margin-bottom: 8px; font: 600 12px/1.4 'JetBrains Mono', monospace; color: #155DFC; } [data-st-live] b { font-size: 13.5px; line-height: 1.4; } [data-st-live] p { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: #364153; }
+
     :is(.st-seg, .st-call, #st-bar) button:active, .st-more:active { transform: scale(.97); }
     :is(.st-seg button, .st-more, .st-opts button, .st-go, #st-bar button, #st-list a, [data-ap-btn]):focus-visible { outline: 3px solid #155DFC; outline-offset: 2px; } #st-bar > button:focus-visible, #st-bar > .st-seg button:focus-visible { outline-color: #93C5FD; }
     @media (hover: hover) and (pointer: fine) {
@@ -103,6 +107,17 @@
     document.body.appendChild(bar);
     const show = (on) => { list.hidden = !on; now.setAttribute('aria-expanded', on); };
 
+    // ---- right panel: now reading ----
+    const live = $('[data-st-live]');
+    live.innerHTML = '<i></i><b></b><p></p>';
+    const read = (i) => {
+      const take = $('.st-take p', all()[i]);
+      $('i', live).textContent = 'Now reading ' + (i + 1) + '/' + parts.length; $('b', live).textContent = parts[i].name;
+      $('p', live).textContent = take ? take.textContent : 'Scroll, and the main point of each chapter shows here.';
+    };
+    // as tall as the longest one, so the facts below never jump
+    const size = () => { live.style.minHeight = ''; live.style.minHeight = Math.max(...parts.map((p, i) => { read(i); return live.offsetHeight; })) + 'px'; read(Math.max(at, 0)); };
+
     let at = -1;
     const place = () => {
       const secs = all();
@@ -117,6 +132,7 @@
       $('[data-st-step="-1"]', bar).disabled = i === 0; $('[data-st-step="1"]', bar).disabled = i === parts.length - 1;
       $$('a', list).forEach((a, k) => a.toggleAttribute('aria-current', k === i));
       parts.forEach((p, k) => row(p.id).toggleAttribute('aria-current', k === i));
+      read(i); live.animate({ opacity: [0, 1] }, { duration: 200, easing: 'ease-out' });
     };
 
     const open = (sec, on) => {
@@ -140,7 +156,7 @@
       if (stay) scrollTo({ top: scrollY + sec.getBoundingClientRect().top - (at > 0 ? 64 : top), behavior: 'instant' });
       try { sessionStorage.setItem('st-mode', m); } catch (e) {}
       dispatchEvent(new Event('resize'));
-      place();
+      place(); size();
     };
 
     document.addEventListener('click', (e) => {
@@ -176,6 +192,7 @@
     let due = false;
     addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; place(); }); } }, { passive: true });
     addEventListener('resize', place);
+    matchMedia('(min-width: 1181px)').addEventListener('change', size); document.fonts.ready.then(size);
 
     let start = new URLSearchParams(location.search).get('view');
     try { start = start || sessionStorage.getItem('st-mode'); } catch (e) {}

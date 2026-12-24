@@ -491,6 +491,19 @@
     a[href="/work"]:hover .vw-arr { transform: translateX(3px); }
     /* expand ring on theme swatch click */
     [data-theme-swatch] { position: relative; }
+    .insp-tabs { display: flex; border-bottom: 1px solid #ECEDF1; }
+    .insp-tabs button { padding: 11px 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; font: 600 12px/1.4 Manrope, sans-serif; color: #6A7282; transition: color 120ms ease; }
+    .insp-tabs button:hover { color: #101828; } .insp-tabs button[aria-selected="true"] { color: #101828; font-weight: 700; border-color: #155DFC; }
+    .insp-tabs button:focus-visible, .insp-open:focus-visible, .insp-try:focus-visible { outline: 3px solid #155DFC; outline-offset: -3px; border-radius: 6px; }
+    .insp-name { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 700; } .insp-name [data-ico] { color: #155DFC; }
+    .insp-card { min-height: 104px; box-sizing: border-box; padding: 14px; border-radius: 10px; background: #EFF6FF; }
+    .insp-card b { display: block; font-size: 17px; line-height: 1.3; } .insp-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: #364153; }
+    .insp-facts { margin: 12px 0; font: 12px/1.4 'JetBrains Mono', monospace; color: #4A5565; } .insp-facts div { display: flex; justify-content: space-between; padding: 6px 0; } .insp-facts dt { color: #6A7282; } .insp-facts dd { margin: 0; }
+    .insp-open { display: block; padding: 10px 12px; border-radius: 8px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; transition: transform 140ms cubic-bezier(.23,1,.32,1), background-color 140ms ease; }
+    .insp-open:hover { background: #0F4FE0; } .insp-open:active, .insp-try:active { transform: scale(.97); } .insp-facts [hidden], .insp-open[hidden] { display: none; }
+    .insp-lead { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: #4A5565; }
+    .insp-try { display: block; margin-bottom: 8px; padding: 12px; border: 1px solid #ECEDF1; border-radius: 8px; color: #101828; text-decoration: none; transition: transform 140ms cubic-bezier(.23,1,.32,1), border-color 140ms ease; } .insp-try:hover { border-color: #155DFC; }
+    .insp-try b { display: block; font-size: 13px; } .insp-try span { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: #5B6577; }
     .swatch-ring::after { content: ""; position: absolute; inset: -3px; border-radius: 8px; border: 2px solid #155DFC; animation: swatchRing .45s ease-out forwards; pointer-events: none; }
     @keyframes swatchRing { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
     /* one-shot spin on reset-view */
@@ -527,9 +540,9 @@
       <div data-tool="select" data-toolmsg="Select tool ✦ on. Drag a card or sticker to move it · V" data-tip="Move (V)" role="button" tabindex="0" aria-label="Select tool. Drag a card or sticker to move it." aria-pressed="true" style="width: 30px; height: 30px; border-radius: 6px; background: #2A2E37; display: flex; align-items: center; justify-content: center;">
         <svg width="14" height="14" viewBox="0 0 18 18"><polygon points="3,1 15,9 9.5,10.5 7,16" fill="#E7E9EE"></polygon></svg>
       </div>
-      <div data-tool="hand" data-toolmsg="Hand tool ✦ drag anywhere to pan · H" data-tip="Hand · pan (H)" role="button" tabindex="0" aria-label="Hand tool. Drag anywhere to pan the canvas." aria-pressed="false" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">✥</div>
+      <div data-tool="hand" data-toolmsg="Hand tool ✦ drag anywhere to pan · H" data-tip="Hand · pan (H)" role="button" tabindex="0" aria-label="Hand tool. Drag anywhere to pan the canvas." aria-pressed="false" style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;"><span data-ico="pan"></span></div>
       <div data-toolmsg="No typing needed ✦ my work does the talking. Scroll right →" data-tip="Text" role="button" tabindex="0" aria-label="Text tool preview." style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;">T</div>
-      <div data-toolmsg="Comment tool ✦ the real notes are pinned out on the canvas." data-tip="Comment" role="button" tabindex="0" aria-label="Comment tool preview." style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;">◯</div>
+      <div data-toolmsg="Comment tool ✦ the real notes are pinned out on the canvas." data-tip="Comment" role="button" tabindex="0" aria-label="Comment tool preview." style="width: 30px; height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8A8F9C; font-family: 'JetBrains Mono', monospace; font-size: 12px;"><span data-ico="comment"></span></div>
       <div style="width: 1px; height: 20px; background: #2A2E37; margin: 0 6px;"></div>
       <a href="/work" data-tip="Open the work page" aria-label="Open the work page." style="padding: 5px 11px; border-radius: 6px; background: #2A2E37; color: #E7E9EE; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer;"><span class="vw-arr">▸</span> View all work</a>
     </div>
@@ -556,43 +569,40 @@
   <div id="panel-left" style="position: fixed; top: 48px; left: 0; bottom: 0; width: 248px; background: #FFFFFF; border-right: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; padding: 14px 0; box-sizing: border-box;">
     <div data-leftnav="pages"></div>
     <div style="height: 1px; background: #ECEDF1; margin: 14px 16px;"></div>
-    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">CASE STUDIES</div>
-    <div class="ln-hover" data-layer="hero" onClick="{{ goHero }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 01 · Intro</div>
-    <div class="ln-hover" data-layer="work" onClick="{{ goWork }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 02 · Selected Work</div>
-    <div class="ln-hover" data-layer="c360" onClick="{{ goC360 }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> 360 Control</div>
-    <a class="ln-hover" data-layer="aiintake" href="/ai-dispute-intake" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500; text-decoration: none;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> AI-Assisted Dispute Intake</a>
-    <div class="ln-hover" data-layer="ds" onClick="{{ goDs }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Design System</div>
-    <div class="ln-hover" data-layer="dws" onClick="{{ goDws }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Disputes Workspace</div>
-    <div class="ln-hover" data-layer="cpq" onClick="{{ goCpq }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> CPQ</div>
-    <div class="ln-hover" data-layer="fs" onClick="{{ goFs }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Food Safety</div>
-    <div class="ln-hover" data-layer="engage" onClick="{{ goEngage }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Engage</div>
-    <div class="ln-hover" data-layer="banfield" onClick="{{ goBanfield }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Banfield</div>
-    <div class="ln-hover" data-layer="ecocash" onClick="{{ goEcoCash }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Academic Work</div>
-    <div class="ln-hover" data-layer="citi" style="display: flex; align-items: center; gap: 8px; padding: 5px 16px 5px 34px; cursor: var(--cur-arrow); color: #4A5565; font-size: 12.5px; font-weight: 500;"><span style="color: #C9CDD6; display: inline-flex; width: 12px;"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 1v10M9 1v10M1 3h10M1 9h10"/></svg></span> Citi (in progress)</div>
-    <div class="ln-hover" data-layer="principles" onClick="{{ goPrinciples }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 03 · Principles</div>
-    <div class="ln-hover" data-layer="contact" onClick="{{ goContact }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span style="color: #B7BCC7; font-size: 11px;">◇</span> 04 · Contact</div>
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; padding: 4px 16px 8px;">LAYERS</div>
+    <div class="ln-hover" data-layer="hero" onClick="{{ goHero }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span data-ico="frame"></span> 01 · Intro</div>
+    <div class="ln-hover" data-layer="work" onClick="{{ goWork }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span data-ico="frame"></span> 02 · Selected Work</div>
+    <div class="ln-hover" data-layer="c360" onClick="{{ goC360 }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="product"></span> 360 Control</div>
+    <a class="ln-hover" data-layer="aiintake" href="/ai-dispute-intake" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500; text-decoration: none;"><span data-ico="ai"></span> AI-Assisted Dispute Intake</a>
+    <div class="ln-hover" data-layer="ds" onClick="{{ goDs }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="system"></span> Design System</div>
+    <div class="ln-hover" data-layer="dws" onClick="{{ goDws }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="product"></span> Disputes Workspace</div>
+    <div class="ln-hover" data-layer="cpq" onClick="{{ goCpq }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="product"></span> CPQ</div>
+    <div class="ln-hover" data-layer="fs" onClick="{{ goFs }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="product"></span> Food Safety</div>
+    <div class="ln-hover" data-layer="engage" onClick="{{ goEngage }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="tablet"></span> Engage</div>
+    <div class="ln-hover" data-layer="banfield" onClick="{{ goBanfield }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="product"></span> Banfield</div>
+    <div class="ln-hover" data-layer="ecocash" onClick="{{ goEcoCash }}" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: pointer; color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="academic"></span> Academic Work</div>
+    <div class="ln-hover" data-layer="citi" style="display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 30px; cursor: var(--cur-arrow); color: #4A5565; font-size: 12.5px; font-weight: 500;"><span data-ico="system"></span> Citi (in progress)</div>
+    <div class="ln-hover" data-layer="principles" onClick="{{ goPrinciples }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span data-ico="frame"></span> 03 · Principles</div>
+    <div class="ln-hover" data-layer="contact" onClick="{{ goContact }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 14px; cursor: pointer; color: #364153; font-size: 13px; font-weight: 600;"><span data-ico="frame"></span> 04 · Contact</div>
     <div style="height: 1px; background: #ECEDF1; margin: 14px 16px;"></div>
-    <div class="ln-hover" onClick="{{ zoomFit }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #6A7282; font-family: 'JetBrains Mono', monospace; font-size: 11px;">⤢ zoom to fit</div>
+    <div class="ln-hover" onClick="{{ zoomFit }}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px; cursor: pointer; color: #6A7282; font-family: 'JetBrains Mono', monospace; font-size: 11px;"><span data-ico="fit"></span> zoom to fit</div>
   </div>
 
   <!-- ====================== RIGHT PANEL: INSPECTOR ====================== -->
   <div id="panel-right" style="position: fixed; top: 48px; right: 0; bottom: 0; width: 260px; background: #FFFFFF; border-left: 1px solid #E2E4E9; z-index: 90; overflow-y: auto; box-sizing: border-box;">
-    <div style="display: flex; border-bottom: 1px solid #ECEDF1;">
-      <div style="padding: 11px 14px; font-size: 12px; font-weight: 700; color: #101828; border-bottom: 2px solid #155DFC;">Design</div>
-      <div style="padding: 11px 14px; font-size: 12px; font-weight: 600; color: #6A7282;">Prototype</div>
-      <div style="padding: 11px 14px; font-size: 12px; font-weight: 600; color: #6A7282;">Inspect</div>
+    <div class="insp-tabs" role="tablist" aria-label="Inspector">
+      <button type="button" role="tab" id="insp-tab-design" aria-controls="insp-design" aria-selected="true">Design</button>
+      <button type="button" role="tab" id="insp-tab-prototype" aria-controls="insp-prototype" aria-selected="false" tabindex="-1">Prototype</button>
+      <button type="button" role="tab" id="insp-tab-inspect" aria-controls="insp-inspect" aria-selected="false" tabindex="-1">Inspect</button>
     </div>
-    <div style="padding: 16px;">
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-        <span style="color: #155DFC; font-size: 12px;">◇</span>
-        <span data-insp="name" style="font-size: 13px; font-weight: 700;">01 · Intro</span>
+    <div role="tabpanel" id="insp-design" aria-labelledby="insp-tab-design" style="padding: 16px;">
+      <div class="insp-name"><span data-ico="frame"></span><span data-insp="name">Intro</span></div>
+      <div class="insp-card">
+        <b data-insp="big"></b>
+        <p data-insp="small"></p>
       </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565;">
-        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">X</span><span data-insp="x">320</span></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">Y</span><span data-insp="y">320</span></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">W</span><span data-insp="w">1240</span></div>
-        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">H</span><span data-insp="h">620</span></div>
-      </div>
+      <dl class="insp-facts"><div><dt>client</dt><dd data-insp="client"></dd></div><div><dt>role</dt><dd data-insp="role"></dd></div></dl>
+      <a class="insp-open" data-insp-open href="/about"></a>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">CANVAS FILL</div>
       <div style="display: flex; gap: 6px; margin-bottom: 8px;">
@@ -608,16 +618,31 @@
         <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6A7282; margin-left: auto;">100%</span>
       </div>
       <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">EXPORT</div>
+      <a class="pf-cta" href="https://resumego.link/abhikant/designer/z3tde8ea" target="_blank" style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #ECEDF1; border-radius: 8px; padding: 9px 12px; text-decoration: none; color: #101828; font-size: 12.5px; font-weight: 700; margin-bottom: 8px;" style-hover="border-color: #155DFC; color: #155DFC;"><span>Resume.pdf</span><span style="font-family: 'JetBrains Mono', monospace; color: #6A7282;">↓</span></a>
+      <a class="pf-cta" href="https://www.linkedin.com/in/abhikant" target="_blank" style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #ECEDF1; border-radius: 8px; padding: 9px 12px; text-decoration: none; color: #101828; font-size: 12.5px; font-weight: 700;" style-hover="border-color: #155DFC; color: #155DFC;"><span>LinkedIn</span><span style="font-family: 'JetBrains Mono', monospace; color: #6A7282;">→</span></a>
+    </div>
+    <div role="tabpanel" id="insp-prototype" aria-labelledby="insp-tab-prototype" hidden="hidden" style="padding: 16px;">
+      <p class="insp-lead">Things on this site you can use, not only read about.</p>
+      <a class="insp-try" href="/ai-dispute-intake#s4-5"><b>Dispute intake →</b><span>Check what the AI filled in, then make the call</span></a>
+      <a class="insp-try" href="/about#s1b"><b>Muse case rings →</b><span>Turn the 3D model of the parts I printed</span></a>
+      <a class="insp-try" href="/360-control#s3"><b>Your call →</b><span>Make one decision from the 360 Control project</span></a>
+    </div>
+    <div role="tabpanel" id="insp-inspect" aria-labelledby="insp-tab-inspect" hidden="hidden" style="padding: 16px;">
+      <div class="insp-name"><span data-ico="frame"></span><span data-insp="name">Intro</span></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565;">
+        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">X</span><span data-insp="x">320</span></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">Y</span><span data-insp="y">320</span></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">W</span><span data-insp="w">1240</span></div>
+        <div style="border: 1px solid #ECEDF1; border-radius: 6px; padding: 6px 8px; display: flex; justify-content: space-between;"><span style="color: #6A7282;">H</span><span data-insp="h">620</span></div>
+      </div>
+      <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">TYPE</div>
       <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565; display: grid; gap: 6px;">
         <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">Font</span><span>Fraunces · Manrope</span></div>
         <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">Mono</span><span>JetBrains</span></div>
         <div style="display: flex; justify-content: space-between;"><span style="color: #6A7282;">Accent</span><span style="color: #155DFC;">#155DFC</span></div>
       </div>
-      <div style="height: 1px; background: #ECEDF1; margin: 16px 0;"></div>
-      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #6A7282; margin-bottom: 10px;">EXPORT</div>
-      <a class="pf-cta" href="https://resumego.link/abhikant/designer/z3tde8ea" target="_blank" style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #ECEDF1; border-radius: 8px; padding: 9px 12px; text-decoration: none; color: #101828; font-size: 12.5px; font-weight: 700; margin-bottom: 8px;" style-hover="border-color: #155DFC; color: #155DFC;"><span>Resume.pdf</span><span style="font-family: 'JetBrains Mono', monospace; color: #6A7282;">↓</span></a>
-      <a class="pf-cta" href="https://www.linkedin.com/in/abhikant" target="_blank" style="display: flex; align-items: center; justify-content: space-between; border: 1px solid #ECEDF1; border-radius: 8px; padding: 9px 12px; text-decoration: none; color: #101828; font-size: 12.5px; font-weight: 700;" style-hover="border-color: #155DFC; color: #155DFC;"><span>LinkedIn</span><span style="font-family: 'JetBrains Mono', monospace; color: #6A7282;">→</span></a>
     </div>
   </div>
 
@@ -1463,16 +1488,21 @@ class Component extends DCLogic {
     this.view = { x: 0, y: 0, s: 0.5 };
     this.tool = "select"; // "select" = drag cards/stickers, pan on empty; "hand" = always pan
     this.frames = {};
+    // right panel, Design tab: facts for the frame in view. Same facts as each case study's own panel.
     this.meta = {
-      hero: { name: "01 · Intro", fill: "#FFFFFF" },
-      dws: { name: "# disputes-workspace", fill: "#FFFFFF" },
-      c360: { name: "# 360-control", fill: "#FFFFFF" },
-      cpq: { name: "# cpq", fill: "#FFFFFF" },
-      ds: { name: "# design-system", fill: "#FFFFFF" },
-      ecocash: { name: "# eco-cash", fill: "#0F1A0F" },
-      citi: { name: "# citi", fill: "#FFFFFF" },
-      principles: { name: "03 · Principles", fill: "#FFFFFF" },
-      contact: { name: "04 · Contact", fill: "#15171C" }
+      hero: { name: "Intro", big: "Design engineer", small: "Peel a sticker, dress the avatar, or scroll to the case studies.", href: "/about", open: "About me" },
+      c360: { name: "360 Control", big: "Ahead of deadline", small: "Phase 1 delivered by April 2026. The deadline was June.", client: "Fiserv", role: "UX + product owner", href: "/360-control" },
+      aiintake: { name: "AI-Assisted Dispute Intake", big: "AI drafts, people decide", small: "A pilot, with a prototype you can try.", client: "Fiserv", role: "UX Designer", href: "/ai-dispute-intake" },
+      ds: { name: "Design System", big: "65% faster", small: "design output, with 45+ components", client: "Fiserv", role: "UX Designer", href: "/design-system" },
+      dws: { name: "Disputes Workspace", big: "4 → 1", small: "tools into one workspace, with 33% fewer task steps", client: "Fiserv", role: "Sole UX designer", href: "/dispute-workspace" },
+      cpq: { name: "CPQ", big: "18 → 10 min", small: "average time per quote", client: "Zywave", role: "UX Designer", href: "/cpq" },
+      fs: { name: "Food Safety", big: "Clipboard to score", small: "Paper temperature logs became a daily score.", client: "Logile", role: "UI/UX Designer", href: "/food-safety" },
+      banfield: { name: "Banfield", big: "Two modules", small: "nutrition advice, and medication ordering", client: "Banfield", role: "UX Designer", href: "/banfield" },
+      engage: { name: "Engage", big: "iPad screens", small: "for a school library app", client: "Follett", role: "UX Designer", href: "/engage" },
+      citi: { name: "Citi", big: "In progress", small: "A design system AI can use. No case study yet.", client: "Citi", role: "UX Designer" },
+      ecocash: { name: "Academic Work", big: "3 projects", small: "from my master's at Indiana University", href: "/ecocash" },
+      principles: { name: "Principles", big: "How I work", small: "The rules I come back to on every project." },
+      contact: { name: "Contact", big: "Say hello", small: "Email, LinkedIn and my resume are on this card." }
     };
   }
 
@@ -1603,15 +1633,18 @@ class Component extends DCLogic {
       const isChild = ["dws", "c360", "cpq", "ds", "ecocash"].indexOf(k) >= 0;
       const hit = (k === key) || (k === "work" && ["dws", "c360", "cpq", "ds", "ecocash"].indexOf(key) >= 0 && false);
       r.style.background = hit || k === key ? "#EFF6FF" : "transparent";
+      if (k === key) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current");
       r.style.color = (k === key) ? "#155DFC" : (isChild ? "#4A5565" : "#364153");
     });
-    const m = this.meta[key] || { name: key, fill: "#FFFFFF" };
+    const m = this.meta[key] || { name: key };
     const el = this.frames[key];
-    const q = (n) => document.querySelector('[data-insp="' + n + '"]');
-    const set = (n, v) => { const s = q(n); if (s) s.textContent = v; };
-    set("name", m.name);
-    set("fill", m.fill);
-    const sw = q("swatch"); if (sw) sw.style.background = m.fill;
+    const set = (n, v) => document.querySelectorAll('[data-insp="' + n + '"]').forEach((s) => { s.textContent = v || ""; });
+    ["name", "big", "small", "client", "role"].forEach((n) => set(n, m[n]));
+    document.querySelectorAll(".insp-facts div").forEach((d) => { d.hidden = !d.lastChild.textContent; });
+    const go = document.querySelector("[data-insp-open]");
+    if (go) { go.hidden = !m.href; if (m.href) { go.href = m.href; go.textContent = m.open || "Open case study"; } }
+    const card = document.querySelector(".insp-card");
+    if (card) card.animate({ opacity: [0, 1] }, { duration: 200, easing: "ease-out" });
     if (el) {
       set("x", String(el.offsetLeft));
       set("y", String(el.offsetTop));
@@ -2551,6 +2584,22 @@ function setTheme(idx) {
     el.style.border = el.getAttribute('data-theme-swatch') == idx ? '2px solid #155DFC' : '1px solid #D5D8DF';
   });
 }
+// right panel tabs: click, or arrow keys once a tab has focus
+function pickTab(tab) {
+  document.querySelectorAll('.insp-tabs [role="tab"]').forEach(function (t) {
+    var on = t === tab;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+document.addEventListener('click', function (e) { var t = e.target.closest('.insp-tabs [role="tab"]'); if (t) pickTab(t); });
+document.addEventListener('keydown', function (e) {
+  var t = e.target.closest && e.target.closest('.insp-tabs [role="tab"]'), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!t || !step) return;
+  e.preventDefault(); e.stopPropagation();
+  var tabs = [...t.parentNode.children], next = tabs[(tabs.indexOf(t) + step + tabs.length) % tabs.length];
+  pickTab(next); next.focus();
+}, true);
 document.addEventListener('click', function(e) {
   var swatch = e.target.closest('[data-theme-swatch]');
   if (swatch) setTheme(parseInt(swatch.getAttribute('data-theme-swatch'), 10));
