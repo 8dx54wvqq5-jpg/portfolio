@@ -36,9 +36,6 @@
     + '#img-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(8,9,12,0.92); display: flex; visibility: hidden; align-items: center; justify-content: center; padding: 32px; opacity: 0; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }'
     + '#img-lightbox.open { visibility: visible; opacity: 1; transition: opacity 0.2s ease; }'
     + '#img-lightbox.lb-morph { transition: none; }'
-    // nav panel + chat pill carry page-transition names (assets/vt.js); unname them
-    // during the morph or they draw above the backdrop
-    + 'html.lb-morph [data-leftnav], html.lb-morph #ab-chat-trigger { view-transition-name: none; }'
     + '::view-transition-group(lb-img) { animation-duration: 0.3s; animation-timing-function: cubic-bezier(0.23,1,0.32,1); }'
     + '#img-lightbox img { max-width: 96vw; max-height: 92vh; object-fit: contain; border-radius: 8px; box-shadow: 0 24px 64px -16px rgba(0,0,0,0.6); }'
     + '#img-lightbox .lb-close { position: absolute; top: 20px; right: 24px; width: 40px; height: 40px; border-radius: 999px; border: none; background: rgba(255,255,255,0.12); color: #fff; font-size: 20px; cursor: pointer; line-height: 1; transition: transform 140ms ease; }'
@@ -100,7 +97,7 @@
   var thumb = null; // screenshot the lightbox opened from
   function morph(from, update, to) {
     if (!canMorph || !from || !from.isConnected) { update(); return; }
-    lb.classList.add('lb-morph'); document.documentElement.classList.add('lb-morph');
+    lb.classList.add('lb-morph');
     from.style.viewTransitionName = 'lb-img';
     var t = document.startViewTransition(function () {
       from.style.viewTransitionName = '';
@@ -110,7 +107,7 @@
     });
     t.finished.finally(function () {
       if (to) to.style.viewTransitionName = '';
-      lb.classList.remove('lb-morph'); document.documentElement.classList.remove('lb-morph');
+      lb.classList.remove('lb-morph');
     });
   }
 

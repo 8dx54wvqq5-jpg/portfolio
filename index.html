@@ -493,6 +493,8 @@
     [data-theme-swatch] { position: relative; }
     .insp-tabs { display: flex; border-bottom: 1px solid #ECEDF1; }
     .insp-tabs button { padding: 11px 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; font: 600 12px/1.4 Manrope, sans-serif; color: #6A7282; transition: color 120ms ease; }
+    #panel-right [role="tabpanel"] { animation: pageIn 160ms ease-out; }
+    @media (prefers-reduced-motion: reduce) { #panel-right [role="tabpanel"] { animation: none; } }
     .insp-tabs button:hover { color: #101828; } .insp-tabs button[aria-selected="true"] { color: #101828; font-weight: 700; border-color: #155DFC; }
     .insp-tabs button:focus-visible, .insp-open:focus-visible, .insp-try:focus-visible { outline: 3px solid #155DFC; outline-offset: -3px; border-radius: 6px; }
     .insp-name { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 700; } .insp-name [data-ico] { color: #155DFC; }

@@ -159,14 +159,17 @@
       place(); size();
     };
 
+    // cross-fade when the page gets shorter or longer, so text does not jump
+    const swap = (fn) => { if (!document.startViewTransition || reduce.matches) fn(); else document.startViewTransition(fn).ready.catch(() => {}); };
+
     document.addEventListener('click', (e) => {
       if (root.classList.contains('fg-commenting')) return;
       const t = e.target, hit = (s) => t.closest(s);
       let el;
-      if ((el = hit('[data-st-mode]'))) { mode(el.dataset.stMode, true); show(false); track('Story · ' + el.dataset.stMode); }
+      if ((el = hit('[data-st-mode]'))) { swap(() => { mode(el.dataset.stMode, true); show(false); }); track('Story · ' + el.dataset.stMode); }
       else if ((el = hit('[data-st-step]'))) { show(false); go(parts[Math.min(parts.length - 1, Math.max(0, at + +el.dataset.stStep))].id); }
       else if (hit('.st-now')) show(list.hidden);
-      else if ((el = hit('.st-more, .st-take img'))) { const sec = el.closest('section'); open(sec, !sec.hasAttribute('data-st-open')); if (!sec.hasAttribute('data-st-open')) go(sec.id); }
+      else if ((el = hit('.st-more, .st-take img'))) { const sec = el.closest('section'); swap(() => { open(sec, !sec.hasAttribute('data-st-open')); if (!sec.hasAttribute('data-st-open')) go(sec.id); }); }
       else if ((el = hit('.st-opts button'))) {
         const call = el.closest('.st-call'), mine = el.hasAttribute('data-mine');
         $$('.st-opts button', call).forEach((b) => b.setAttribute('aria-pressed', b === el));
