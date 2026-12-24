@@ -34,7 +34,7 @@
     .fg-seg { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #EDEEF1; }
     .fg-seg button { min-height: 30px; padding: 0 12px; border: 0; border-radius: 7px; background: none; color: #4A5565; font: 700 12.5px/1 Manrope, sans-serif; transition: background-color 140ms ease, color 140ms ease, transform 140ms ${OUT}; }
     .fg-seg button[aria-pressed="true"] { background: #fff; color: #155DFC; box-shadow: 0 1px 3px rgba(16,24,40,.16); }
-    .fg-seg button:active, .fg-btn:active { transform: scale(.97); }
+    .fg-seg button:active { transform: scale(.97); }
     .fg-tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
     .fg-slot { height: 72px; border: 1px dashed #D5D8DF; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
     .fg-stk { position: relative; z-index: 7; width: 66px; height: 60px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid #fff; border-radius: 13px; font: 700 11px/1.1 Manrope, sans-serif; color: #101828; box-shadow: 0 0 0 .5px rgba(16,24,40,.2), 0 4px 9px rgba(16,24,40,.2); rotate: var(--r); cursor: grab !important; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform 320ms ${OUT}, scale 160ms ${OUT}, box-shadow 160ms ease; }
@@ -52,8 +52,6 @@
     .pf-brand::before { content: ""; position: absolute; inset: 0; transform: rotate(var(--r)); background: #DDE1E8; -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat; mask: var(--m) 0 0 / 100% 100% no-repeat; }
     .pf-brand-fact { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font: 700 14px/1.05 "Bradley Hand", "Segoe Print", cursive; color: #1F2937; }
     .pf-brand .pf-sticker { position: absolute; left: 0; top: 0; z-index: 7; border-radius: 24px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-
-    .fg-btn { min-height: 36px; padding: 0 16px; border: 0; border-radius: 8px; background: #155DFC; color: #fff; font: 800 13.5px/1 Manrope, sans-serif; white-space: nowrap; transition: transform 140ms ${OUT}, background-color 140ms ease; }
 
     .fg-bench { position: relative; border: 1px solid #E2E4E9; border-radius: 12px; background: #fff; } #fg-bench-art { border-radius: 11px 11px 0 0; overflow: hidden; }
     .fg-bench-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid #E2E4E9; }
@@ -92,9 +90,9 @@
     .fg-pop p { margin: 6px 0 10px; font-size: 12.5px; line-height: 1.4; color: #5B6577; } .fg-pop div { display: flex; justify-content: space-between; align-items: center; }
     .fg-pop a { padding: 9px 14px; border-radius: 8px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; } .fg-pop [data-del] { padding: 9px 4px; border: 0; background: none; color: #5B6577; font: 700 13px/1 Manrope, sans-serif; }
 
-    :is(.fg-pop textarea, .fg-stk, .fg-btn, .fg-seg button, .fg-dot, .pf-brand a, .fg-bench input, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
+    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-bench input, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) {
-      .fg-btn:hover { background: #0F4AD0; } .fg-stk:not(.held):hover { scale: 1.06; } .fg-tool:hover { background: #2A2E37; } .fg-seg button:hover { color: #155DFC; }
+      .fg-stk:not(.held):hover { scale: 1.06; } .fg-tool:hover { background: #2A2E37; } .fg-seg button:hover { color: #155DFC; }
       .fg-cap:hover, .fg-cap:hover span { color: #155DFC; } .fg-cap:hover span { transform: translateX(4px); }
     }
     @media (max-width: 879px) {
@@ -218,7 +216,7 @@
   }
 
   function bench() {
-    const N = 24, art = $('#fg-bench-art'), input = $('#fg-layer'), out = $('#fg-layer-out'), send = $('#fg-send');
+    const N = 24, art = $('#fg-bench-art'), input = $('#fg-layer'), out = $('#fg-layer-out');
     fetch('/assets/build-bench.svg').then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((svg) => {
       const root = art.attachShadow({ mode: 'open' }); // keeps the drawing's own styles off the page
       root.innerHTML = `${svg}<style>
@@ -240,22 +238,22 @@
         rects.forEach((r, i) => r.classList.toggle('in', i < n));
         gantry.style.transform = `translateY(${12 - n * 5}px)`;
       };
-      const stop = () => { clearInterval(timer); timer = 0; pic.classList.remove('going'); send.textContent = 'Send it'; };
+      const stop = () => { clearInterval(timer); timer = 0; pic.classList.remove('going'); };
       const hop = () => { if (!reduce.matches) critter.animate([{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-6deg)', offset: .4 }, { transform: 'none' }], { duration: 420, easing: OUT, iterations: 2 }); };
-      const done = () => { stop(); set(N, 'Done'); send.textContent = 'Print again'; hop(); };
-      send.addEventListener('click', () => {
-        if (timer) { stop(); return; }
-        if (reduce.matches) { done(); return; }
-        let n = +input.value >= N ? 0 : +input.value;
-        set(n); send.textContent = 'Stop'; pic.classList.add('going');
-        timer = setInterval(() => { if (++n >= N) done(); else set(n); }, 140);
-      });
+      const done = () => { stop(); set(N, 'Done'); hop(); };
       input.addEventListener('input', () => { stop(); set(+input.value); });
       gadget.setAttribute('role', 'button'); gadget.setAttribute('tabindex', '0'); gadget.setAttribute('aria-label', 'Tap the Muse gadget');
       pic.setAttribute('role', 'group');
       gadget.addEventListener('click', hop);
       gadget.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hop(); } });
+      if (reduce.matches) { set(N, 'Done'); return; }
       set(0);
+      onSeen(art, () => { // prints once by itself; moving the slider takes over
+        if (input.matches(':focus')) return;
+        let n = 0;
+        pic.classList.add('going');
+        timer = setInterval(() => { if (++n >= N) done(); else set(n); }, 140);
+      });
     }).catch(() => { $('.fg-bench-bar').hidden = true; $('.fg-bench-bar').style.display = 'none'; }); // the plain picture stays
   }
 
