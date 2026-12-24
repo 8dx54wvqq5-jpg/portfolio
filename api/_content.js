@@ -39,7 +39,7 @@ Design engineer and senior product design roles at companies building complex to
 exports.projects = [
   {
     path: '/dispute-workspace', name: 'Disputes Workspace', thumb: 'dws-thumb-hero.webp', line: 'Fiserv · card disputes',
-    facts: `Redesigned how card-issuing banks handle fraud, non-fraud, pre-dispute and chargeback cases. I was the sole UX designer.
+    facts: `Redesigned how card-issuing banks handle fraud, non-fraud, pre-dispute and chargeback cases. I was the sole UX designer, for 2 years.
 - Brought four fragmented tool interactions into one primary workspace. Never say the old systems were retired or replaced.
 - Task steps down 33% (6 to 4), screens per case down 37% (8 to 5), navigation depth down 50% (4 levels to 2)
 - Launched for Desjardins and Target with a 100% UAT pass rate and zero UX-related post-launch defects`,
@@ -55,7 +55,7 @@ exports.projects = [
   },
   {
     path: '/360-control', name: '360 Control', thumb: 'c360-thumb-hero.webp', line: 'Fiserv · commercial cards',
-    facts: `UX designer and product owner on the full rewrite of a commercial card platform for Desjardins.
+    facts: `UX designer and product owner on the full rewrite of a commercial card platform for Desjardins, for 14 months.
 - Role-based navigation for Issuer Admin, Fiserv Admin, Program Admin and Cardholder
 - Phase 1 delivered by April 2026, ahead of the June 2026 conversion deadline
 - English and Canadian French, web and iOS. No measured task-time numbers.`,
