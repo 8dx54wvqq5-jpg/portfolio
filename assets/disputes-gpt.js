@@ -123,8 +123,13 @@
       <div class="dg-row"><button class="pri" data-go="seat">Switch seats: be the agent</button><button class="txt" data-go="welcome">Pick another story</button></div>`, '');
   }
   function seat() {
+    // one word from this story for each level; a Low field may have no words behind it
+    const said = ['High', 'Medium', 'Low'].reduce((t, lv, n) => {
+      const word = call.fields.find((f) => f[2] === lv)[3];
+      return word ? t.replace(word, `<mark class="on" style="--n:${n}">${word}</mark>`) : t;
+    }, call.say);
     show(0, `<h3>Now you are the agent on that call</h3><p>You type what the customer tells you. Disputes GPT reads it, fills in the dispute form, and says how sure it is about each field.</p>
-      <div class="dg-hero"><div class="dg-say">“I was charged <mark class="on" style="--n:0">$47.50</mark> <mark class="on" style="--n:1">twice</mark> for the same <mark class="on" style="--n:2">Uber</mark> ride.”</div>
+      <div class="dg-hero"><div class="dg-say">“${said}”</div>
       <svg viewBox="0 0 40 145" fill="none" stroke="#1A56DB" stroke-width="1.5" aria-hidden="true"><path pathLength="1" style="--n:0" d="M2 72C20 72 20 22 38 22"/><path pathLength="1" style="--n:1" d="M2 72h36"/><path pathLength="1" style="--n:2" d="M2 72c18 0 18 51 36 51"/></svg>
       <div class="dg-mini"><div style="--n:0">Review and accept <span class="lv High">High</span></div><div style="--n:1">Check the evidence <span class="lv Medium">Medium</span></div><div style="--n:2">Ask, then decide <span class="lv Low">Low</span></div></div></div>
       <p><b>It never approves or denies a dispute.</b> That stays with you.</p>
