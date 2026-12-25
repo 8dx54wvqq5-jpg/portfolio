@@ -1,6 +1,6 @@
 /* Cards on Home and Work that play their main idea on hover. Mouse only, and nothing is loaded or built before the first hover.
    data-wipe="<wireframe image>" (Banfield): shows the early wireframe, then the final screen wipes back over it.
-   data-play="intake | tools | grid | system | quotes | score" (AI Intake, Disputes Workspace, 360 Control, Design System, CPQ, Food Safety): draws over the thumbnail in the thumbnail's
+   data-play="intake | tools | grid | system | quotes | score | picks" (AI Intake, Disputes Workspace, 360 Control, Design System, CPQ, Food Safety, Engage): draws over the thumbnail in the thumbnail's
    own 1760 x 800 units, then clears. If a thumbnail is exported again, check the positions below. */
 (function () {
   if (window.__cardWipe) return;
@@ -61,7 +61,31 @@
   // CPQ quote rows and Food Safety check rows, all sample data
   const quote = (y, name, status, ink, fill, more = '') => `<g ${more}>${rect(404, y, 952, 86, '#fff', 'stroke="#D5D8DF" stroke-width="2" rx="16"')}${text(434, y + 55, 34, name, 'fill="#101828"')}${rect(1110, y + 17, 216, 52, fill, 'rx="26"')}${text(1218, y + 53, 27, status, `fill="${ink}" text-anchor="middle"`)}</g>`;
   const CHECKS = [['148°F', 827, 127], ['38°F', 840, 114], ['Done', 830, 124]];
+  // Engage survey tiles: name, color, icon in a 40 x 40 box
+  const SUBJECTS = [
+    ['Animals', '#1F7A8C', '<ellipse cx="20" cy="27" rx="8.5" ry="7"/><circle cx="8.500" cy="19" r="3.800"/><circle cx="15.500" cy="12" r="4"/><circle cx="24.500" cy="12" r="4"/><circle cx="31.500" cy="19" r="3.800"/>'],
+    ['Nature', '#3F7D4E', '<path d="M7 34C4 15 16 6 35 6c1 19-8 29-22 26l11-15z"/>'],
+    ['Space', '#3B4BA3', '<circle cx="20" cy="20" r="10"/><ellipse cx="20" cy="20" rx="18" ry="5" fill="none" stroke="#fff" stroke-width="2.500" transform="rotate(-24 20 20)"/>'],
+    ['Physics', '#B5432F', '<path d="M23 3L8 23h10l-3 14 17-21H21z"/>'],
+    ['Adventure', '#7B4B94', '<path d="M3 33L16 9l7 12 4-6 10 18z"/>'],
+    ['History', '#8A6100', '<path d="M6 34V12h5v4h5v-4h8v4h5v-4h5v22H24v-8a4 4 0 0 0-8 0v8z"/>'],
+  ];
+  const tile = ([name, color, icon], i) => { const x = 404 + (i % 3) * 324, y = 194 + (i / 3 | 0) * 252; return rect(x, y, 304, 232, '#FFE9D2', 'rx="24"') + rect(x, y, 304, 232, '#8A4400', 'rx="24" data-on opacity="0"') + rect(x + 84, y + 24, 136, 128, color, 'rx="18"') + `<g fill="#fff" transform="translate(${x + 102} ${y + 38}) scale(2.500)">${icon}</g>` + text(x + 152, y + 200, 34, name, 'fill="#101828" text-anchor="middle"') + text(x + 152, y + 200, 34, name, 'fill="#fff" text-anchor="middle" data-on opacity="0"'); };
   const scenes = {
+    // the student taps pictures in the survey, and those taps lead to the home screen in the thumbnail
+    picks: {
+      svg: rect(370, 98, 1020, 702, '#fff') + text(408, 160, 40, 'What do you like?', 'fill="#101828"') + SUBJECTS.map(tile).join('') + frame + `<g data-hand>${cursor(635, 352, 166, '#101828', 'student')}</g>`,
+      run(svg, go) {
+        const on = svg.querySelectorAll('[data-on]'), stops = [[0, 0], [-75, -50], [574, -50], [250, 202], [0, 0]];
+        const hand = (i, delay, duration) => svg.querySelector('[data-hand]').animate({ transform: [stops[i], stops[i + 1]].map(([x, y]) => `translate(${x}px, ${y}px)`) }, { delay, duration, easing: INOUT, fill: 'forwards' });
+        [0, 2, 4].forEach((k, i) => {
+          hand(i, 200 + i * 600, 380);
+          [0, 1].forEach((j) => go(on[k * 2 + j], { opacity: [0, 1] }, { delay: 580 + i * 600, duration: 120, easing: 'ease' }));
+        });
+        hand(3, 2050, 380);
+        return 2450;
+      },
+    },
     // the broker picks Duplicate quote and the copy opens a gap in the list, ready to edit
     quotes: {
       svg: rect(370, 98, 1020, 702, '#fff') + rect(370, 98, 1020, 86, '#1F5FBF') + text(408, 153, 36, 'My quotes', 'fill="#fff"')
