@@ -1,6 +1,6 @@
 /* Cards on Home and Work that play their main idea on hover. Mouse only, and nothing is loaded or built before the first hover.
    data-wipe="<wireframe image>" (Banfield): shows the early wireframe, then the final screen wipes back over it.
-   data-play="intake | tools | grid | system" (AI Intake, Disputes Workspace, 360 Control, Design System): draws over the thumbnail in the thumbnail's
+   data-play="intake | tools | grid | system | quotes | score" (AI Intake, Disputes Workspace, 360 Control, Design System, CPQ, Food Safety): draws over the thumbnail in the thumbnail's
    own 1760 x 800 units, then clears. If a thumbnail is exported again, check the positions below. */
 (function () {
   if (window.__cardWipe) return;
@@ -50,7 +50,46 @@
     [1202, 552, 104, 56, 22, -10, 4, '#ECEDF1', '#98A2B3', 6, '18%', '#344054', 28, 'Georgia, serif'],
     [416, 644, 928, 124, 0, 14, 1, '#F5F5F5', '#BDBDBD', 0, 'Duplicate charge?', '#666', 36, 'Georgia, serif'],
   ];
+  // CPQ quote rows and Food Safety check rows, all sample data
+  const quote = (y, name, status, ink, fill, more = '') => `<g ${more}>${rect(404, y, 952, 86, '#fff', 'stroke="#D5D8DF" stroke-width="2" rx="16"')}${text(434, y + 55, 34, name, 'fill="#101828"')}${rect(1110, y + 17, 216, 52, fill, 'rx="26"')}${text(1218, y + 53, 27, status, `fill="${ink}" text-anchor="middle"`)}</g>`;
+  const CHECKS = [['148°F', 827, 127], ['38°F', 840, 114], ['Done', 830, 124]];
   const scenes = {
+    // the broker picks Duplicate quote and the copy opens a gap in the list, ready to edit
+    quotes: {
+      svg: rect(370, 98, 1020, 702, '#fff') + rect(370, 98, 1020, 86, '#1F5FBF') + text(408, 153, 36, 'My quotes', 'fill="#fff"')
+        + quote(206, 'Harbor Dental', 'Complete', '#0B6B3A', '#D6F5E3')
+        + quote(306, 'Harbor Dental copy', 'In progress', '#8A4B00', '#FFEBC2', 'data-copy')
+        + `<g data-down>${quote(306, 'Oak Bakery', 'In progress', '#8A4B00', '#FFEBC2')}${quote(406, 'Pine Garage', 'Complete', '#0B6B3A', '#D6F5E3')}</g>`
+        + rect(1492, 336, 252, 70, '#155DFC', 'rx="14" data-pick') + text(1510, 381, 28, 'Duplicate quote', 'fill="#fff" textLength="219" lengthAdjust="spacingAndGlyphs" data-pick')
+        + frame + cursor(1091, 132, 144, '#0B6B4F', 'broker'),
+      run(svg, go) {
+        svg.querySelectorAll('[data-pick]').forEach((p) => go(p, { opacity: [0, 1, 1, 0] }, { delay: 450, duration: 700, easing: 'ease' }));
+        go(svg.querySelector('[data-down]'), { transform: ['none', 'translateY(100px)'] }, { delay: 800, duration: 380, easing: INOUT });
+        go(svg.querySelector('[data-copy]'), { opacity: [0, 1], transform: ['translateY(-100px)', 'none'] }, { delay: 820, duration: 420, easing: OUT });
+        return 2300;
+      },
+    },
+    // each check is logged, and the score grows with it. The grade and the rank come last.
+    score: {
+      svg: CHECKS.map(([, x, w], i) => `<g data-todo>${rect(438, 266 + i * 136, 52, 52, '#fff')}${rect(444, 272 + i * 136, 40, 40, '#fff', 'stroke="#98A2B3" stroke-width="4" rx="16"')}${rect(x - 3, 261 + i * 136, w + 6, 64, '#fff')}</g>`).join('')
+        + rect(1030, 252, 296, 222, '#fff') + '<g fill="none" stroke-width="26"><circle cx="1178" cy="360.500" r="87" stroke="#E7E9EE"/><circle data-ring cx="1178" cy="360.500" r="87" stroke="#1F8A4C" pathLength="100" stroke-dasharray="100" transform="rotate(-90 1178 360.500)"/></g>'
+        + ['0%', '32%', '64%', '96%'].map((n) => text(1178, 378, 51, n, 'fill="#101828" text-anchor="middle" data-n')).join('')
+        + rect(1014, 560, 148, 122, '#fff', 'data-last') + rect(1194, 560, 148, 122, '#fff', 'data-last')
+        + frame + cursor(967, 112, 262, '#1F6B2C', 'store manager'),
+      run(svg, go) {
+        const all = (s) => svg.querySelectorAll(s), n = all('[data-n]'), ring = svg.querySelector('[data-ring]');
+        n.forEach((t, i) => i && (t.style.opacity = 0));
+        all('[data-todo]').forEach((g, i) => {
+          const at = 400 + i * 480;
+          go(g, { opacity: [1, 0] }, { delay: at, duration: 180, easing: 'ease' });
+          ring.animate({ strokeDashoffset: [100 - i * 32, 68 - i * 32] }, { delay: at + 80, duration: 380, easing: OUT, fill: i ? 'forwards' : 'both' });
+          n[i].animate({ opacity: [1, 0] }, { delay: at + 180, duration: 60, fill: 'forwards' });
+          n[i + 1].animate({ opacity: [0, 1] }, { delay: at + 220, duration: 100, fill: 'forwards' });
+        });
+        all('[data-last]').forEach((r, i) => go(r, { opacity: [1, 0] }, { delay: 1800 + i * 160, duration: 220, easing: 'ease' }));
+        return 2500;
+      },
+    },
     // before: every part has its own look and place. After: each one moves onto the sheet and takes the shared style.
     system: {
       svg: rect(370, 98, 1020, 702, '#fff', 'data-cover') + PARTS.map(part).join('') + frame + cursor(643, 402, 180, '#C11574', 'designer'),
