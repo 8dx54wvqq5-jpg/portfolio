@@ -136,20 +136,29 @@
         return 2200;
       },
     },
-    // the customer's words light up one by one, and each fills a field that is already in the thumbnail
+    // two of the customer's words fill the fields they support. No word settles the reason code, so the agent picks it.
     intake: {
-      svg: rect(412, 126, 900, 72, '#fff') + rect(660, 134, 172, 56, '#C3F0DA', 'rx="8" data-w') + rect(1050, 134, 132, 56, '#FBE48A', 'rx="8" data-w') + rect(842, 134, 134, 56, '#FBCFCF', 'rx="8" data-w')
-        + [['“Charged', 420, 224], ['$47.50', 666, 160], ['twice', 848, 122], ['by', 988, 54], ['Uber”', 1056, 142]].map(([w, x, l]) => text(x, 178, 47, w, `fill="#101828" textLength="${l}" lengthAdjust="spacingAndGlyphs"`)).join('')
-        + [262, 411, 560].map((y) => rect(446, y, 420, 56, '#fff', 'data-v') + rect(1130, y - 26, 186, 74, '#fff', 'data-c')).join(''),
+      svg: rect(412, 126, 900, 72, '#fff') + rect(660, 134, 138, 56, '#C3F0DA', 'rx="8" data-w') + rect(874, 134, 126, 56, '#FBE48A', 'rx="8" data-w')
+        + [['“Charged', 420, 224], ['twice', 668, 122], ['by', 808, 54], ['Uber”', 880, 142]].map(([w, x, l]) => text(x, 178, 47, w, `fill="#101828" textLength="${l}" lengthAdjust="spacingAndGlyphs"`)).join('')
+        + [262, 411].map((y) => rect(446, y, 420, 56, '#fff', 'data-v')).join('') + rect(446, 556, 420, 68, '#fff')
+        + [['10.4', 452, 122], ['12.6.1', 590, 146]].map(([w, x, l], i) => `<g data-o>${rect(x, 560, l, 58, '#fff', 'stroke="#98A2B3" stroke-width="3" rx="12"')}${i ? rect(x, 560, l, 58, '#155DFC', 'rx="12" data-pick') : ''}${text(x + l / 2, 601, 34, w, 'fill="#101828" text-anchor="middle"')}${i ? text(x + l / 2, 601, 34, w, 'fill="#fff" text-anchor="middle" data-pick') : ''}</g>`).join('')
+        + [262, 411, 560].map((y) => rect(1130, y - 26, 186, 74, '#fff', 'data-c')).join('')
+        + rect(412, 646, 960, 154, '#fff') + rect(420, 663, 264, 81, '#155DFC', 'rx="16"') + text(552, 714, 30, 'Confirm', 'fill="#fff" text-anchor="middle"')
+        + frame + `<g data-hand>${cursor(651, 668, 273, '#6D3BF5', 'human decides')}</g>`,
       run(svg, go) {
-        const w = svg.querySelectorAll('[data-w]'), v = svg.querySelectorAll('[data-v]'), c = svg.querySelectorAll('[data-c]');
-        [0, 1, 2].forEach((i) => {
+        const all = (s) => svg.querySelectorAll(s), w = all('[data-w]'), v = all('[data-v]'), c = all('[data-c]'), hand = svg.querySelector('[data-hand]');
+        [0, 1].forEach((i) => {
           const at = 350 + i * 480;
           go(w[i], { transform: ['scaleX(0)', 'none'] }, { delay: at, duration: 240, easing: OUT }, 'left');
           go(v[i], { transform: ['none', 'scaleX(0)'] }, { delay: at + 140, duration: 300, easing: OUT }, 'right');
           go(c[i], { opacity: [1, 0] }, { delay: at + 300, duration: 180, easing: 'ease' });
         });
-        return 2300;
+        all('[data-o]').forEach((o) => go(o, { opacity: [0, 1] }, { delay: 1400, duration: 200, easing: 'ease' }));
+        go(c[2], { opacity: [1, 0] }, { delay: 1500, duration: 180, easing: 'ease' });
+        hand.animate({ transform: ['none', 'translate(50px, -62px)'] }, { delay: 1800, duration: 380, easing: INOUT, fill: 'forwards' });
+        all('[data-pick]').forEach((p) => go(p, { opacity: [0, 1] }, { delay: 2200, duration: 120, easing: 'ease' }));
+        hand.animate({ transform: ['translate(50px, -62px)', 'none'] }, { delay: 2650, duration: 340, easing: INOUT, fill: 'forwards' });
+        return 3050;
       },
     },
     // before: the agent jumps from intake to step 3 and back to 2. After: the tools join up and the steps run in order.
