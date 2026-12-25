@@ -31,7 +31,15 @@
 
   const STEPS = ['Intake', 'Review', 'Fraud', 'Chargeback'], mid = (i) => 511 + i * 250; // four tools in a row
   const leg = (d, x, y, turn, fill) => `<g data-leg><path d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="${fill}" stroke-width="7"/><path d="M12 0l-28-15v30z" fill="${fill}" transform="translate(${x} ${y}) rotate(${turn})"/></g>`;
-  const TABS = ['Users', 'Cards', 'Transactions', 'Logs'];
+  // the 360 Control table, sample data. The Users rows are the ones in the thumbnail.
+  const GOOD = ['#0B6B3A', '#D6F5E3'], WAIT = ['#8A4B00', '#FFEBC2'], STOP = ['#A3162A', '#FFDDE1'];
+  const TABS = {
+    Users: [['Omar Haddad', 'Program admin', 'Active', GOOD], ['June Castillo', 'Cardholder', 'Active', GOOD], ['Ravi Menon', 'Cardholder', 'Invited', WAIT], ['Elise Roy', 'Cardholder', 'Locked', STOP]],
+    Cards: [['Card 1234', 'Omar Haddad', 'Active', GOOD], ['Card 5678', 'June Castillo', 'Active', GOOD], ['Card 2468', 'Ravi Menon', 'Ordered', WAIT], ['Card 1357', 'Elise Roy', 'Locked', STOP]],
+    Transactions: [['Nova Travel', '$84.10', 'Posted', GOOD], ['Oak Bakery', '$12.50', 'Pending', WAIT], ['Pine Garage', '$310.00', 'Posted', GOOD], ['Elm Studio', '$95.00', 'Declined', STOP]],
+    'Audit logs': [['Limit changed', 'Omar Haddad', 'Today', GOOD], ['Card locked', 'Omar Haddad', 'Today', GOOD], ['User invited', 'June Castillo', 'Monday', WAIT], ['Card ordered', 'June Castillo', 'Monday', WAIT]],
+  };
+  const tableRow = ([name, more, status, [ink, fill]], i) => { const y = 304 + i * 104, w = status.length * 15 + 54; return rect(405, y + 1, 950, 90, '#fff', 'stroke="#D5D8DF" stroke-width="2" rx="19"') + text(432, y + 57, 32, name, 'fill="#101828"') + text(832, y + 57, 28, more, 'fill="#4A5565" font-weight="700"') + rect(1334 - w, y + 18, w, 56, fill, 'rx="28"') + text(1334 - w / 2, y + 56, 28, status, `fill="${ink}" text-anchor="middle"`); };
   // one part of the Design System sheet: the finished part is cut from the thumbnail, the old look sits on top of it
   // x, y, w, h: its place in the thumbnail. dx, dy, turn: where it starts. The rest is the old look.
   const part = ([x, y, w, h, dx, dy, turn, fill, stroke, rx, words, ink, size, font]) => `<g data-p="translate(${dx}px, ${dy}px) rotate(${turn}deg)" data-mid="${x + w / 2}px ${y + h / 2}px"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="/assets/ds-thumb-hero.webp" width="1760" height="800"/></svg><g data-old>${rect(x - 3, y - 3, w + 6, h + 6, '#fff')}${rect(x + 2, y + 2, w - 4, h - 4, fill, `stroke="${stroke}" stroke-width="3" rx="${rx}"`)}${text(x + w / 2, y + h / 2 + size * .35, size, words, `fill="${ink}" text-anchor="middle" font-family="${font || 'Manrope, sans-serif'}"`)}</g></g>`;
@@ -122,11 +130,11 @@
     },
     // before: the agent jumps from intake to step 3 and back to 2. After: the tools join up and the steps run in order.
     tools: {
-      svg: rect(368, 96, 1024, 720, '#F1F2F5')
+      svg: rect(368, 96, 1024, 720, '#F1F2F5') + '<g transform="translate(0 60)">'
         + STEPS.map((name, i) => `<g data-t>${rect(400 + i * 250, 290, 222, 190, '#fff', 'stroke="#C9CED8" stroke-width="3" rx="14"')}<circle cx="${mid(i)}" cy="362" r="42" fill="#98A2B3"/><circle data-r cx="${mid(i)}" cy="362" r="42" fill="#B42318"/><circle data-b cx="${mid(i)}" cy="362" r="42" fill="#155DFC"/>${text(mid(i), 379, 46, i + 1, 'fill="#fff" text-anchor="middle"')}${text(mid(i), 452, 32, name, 'fill="#101828" text-anchor="middle"')}</g>`).join('')
         + `<g data-jumps>${leg('M511 274C511 130 1011 130 1011 262', 1011, 262, 90, '#B42318')}${leg('M1011 496C1011 600 761 600 761 508', 761, 508, 270, '#B42318')}${leg('M761 274C761 130 1261 130 1261 262', 1261, 262, 90, '#B42318')}</g>`
         + `<g data-run>${[0, 1, 2].map((i) => leg(`M${573 + i * 222} 240h166`, 743 + i * 222, 240, 0, '#155DFC')).join('')}</g>`
-        + frame + cursor(1131, 508, 253, '#101828', 'dispute agent'),
+        + '</g>' + frame + cursor(1083, 116, 252, '#101828', 'dispute agent'),
       run(svg, go) {
         const all = (s) => svg.querySelectorAll(s), r = all('[data-r]'), b = all('[data-b]');
         const line = (g, delay, duration) => { go(g, { opacity: [0, 1] }, { delay, duration: 40 }); go(g.firstChild, { strokeDashoffset: [1, 0] }, { delay, duration, easing: INOUT }); go(g.lastChild, { opacity: [0, 1] }, { delay: delay + duration * .8, duration: 80 }); };
@@ -142,19 +150,19 @@
     },
     // one table: the tab moves, the rows change
     grid: {
-      svg: rect(420, 220, 970, 590, '#fff') + rect(462, 250, 196, 66, '#E3EDFF', 'rx="12" data-tab')
-        + TABS.map((t, i) => text(560 + i * 224, 294, 32, t, 'fill="#101828" text-anchor="middle"')).join('') + rect(446, 340, 918, 3, '#D5D9E0')
-        + TABS.map((t, k) => `<g data-rows opacity="${k ? 0 : 1}">${[0, 1, 2, 3].map((r) => rect(470, 386 + r * 104, 150 + ((k * 67 + r * 91) % 130), 24, '#344054', 'rx="12"') + rect(800, 386 + r * 104, 110 + ((k * 83 + r * 47) % 120), 24, '#C9CED8', 'rx="12"') + rect(1150, 378 + r * 104, 150, 40, (k + r) % 3 ? '#D7F3E6' : '#FDEBC1', 'rx="20"') + rect(446, 446 + r * 104, 918, 2, '#ECEDF1')).join('')}</g>`).join('')
-        + frame + cursor(1052, 482, 237, '#D9480F', 'issuer admin'),
+      svg: rect(370, 200, 1020, 590, '#fff') + rect(404, 204, 226, 72, '#E3EDFF', 'rx="16" data-tab')
+        + Object.keys(TABS).map((t, i) => text(517 + i * 242, 250, 30, t, 'fill="#364153" text-anchor="middle"')).join('')
+        + Object.values(TABS).map((rows, k) => `<g data-rows opacity="${k ? 0 : 1}">${rows.map(tableRow).join('')}</g>`).join('')
+        + frame + cursor(1083, 104, 238, '#C2410C', 'issuer admin'),
       run(svg, go) {
         const tab = svg.querySelector('[data-tab]'), rows = svg.querySelectorAll('[data-rows]');
         for (let i = 1; i < 4; i++) {
-          const at = i * 480;
-          go(tab, { transform: [`translateX(${(i - 1) * 224}px)`, `translateX(${i * 224}px)`] }, { delay: at, duration: 260, easing: INOUT, fill: 'forwards' });
+          const at = i * 620 - 200;
+          go(tab, { transform: [`translateX(${(i - 1) * 242}px)`, `translateX(${i * 242}px)`] }, { delay: at, duration: 260, easing: INOUT, fill: 'forwards' });
           go(rows[i - 1], { opacity: [1, 0] }, { delay: at, duration: 120, easing: 'ease', fill: 'forwards' });
           go(rows[i], { opacity: [0, 1], transform: ['translateY(14px)', 'none'] }, { delay: at + 90, duration: 240, easing: OUT, fill: 'forwards' });
         }
-        return 2050;
+        return 2500;
       },
     },
   };
