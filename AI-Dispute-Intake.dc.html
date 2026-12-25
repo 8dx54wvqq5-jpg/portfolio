@@ -41,6 +41,7 @@
 <script defer src="/assets/chatbot.js?v=20261223b"></script>
 <script defer src="/assets/cursor.js"></script>
 <script defer src="/assets/reveal.js"></script>
+<script defer src="/assets/explain.js"></script>
 
 </head>
 <body>
@@ -325,6 +326,8 @@
             <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">The audit-log table: one row per decision</h3>
             <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">Each row captures the full interaction: what the AI suggested, how confident it was, what the human did, the value that was committed, and when. A compliance reviewer reads it top to bottom. A product analyst reads it down the columns.</p>
 
+            <div class="ex-log">
+            <div class="ex-seg" role="group" aria-label="Read the log as"><button type="button" data-ex-read="across" aria-pressed="false">Compliance reviewer</button><button type="button" data-ex-read="down" aria-pressed="false">Product analyst</button></div>
             <div style="border: 1px solid #E2E4E9; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px -16px rgba(16,24,40,0.22); background: #FFFFFF;">
               <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #FAFBFC; border-bottom: 1px solid #ECEDF1;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282;">Reports / Audit log / Case 8842-013</span>
@@ -372,13 +375,15 @@
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #101828;">10.4</td>
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5;"><span style="background: #FEF3F2; color: #B42318; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 999px;">LOW</span></td>
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #B42318; font-weight: 700;">Overridden</td>
-                      <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #101828;">12.6.1 <span style="font-family: 'JetBrains Mono', monospace; color: #9AA0AC; font-size: 11px;">(reason logged)</span></td>
+                      <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; color: #101828;">12.6.1 <span class="ex-reason" style="font-family: 'JetBrains Mono', monospace; color: #6A7282; font-size: 11px;">(reason logged)</span></td>
                       <td style="padding: 12px 16px; border-bottom: 1px solid #F1F2F5; font-family: 'JetBrains Mono', monospace; color: #6A7282; font-size: 11px;">14:03:02</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <div style="padding: 12px 18px; background: #FAFBFC; border-top: 1px solid #ECEDF1; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #6A7282;">every row is reconstructable end to end · the override on row 4 carries a logged reason</div>
+            </div>
+            <p class="ex-note" aria-live="polite"><span class="ex-when-idle">Pick a reader to see what each one looks for.</span><span class="ex-when-across">Reads one row at a time: what the AI said, what the agent did, and the reason when they disagreed.</span><span class="ex-when-down">Compares two columns. In these four rows the agent kept every High and Medium suggestion and overrode the only Low one.</span></p>
             </div>
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 12px;">recreated audit-log table: AI suggestion, confidence, human action, final value, and timestamp, one row per field decision</div>
           </div>

@@ -1,5 +1,6 @@
-/* Five small explanations inside the case studies: a live color token (DS), a wireframe wipe (Banfield),
-   a check that travels to a store ranking (Food Safety), four tools joining up (DWS) and two bars (CPQ).
+/* Small explanations inside the case studies: a live color token and a token finder (DS), a wireframe wipe (Banfield),
+   a check that travels to a store ranking (Food Safety), four tools joining up (DWS), two bars (CPQ),
+   one grid for four kinds of row (360 Control) and an audit log with two readers (AI Intake).
    The markup lives in each page. Without this file, or if x-dc rebuilds the nodes, a page shows the finished state. */
 (function () {
   if (window.__explainInit) return;
@@ -14,9 +15,9 @@
     .ex *, .ex *::after, .ex-wipe *::after { box-sizing: border-box; }
     .ex-label { margin: 0 0 14px; font: 500 12px/1.4 ${MONO}; color: #5B6577; }
     .ex-note { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #4A5565; }
-    .ex button { font-family: inherit; }
-    .ex button:active { transform: scale(.97); }
-    .ex button:focus-visible { outline: 3px solid #155DFC; outline-offset: 2px; }
+    :is(.ex, .ex-log) button { font-family: inherit; }
+    :is(.ex, .ex-log) button:active { transform: scale(.97); }
+    :is(.ex, .ex-log) button:focus-visible { outline: 3px solid #155DFC; outline-offset: 2px; }
 
     /* DS: one token, five places */
     .ex-tok { --tok: #155DFC; }
@@ -91,10 +92,59 @@
     .ex-bars .ex-after i { width: 55.56%; background: #00704B; transition-delay: 250ms; } .ex-bars .ex-after b { color: #00704B; transition-delay: 750ms; }
     .ex-wait .ex-bars i { transform: scaleX(0); } .ex-wait .ex-bars b { opacity: 0; }
 
+    /* 360 Control: one grid, four kinds of row. Search and filter stay on when the tab changes. */
+    .ex-seg { flex-wrap: wrap; }
+    .ex-frame { min-height: 306px; /* holds its height, so filtering never moves the page */ border: 1px solid #E2E4E9; border-radius: 8px; overflow: hidden; color: #101828; }
+    .ex-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #E2E4E9; background: #FAFBFC; }
+    .ex-bar input { flex: 1 1 140px; min-width: 0; max-width: 240px; height: 44px; padding: 0 12px; border: 1px solid #8A93A3; border-radius: 8px; background: #fff; color: #101828; font: 500 16px/1 Manrope, sans-serif; }
+    .ex-bar input:focus-visible { outline: 3px solid #155DFC; outline-offset: 1px; }
+    .ex-filter { min-height: 44px; padding: 0 14px; border: 1px solid #D5D9E0; border-radius: 8px; background: #fff; color: #364153; font-size: 13.5px; font-weight: 700; transition: transform 140ms ${OUT}, border-color 140ms ease, background-color 140ms ease, color 140ms ease; }
+    .ex-filter[aria-pressed="true"] { border-color: #155DFC; background: #EFF6FF; color: #155DFC; }
+    .ex-count { margin-left: auto; font: 12px/1.4 ${MONO}; color: #5B6577; white-space: nowrap; }
+    .ex-grid table { display: none; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; text-align: left; }
+    .ex-grid caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ex-grid:not([data-tab]) [data-ex-view="users"], .ex-grid[data-tab="users"] [data-ex-view="users"], .ex-grid[data-tab="cards"] [data-ex-view="cards"], .ex-grid[data-tab="transactions"] [data-ex-view="transactions"], .ex-grid[data-tab="logs"] [data-ex-view="logs"] { display: table; }
+    .ex-grid th { padding: 10px 14px; border-bottom: 1px solid #E2E4E9; font: 600 12px/1.4 ${MONO}; color: #5B6577; }
+    .ex-grid td { height: 48px; padding: 0 14px; border-bottom: 1px solid #F1F2F5; overflow-wrap: anywhere; line-height: 1.3; }
+    .ex-grid td:first-child { font-weight: 700; } .ex-grid tr.ex-hide { display: none; }
+        .ex-st { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #F1F2F5; color: #4A5565; font-size: 12px; font-weight: 700; line-height: 1.4; }
+    .ex-st-ok { background: #E6F6F0; color: #00704B; } .ex-st-warn { background: #FFFAEB; color: #93370D; }
+    .ex-none { display: none; margin: 0; padding: 28px 14px; font-size: 14px; color: #4A5565; } .ex-empty .ex-none { display: block; }
+    @container (max-width: 520px) { .ex-grid :is(th, td):nth-child(3) { display: none; } .ex-grid table { font-size: 13px; } .ex-grid :is(th, td) { padding-inline: 6px; } .ex-grid :is(th, td):first-child { padding-left: 12px; } .ex-grid td { height: 52px; } .ex-frame { min-height: 390px; } .ex-grid .ex-seg { display: grid; grid-template-columns: 1fr 1fr; } }
+
+    /* AI Intake: one log, two readers */
+    .ex-log td, .ex-log th { transition: opacity 240ms ease, background-color 240ms ease; }
+    .ex-log .ex-note span { display: none; } .ex-log:not([data-read]) .ex-when-idle, .ex-log[data-read="across"] .ex-when-across, .ex-log[data-read="down"] .ex-when-down { display: inline; }
+    .ex-log[data-read="down"] :is(td, th):not(:nth-child(3), :nth-child(4)) { opacity: .4; }
+    .ex-log[data-read="down"] :is(td, th):is(:nth-child(3), :nth-child(4)) { background: #F5F8FF; }
+    .ex-log[data-read="down"] tr:last-child td:is(:nth-child(3), :nth-child(4)) { background: #FEE4E2; }
+    .ex-log[data-read="across"] tbody td:first-child { box-shadow: inset 3px 0 0 #155DFC; }
+    .ex-reason { padding: 2px 6px; margin-left: -2px; border-radius: 4px; transition: background-color 240ms ease; }
+    .ex-log[data-read="across"] .ex-reason { background: #DBE8FF; color: #1E3A8A !important; }
+
+    @media (max-width: 520px) { .ex-log .ex-seg { display: grid; grid-template-columns: 1fr 1fr; } .ex-log .ex-seg button { padding: 0 4px; font-size: 13px; } }
+
+    /* DS: parts and tokens point at each other. Values match the token export on the page. */
+    .ex-spec-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    @container (min-width: 600px) { .ex-spec-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+    .ex-panel { display: grid; gap: 16px; justify-items: start; padding: 16px; border: 1px solid #D5D9E0; border-radius: 10px; background: #fff; transition: box-shadow 160ms ease; }
+    .ex-panel.ex-on { box-shadow: inset 0 0 0 16px #DBE8FF; }
+    .ex-panel button { position: relative; padding: 0; border: 0; background: none; color: #101828; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; outline: 2px solid transparent; outline-offset: 4px; transition: outline-color 160ms ease, transform 140ms ${OUT}; }
+    .ex-panel button::after { content: ""; position: absolute; inset: -8px 0; } /* a taller tap area for the small text */
+    .ex-panel button.ex-on { outline-color: #155DFC; }
+    .ex-panel .ex-ai { justify-self: stretch; padding: 12px 16px; border-radius: 4px; background: #EFF6FF; }
+    .ex-panel .ex-lab { font-size: 12px; font-weight: 600; } .ex-panel .ex-err { color: #D92D20; }
+    .ex-panel .ex-go { padding: 12px 20px; border-radius: 4px; background: #155DFC; color: #fff; font-weight: 700; }
+    .ex-toks { display: grid; gap: 2px; }
+    .ex-toks button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: #364153; font: 500 13px/1.3 ${MONO}; text-align: left; transition: background-color 160ms ease, color 160ms ease, transform 140ms ${OUT}; }
+    .ex-toks button.ex-on { background: #EFF6FF; color: #1249CC; } .ex-toks span { margin-left: auto; color: #5B6577; white-space: nowrap; }
+    .ex-toks i { flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid rgba(16,24,40,.18); border-radius: 4px; } .ex-toks .ex-num { border-style: dashed; border-color: #8A93A3; }
+    @container (max-width: 420px) { .ex-toks button { gap: 8px; padding: 0 6px; font-size: 12px; } }
+
     .ex-wait *, .ex-wait *::after { transition: none !important; }
     @media (max-width: 879px) { .ex { padding: 20px 18px; } }
-    @media (hover: hover) and (pointer: fine) { .ex-sw button:hover { border-color: #101828; } .ex-seg button:not([aria-pressed="true"]):hover { color: #155DFC; } }
-    @media (prefers-reduced-motion: reduce) { .ex, .ex * { transition: none !important; } .ex button:active { transform: none; } }`;
+    @media (hover: hover) and (pointer: fine) { .ex-sw button:hover { border-color: #101828; } .ex-seg button:not([aria-pressed="true"]):hover { color: #155DFC; } .ex-filter:hover { border-color: #155DFC; } }
+    @media (prefers-reduced-motion: reduce) { .ex, .ex *, .ex-log * { transition: none !important; } :is(.ex, .ex-log) button:active { transform: none; } }`;
   document.head.appendChild(style);
 
   function setTools(box, apart) {
@@ -102,16 +152,69 @@
     box.querySelectorAll('[data-ex-tools]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.exTools === 'apart') === apart)));
   }
 
+  // ---- 360 Control: one grid ----
+  const enter = (rows) => { if (!reduce) rows.forEach((r, i) => r.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 200, delay: i * 30, easing: OUT, fill: 'backwards' })); };
+  function grid(box, moved) {
+    const table = box.querySelector(`[data-ex-view="${box.dataset.tab || 'users'}"]`), rows = [...table.tBodies[0].rows];
+    const words = box.querySelector('input').value.trim().toLowerCase(), review = box.querySelector('[data-ex-review]').getAttribute('aria-pressed') === 'true';
+    const fresh = rows.filter((r) => {
+      const text = r.textContent.toLowerCase(), was = r.classList.contains('ex-hide'), hide = !text.includes(words) || (review && !text.includes('needs review'));
+      r.classList.toggle('ex-hide', hide);
+      return !hide && (was || moved);
+    });
+    const left = rows.filter((r) => !r.classList.contains('ex-hide')).length;
+    box.querySelector('.ex-count').textContent = `${left} of ${rows.length}`;
+    box.classList.toggle('ex-empty', !left);
+    enter(fresh);
+  }
+
+  // ---- AI Intake: one log, two readers ----
+  function read(b) {
+    const box = b.closest('.ex-log'), how = box.dataset.read === b.dataset.exRead ? '' : b.dataset.exRead; // a second press puts the table back
+    if (how) box.dataset.read = how; else delete box.dataset.read;
+    box.querySelectorAll('[data-ex-read]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.exRead === how)));
+    const table = box.querySelector('table'), rows = [...table.tBodies[0].rows];
+    rows.forEach((r) => r.getAnimations().forEach((a) => a.cancel()));
+    table.parentElement.scrollTo({ left: how === 'down' ? table.rows[0].cells[2].offsetLeft - 16 : 0, behavior: reduce ? 'auto' : 'smooth' }); // phones: bring the two columns in
+    if (how === 'across' && !reduce) rows.forEach((r, i) => r.animate({ opacity: [.3, 1] }, { duration: 240, delay: 120 + i * 320, easing: 'ease', fill: 'backwards' }));
+  }
+
+  // ---- DS: parts and tokens ----
+  const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+  function point(el) {
+    const box = el.closest('.ex-spec'), token = el.dataset.exToken, uses = token ? [token] : el.dataset.exUses.split(' ');
+    const parts = [...box.querySelectorAll('[data-ex-uses]')].filter((p) => (token ? p.dataset.exUses.split(' ').includes(token) : p === el));
+    box.querySelectorAll('[data-ex-uses]').forEach((p) => p.classList.toggle('ex-on', parts.includes(p)));
+    box.querySelectorAll('[data-ex-token]').forEach((t) => t.classList.toggle('ex-on', uses.includes(t.dataset.exToken)));
+    const names = parts.map((p, i) => (i ? p.dataset.exName[0].toLowerCase() + p.dataset.exName.slice(1) : p.dataset.exName));
+    const text = `${list(names)} ${parts.length > 1 ? 'use' : 'uses'} ${list(uses)}.`, say = box.querySelector('[data-ex-say]');
+    if (say.textContent !== text) say.textContent = text;
+  }
+  const PART = '.ex-spec [data-ex-uses], .ex-spec [data-ex-token]';
+  document.addEventListener('pointerover', (e) => { const el = e.pointerType === 'mouse' && e.target.closest(PART); if (el) point(el); });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest(PART); if (el) point(el); });
+
   document.addEventListener('click', (e) => {
-    const b = e.target.closest && e.target.closest('[data-ex-color], [data-ex-tools]');
+    const b = e.target.closest && e.target.closest('[data-ex-color], [data-ex-tools], [data-ex-tab], [data-ex-review], [data-ex-read], [data-ex-uses], [data-ex-token]');
     if (!b) return;
     const box = b.closest('.ex');
+    if (b.dataset.exRead) { read(b); return; }
+    if (b.dataset.exUses || b.dataset.exToken) { point(b); return; }
+    if (b.dataset.exReview) { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); grid(box); return; }
+    if (b.dataset.exTab) {
+      const moved = (box.dataset.tab || 'users') !== b.dataset.exTab;
+      box.dataset.tab = b.dataset.exTab;
+      box.querySelectorAll('[data-ex-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      grid(box, moved); return;
+    }
     if (b.dataset.exTools) { box.dataset.exTouched = '1'; setTools(box, b.dataset.exTools === 'apart'); return; }
     box.style.setProperty('--tok', b.dataset.exColor);
     box.querySelector('[data-ex-value]').textContent = b.dataset.exColor;
     box.querySelectorAll('[data-ex-color]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   });
   document.addEventListener('input', (e) => {
+    const g = e.target.closest && e.target.closest('.ex-grid');
+    if (g) { grid(g); return; }
     const box = e.target.closest && e.target.closest('.ex-wipe');
     if (!box) return;
     box.getAnimations().forEach((a) => a.cancel()); // the visitor takes over from the nudge
