@@ -1,6 +1,6 @@
 /* Cards on Home and Work that play their main idea on hover. Mouse only, and nothing is loaded or built before the first hover.
    data-wipe="<wireframe image>" (Banfield): shows the early wireframe, then the final screen wipes back over it.
-   data-play="intake | tools | grid" (AI Intake, Disputes Workspace, 360 Control): draws over the thumbnail in the thumbnail's
+   data-play="intake | tools | grid | system" (AI Intake, Disputes Workspace, 360 Control, Design System): draws over the thumbnail in the thumbnail's
    own 1760 x 800 units, then clears. If a thumbnail is exported again, check the positions below. */
 (function () {
   if (window.__cardWipe) return;
@@ -32,7 +32,39 @@
   const STEPS = ['Intake', 'Review', 'Fraud', 'Chargeback'], mid = (i) => 511 + i * 250; // four tools in a row
   const leg = (d, x, y, turn, fill) => `<g data-leg><path d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="${fill}" stroke-width="7"/><path d="M12 0l-28-15v30z" fill="${fill}" transform="translate(${x} ${y}) rotate(${turn})"/></g>`;
   const TABS = ['Users', 'Cards', 'Transactions', 'Logs'];
+  // one part of the Design System sheet: the finished part is cut from the thumbnail, the old look sits on top of it
+  // x, y, w, h: its place in the thumbnail. dx, dy, turn: where it starts. The rest is the old look.
+  const part = ([x, y, w, h, dx, dy, turn, fill, stroke, rx, words, ink, size, font]) => `<g data-p="translate(${dx}px, ${dy}px) rotate(${turn}deg)" data-mid="${x + w / 2}px ${y + h / 2}px"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><image href="/assets/ds-thumb-hero.webp" width="1760" height="800"/></svg><g data-old>${rect(x - 3, y - 3, w + 6, h + 6, '#fff')}${rect(x + 2, y + 2, w - 4, h - 4, fill, `stroke="${stroke}" stroke-width="3" rx="${rx}"`)}${text(x + w / 2, y + h / 2 + size * .35, size, words, `fill="${ink}" text-anchor="middle" font-family="${font || 'Manrope, sans-serif'}"`)}</g></g>`;
+  const PARTS = [
+    [416, 180, 232, 80, 14, 10, -4, '#D9D9D9', '#8C8C8C', 0, 'Submit', '#222', 30, 'Arial, sans-serif'],
+    [672, 180, 216, 80, -6, -26, 3, '#2E7D32', '#2E7D32', 40, 'SAVE', '#fff', 32, 'Verdana, sans-serif'],
+    [912, 172, 216, 96, 10, 18, -3, '#F28C28', '#B8610B', 14, 'Submit', '#fff', 34, 'Georgia, serif'],
+    [1152, 180, 192, 80, 8, -20, 5, '#5B3A8C', '#5B3A8C', 6, 'Go', '#fff', 34, 'Arial, sans-serif'],
+    [416, 346, 448, 84, 0, 24, 2, '#FFFDE7', '#A89F68', 0, 'MERCHANT', '#666', 26, 'Verdana, sans-serif'],
+    [896, 346, 448, 84, 18, -14, -2, '#ECEFF1', '#90A4AE', 26, 'Amount', '#455A64', 32, 'Georgia, serif'],
+    [416, 552, 136, 56, 6, 8, -7, '#D6F5E3', '#0B6B3A', 0, 'Urgent', '#0B6B3A', 26, 'Arial, sans-serif'],
+    [568, 552, 138, 56, 10, -16, 5, '#D92D20', '#D92D20', 28, 'Review', '#fff', 26, 'Verdana, sans-serif'],
+    [722, 552, 126, 56, 14, 14, -4, '#F59E0B', '#F59E0B', 8, 'Ready', '#222', 28, 'Georgia, serif'],
+    [896, 552, 114, 56, 6, -18, 6, '#ECEDF1', '#98A2B3', 0, '87%', '#344054', 28, 'Arial, sans-serif'],
+    [1026, 552, 160, 56, 8, 16, -5, '#ECEDF1', '#98A2B3', 28, '61%', '#344054', 28, 'Verdana, sans-serif'],
+    [1202, 552, 104, 56, 22, -10, 4, '#ECEDF1', '#98A2B3', 6, '18%', '#344054', 28, 'Georgia, serif'],
+    [416, 644, 928, 124, 0, 14, 1, '#F5F5F5', '#BDBDBD', 0, 'Duplicate charge?', '#666', 36, 'Georgia, serif'],
+  ];
   const scenes = {
+    // before: every part has its own look and place. After: each one moves onto the sheet and takes the shared style.
+    system: {
+      svg: rect(370, 98, 1020, 702, '#fff', 'data-cover') + PARTS.map(part).join('') + frame + cursor(643, 402, 180, '#C11574', 'designer'),
+      run(svg, go) {
+        svg.querySelectorAll('[data-p]').forEach((p, i) => {
+          const at = 700 + i * 75;
+          go(p, { transform: [p.dataset.p, 'none'] }, { delay: at, duration: 420, easing: OUT });
+          p.style.transformBox = 'view-box'; p.style.transformOrigin = p.dataset.mid; // the uncut picture inside would move the centre
+          go(p.querySelector('[data-old]'), { opacity: [1, 0] }, { delay: at + 60, duration: 220, easing: 'ease' });
+        });
+        go(svg.querySelector('[data-cover]'), { opacity: [1, 0] }, { delay: 1500, duration: 400, easing: 'ease' });
+        return 2200;
+      },
+    },
     // the customer's words light up one by one, and each fills a field that is already in the thumbnail
     intake: {
       svg: rect(412, 126, 900, 72, '#fff') + rect(660, 134, 172, 56, '#C3F0DA', 'rx="8" data-w') + rect(1050, 134, 132, 56, '#FBE48A', 'rx="8" data-w') + rect(842, 134, 134, 56, '#FBCFCF', 'rx="8" data-w')
