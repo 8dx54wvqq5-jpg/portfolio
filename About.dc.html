@@ -394,22 +394,22 @@
             </div>
 
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #155DFC; margin-bottom: 16px; letter-spacing: 0.02em;">WHAT I USE NOW, AND WHAT FOR</div>
-            <div class="fg-film">
-              <ul id="fg-film" class="fg-film-row" aria-label="Tools I use now">
-                <li><div class="fg-tpic" style="background: #FBD3C1;"><img src="/assets/tool-figma.webp" width="600" height="370" loading="lazy" alt="Buttons, fields and status labels from my design system"></div><b>Figma</b><span>design and variables</span></li>
-                <li><div class="fg-tpic" style="background: #FFD9A0;"><img src="/assets/tool-claude-code.webp" width="600" height="370" loading="lazy" alt="The home page of this site"></div><b>Claude Code</b><span>builds with me</span></li>
-                <li><div class="fg-tpic" style="background: #FBCFE0;"><div class="fg-tcard" aria-hidden="true"><span>Button</span><b>Save</b> <u>Cancel</u></div></div><b>Storybook</b><span>component docs</span></li>
-                <li><div class="fg-tpic" style="background: #C9B8FF;"><img src="/assets/tool-hyperframes.webp" width="600" height="370" loading="lazy" alt="A frame from my Disputes Workspace video"></div><b>Hyperframes</b><span>short videos</span></li>
-                <li><div class="fg-tpic" style="background: #C3F0DA;"><div class="fg-tcard" aria-hidden="true">New email<strong>0.62 sure</strong><i style="background:#E5A100"></i>Waits for me</div></div><b>Jev</b><span>small decisions</span></li>
-                <li><div class="fg-tpic" style="background: #BFE3FF;"><img src="/assets/tool-orcaslicer.webp" width="600" height="370" loading="lazy" alt="3D model of the test ring I printed for the Muse case"></div><b>OrcaSlicer</b><span>3D prints</span></li>
-                <li><div class="fg-tpic" style="background: #D5DAE3;"><div class="fg-tcard dark" aria-hidden="true">ok: links<br>ok: pictures<br>ok: chatbot</div></div><b>Codex</b><span>code and tests</span></li>
-                <li><div class="fg-tpic" style="background: #FBE48A;"><div class="fg-tcard" aria-hidden="true"><i style="background:#D97757"></i>Claude<br><i style="background:#10A37F"></i>ChatGPT<br><i style="background:#101828"></i>Codex</div></div><b>Hindsight</b><span>shared memory</span></li>
-                <li><div class="fg-tpic" style="background: #ECE6DA;"><div class="fg-tcard" aria-hidden="true">Portfolio<br>☑ Redraw pictures<br>☑ New tools section</div></div><b>Notion</b><span>notes and plans</span></li>
-                <li><div class="fg-tpic" style="background: #B9EBEA;"><div class="fg-tcard" aria-hidden="true">1. Find a tool<br>2. See the price<br>3. Call it</div></div><b>treg</b><span>live data</span></li>
-                <li><div class="fg-tpic" style="background: #DDE3FF;"><img class="fg-tlogo" src="/assets/tool-elyx.webp" width="84" height="84" loading="lazy" alt=""></div><b>Elyx</b><span>trying it now</span></li>
-              </ul>
+            <div id="fg-tools" class="fg-tv" role="group" aria-label="Tools I use now">
+              <div class="fg-tv-row">
+                <button type="button" class="fg-tv-b" data-tool="figma" data-bg="#CFCABD" aria-expanded="false" aria-label="Figma, design and variables. One switch, on and off, as a single component."><b>Figma</b><span class="fg-tv-more"><strong>Design and variables</strong>One switch, on and off, as a single component.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="claude" data-bg="#C8CDC2" aria-expanded="false" aria-label="Claude Code, builds with me. Keeps my home server up to date."><b>Claude Code</b><span class="fg-tv-more"><strong>Builds with me</strong>Keeps my home server up to date.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="storybook" data-bg="#C7CDCF" aria-expanded="false" aria-label="Storybook, component docs. One button and its variants, on one page."><b>Storybook</b><span class="fg-tv-more"><strong>Component docs</strong>One button and its variants, on one page.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="hyperframes" data-bg="#BBC2C9" aria-expanded="false" aria-label="Hyperframes, short videos. Made the intro videos on my case studies."><b>Hyperframes</b><span class="fg-tv-more"><strong>Short videos</strong>Made the intro videos on my case studies.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="jev" data-bg="#D1CFC4" aria-expanded="false" aria-label="Jev, small decisions. Helps sort my inbox. The line is set at 75% sure."><b>Jev</b><span class="fg-tv-more"><strong>Small decisions</strong>Helps sort my inbox. The line is set at 75% sure.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="orca" data-bg="#A9BBC6" aria-expanded="false" aria-label="OrcaSlicer, 3D prints. My clear plastic test. Band four was the clearest."><b>OrcaSlicer</b><span class="fg-tv-more"><strong>3D prints</strong>My clear plastic test. Band four was the clearest.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="codex" data-bg="#CFC0A8" aria-expanded="false" aria-label="Codex, code and tests. Measured a stand: the 17 mm slot fits my MacBook."><b>Codex</b><span class="fg-tv-more"><strong>Code and tests</strong>Measured a stand: the 17 mm slot fits my MacBook.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="hindsight" data-bg="#D0D2C8" aria-expanded="false" aria-label="Hindsight, shared memory. Remembers my rules, like ask before printing."><b>Hindsight</b><span class="fg-tv-more"><strong>Shared memory</strong>Remembers my rules, like ask before printing.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="notion" data-bg="#C9BDA6" aria-expanded="false" aria-label="Notion, notes and plans. My second brain, open from every tool I use."><b>Notion</b><span class="fg-tv-more"><strong>Notes and plans</strong>My second brain, open from every tool I use.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="treg" data-bg="#C2CDCA" aria-expanded="false" aria-label="treg, live data. Finds live data and shows the price first."><b>treg</b><span class="fg-tv-more"><strong>Live data</strong>Finds live data and shows the price first.</span></button>
+                <button type="button" class="fg-tv-b" data-tool="elyx" data-bg="#919DB7" aria-expanded="false" aria-label="Elyx, trying it now. New to me. Still finding out what it is good for."><b>Elyx</b><span class="fg-tv-more"><strong>Trying it now</strong>New to me. Still finding out what it is good for.</span></button>
+              </div>
             </div>
-            <div class="fg-film-foot"><span>Drag it sideways. The small cards are drawn samples.</span></div>
+            <p class="fg-tv-note">Drag the open one to turn it. The objects are 3D illustrations.</p>
           </div>
         </div>
       </section>
