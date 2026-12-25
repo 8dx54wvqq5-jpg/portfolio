@@ -1,5 +1,5 @@
 /* The working parts of the About page (Work and the case studies use the selection and comments, Work also the stickers): frame selection, portrait variants and stickers, brand stickers,
-   AI confidence cutoff, tools viewer, comments. The page fires about:ready once support.js has rendered it.
+   AI control desk and balance, tools viewer, comments. The page fires about:ready once support.js has rendered it.
    Reduced motion removes the movement and keeps every feature. */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,20 +53,17 @@
     .pf-brand-fact { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%) rotate(-3deg); max-width: 84px; margin: 0 auto; text-align: center; font: 700 14px/1.05 "Bradley Hand", "Segoe Print", cursive; color: #1F2937; }
     .pf-brand .pf-sticker { position: absolute; left: 0; top: 0; z-index: 7; border-radius: 24px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
-    .fg-bench-bar { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid #E2E4E9; }
-    .fg-bench-bar input { flex: 1; min-width: 60px; accent-color: #155DFC; } .fg-bench-bar output { min-width: 116px; text-align: right; font: 600 12.5px/1 'JetBrains Mono', monospace; color: #4A5565; }
+    .fg-desk-pic { position: relative; aspect-ratio: 2/1; overflow: hidden; border-radius: 10px; background: #D6D1C8 0 0 / 500% 500% no-repeat; } .fg-desk-pic i { position: absolute; top: 22%; height: 58%; cursor: pointer; }
+    .fg-desk-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; } .fg-desk-keys button { padding: 12px 14px; border: 0; border-radius: 10px; background: none; font-family: inherit; font-size: 13.5px; font-weight: 500; line-height: 1.5; text-align: left; color: #5B6577; cursor: pointer; transition: background-color 150ms ease; }
+    .fg-desk-keys b { display: block; font-size: 16px; font-weight: 700; color: #101828; } .fg-desk-keys button[aria-pressed="true"] { background: #EEF1F6; color: #4A5565; } .fg-desk-more { display: none; }
+    .fg-desk-say { max-width: 58ch; min-height: 81px; margin: 20px 14px 0; font-size: 18px; line-height: 1.5; color: #101828; }
+    .fg-sorter { margin-top: 56px; padding-top: 48px; border-top: 1px solid #E2E4E9; } .fg-sorter h3 { margin: 0 0 10px; font-family: 'Fraunces', serif; font-size: 25px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: #101828; } .fg-sorter-lead { max-width: 62ch; margin: 0 0 32px; font-size: 15px; line-height: 1.7; color: #4A5565; }
+    .fg-beam-pic { position: relative; aspect-ratio: 20/9; overflow: hidden; border-radius: 10px; background: #C9CFDB 0 0 / 500% 500% no-repeat; font-size: 16px; line-height: 1.5; font-weight: 600; color: #364153; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .fg-beam-sure { position: absolute; left: 28px; top: 22px; } .fg-beam-sure b { display: block; font-family: 'Fraunces', serif; font-size: 52px; font-weight: 600; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: #101828; }
+    .fg-beam-end { position: absolute; left: 28px; bottom: 22px; font-weight: 700; color: #4A5565; transition: color 200ms ease; } .fg-beam-end + .fg-beam-end { left: auto; right: 28px; text-align: right; } .fg-beam-end.on { color: #101828; } .fg-beam-end small { display: block; font-size: 13px; font-weight: 500; }
+    .fg-beam-bar { position: relative; display: block; margin-top: 16px; } .fg-beam-bar input { display: block; width: 100%; height: 32px; margin: 0; accent-color: #155DFC; } .fg-beam-bar i { position: absolute; left: 50%; top: 0; width: 2px; height: 32px; margin-left: -1px; background: #101828; opacity: .45; pointer-events: none; }
+    .fg-wrong-h { margin: 48px 0 12px; font-size: 18px; font-weight: 800; color: #101828; } .fg-wrong { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; } .fg-wrong p { margin: 0; font-size: 15px; line-height: 1.6; color: #364153; } .fg-wrong b { color: #101828; } .fg-wrong a { color: #155DFC; font-weight: 700; text-decoration: none; white-space: nowrap; }
 
-    .fg-label { margin-bottom: 12px; font: 400 12px/1.5 'JetBrains Mono', monospace; letter-spacing: .02em; color: #155DFC; }
-    .fg-kit-lead { max-width: 62ch; margin: 0 0 20px; font-size: 14.5px; line-height: 1.6; color: #364153; }
-    .fg-flow { position: relative; border: 1px solid #E2E4E9; border-radius: 12px; } .fg-flow .fg-bench-bar { font-size: 13px; font-weight: 600; color: #4A5565; } .fg-flow output { min-width: 140px; }
-    .fg-nodes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; padding: 36px 28px; border-radius: 11px 11px 0 0; background: #F4F5F7 radial-gradient(#D9DBE0 1px, transparent 1px) 0 0 / 16px 16px; }
-    .fg-node { position: relative; padding: 14px 16px; border: 1.5px solid #D5D8DF; border-radius: 10px; background: #fff; transition: background-color 180ms ease, border-color 180ms ease; }
-    .fg-node span { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: #5B6577; } .fg-node b { font-size: 16px; font-weight: 800; color: #101828; }
-    .fg-node + .fg-node::before { content: ""; position: absolute; right: 100%; top: 50%; width: 40px; height: 2px; margin-right: 1.5px; background: #155DFC; } .fg-node + .fg-node::after { content: ""; position: absolute; right: 100%; top: 50%; width: 7px; height: 7px; margin: -3.5px 4px 0 0; border: solid #155DFC; border-width: 2px 2px 0 0; transform: rotate(45deg); }
-    .fg-jev { border-color: #155DFC; } .fg-jev b { font-family: 'JetBrains Mono', monospace; }
-    .fg-out { background: #FFF6DF; border-color: #E0A800; } .fg-flow.sure .fg-out { background: #E5F7EF; border-color: #009966; }
-    .fg-kit-row { display: grid; grid-template-columns: 180px 1fr; gap: 6px 20px; padding: 14px 0; border-top: 1px solid #E2E8F5; } .fg-kit-row b { display: block; font-size: 14px; font-weight: 800; color: #101828; } .fg-kit-row span { font-size: 13px; color: #5B6577; }
-    .fg-kit-row p { max-width: 62ch; margin: 0; font-size: 14.5px; line-height: 1.6; color: #364153; } .fg-kit-row a { color: #155DFC; font-weight: 700; text-decoration: none; white-space: nowrap; }
 
     .fg-caps { font-size: 14.5px; line-height: 1.5; }
     .fg-cap { display: block; padding: 10px 0; border-bottom: 1px solid #F1F2F5; color: #364153; text-decoration: none; transition: color 140ms ease; } .fg-cap:last-child { border: 0; }
@@ -92,7 +89,7 @@
     .fg-pop p { margin: 6px 0 10px; font-size: 12.5px; line-height: 1.4; color: #5B6577; } .fg-pop div { display: flex; justify-content: space-between; align-items: center; }
     .fg-pop a { padding: 9px 14px; border-radius: 8px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; } .fg-pop [data-del] { padding: 9px 4px; border: 0; background: none; color: #5B6577; font: 700 13px/1 Manrope, sans-serif; }
 
-    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-flow input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
+    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-desk-keys button, .fg-beam-bar input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) {
       .fg-stk:not(.held):hover { scale: 1.06; } .fg-tool:hover { background: #2A2E37; } .fg-seg button:hover { color: #155DFC; }
       .fg-cap:hover, .fg-cap:hover span { color: #155DFC; } .fg-cap:hover span { transform: translateX(4px); }
@@ -100,10 +97,8 @@
     @media (max-width: 879px) {
       .fg-photo { max-width: 340px; } .fg-tray, .fg-prop { max-width: 340px; }
       .fg-role { justify-items: start; } .fg-brands { gap: 14px; } .fg-seg button { min-height: 40px; }
-      .fg-bench-bar { flex-wrap: wrap; } .fg-bench-bar output { min-width: 0; } .fg-bench-bar input { order: 3; flex-basis: 100%; height: 28px; margin: 0; }
-      .fg-nodes { grid-template-columns: 1fr; gap: 26px; padding: 20px; } .fg-node { display: flex; justify-content: space-between; align-items: center; } .fg-node span { margin: 0; }
-      .fg-node + .fg-node::before { right: auto; left: 50%; top: -27px; width: 2px; height: 26px; margin: 0; } .fg-node + .fg-node::after { right: auto; left: 50%; top: -9px; margin: 0 0 0 -3.5px; transform: rotate(135deg); }
-      .fg-kit-row { grid-template-columns: 1fr; }
+      .fg-sorter { margin-top: 40px; padding-top: 36px; } .fg-sorter h3 { font-size: 22px; } .fg-beam-pic { font-size: 13px; } .fg-beam-sure { left: 14px; top: 8px; } .fg-beam-sure b { display: inline; margin-left: 4px; font-size: 21px; } .fg-beam-end { left: 14px; bottom: 7px; } .fg-beam-end + .fg-beam-end { right: 14px; } .fg-beam-end small { display: none; }
+      .fg-desk-keys { grid-template-columns: 1fr 1fr; } .fg-desk-keys button { padding: 10px; } .fg-desk-say { min-height: 156px; margin-inline: 10px; font-size: 17px; } .fg-wrong { grid-template-columns: 1fr; }
       .fg-tv-row { flex-direction: column; height: auto; gap: 5px; } .fg-tv-b { flex: none; height: 44px; } .fg-tv-b.on { height: min(75cqw, 400px); }
       .fg-tv-pic { top: 50%; bottom: auto; left: 0; right: 0; transform: translateY(-50%); } .fg-tv-b::after { inset: 0 auto 0 0; width: 160px; height: auto; background: linear-gradient(90deg, rgba(255,255,255,.9) 52%, rgba(255,255,255,0)); }
       .fg-tv-b > b { left: 14px; bottom: auto; top: 50%; writing-mode: horizontal-tb; transform: translateY(-50%); } .fg-tv-txt { grid-template-columns: 1fr; min-height: 0; padding: 12px 8px 14px; } .fg-tv-txt b { font-size: 32px; }
@@ -219,24 +214,68 @@
     });
   }
 
-  // The same cutoff as JEV_MIN_PROB in the real inbox sorter.
-  function cutoff() {
-    const box = $('#fg-flow'), input = $('#fg-conf'), sure = $('#fg-sure'), verdict = $('#fg-verdict');
-    const set = (v) => {
-      const pass = v >= .75, text = pass ? 'Gets filed' : 'Waits for me';
-      input.value = v; sure.textContent = v.toFixed(2); box.classList.toggle('sure', pass);
-      if (verdict.textContent !== text) verdict.textContent = text;
-      input.setAttribute('aria-valuetext', `${v.toFixed(2)}: ${text}`);
+  // The control desk: one sheet, five frames across. Frame 0 is at rest, then six frames for each control's move.
+  function desk() {
+    const root = $('#fg-desk');
+    if (!root) return;
+    const pic = $('.fg-desk-pic', root), keys = $$('.fg-desk-keys button', root), say = $('.fg-desk-say', root), STEPS = 6;
+    let want = -1, shown = 0, at = 0, v = 0, raf = 0, last = 0, ready = false;
+    const draw = () => { const f = Math.round(Math.max(0, Math.min(1, at)) * STEPS), i = f && shown * STEPS + f; pic.style.backgroundPosition = `${i % 5 * 25}% ${Math.floor(i / 5) * 25}%`; };
+    const step = (now) => { // the old control goes back before the new one moves
+      const dt = Math.min(.032, (now - last) / 1000), goal = shown === want ? 1 : 0; last = now;
+      for (let k = 0; k < 2; k++) { v += (225 * (goal - at) - 30 * v) * dt / 2; at += v * dt / 2; }
+      const there = Math.abs(goal - at) < .02;
+      if (there && !goal) { shown = want; at = v = 0; }
+      draw(); raf = there && goal ? 0 : requestAnimationFrame(step);
     };
-    let timer = 0;
-    input.addEventListener('input', () => { clearInterval(timer); set(+input.value); });
-    set(.62);
-    if (reduce.matches) return;
-    onSeen(box, () => { // shows once that the slider changes the result
-      if (input.matches(':focus')) return;
-      let v = .62;
-      timer = setInterval(() => { v += .01; set(+v.toFixed(2)); if (v >= .88) clearInterval(timer); }, 45);
+    const run = () => { if (!ready) return; if (reduce.matches) { shown = want; at = 1; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+    const pick = (k) => { if (k === want) return; want = k; keys.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); say.textContent = $('.fg-desk-more', keys[k]).textContent; run(); };
+    [[8, 20], [30, 18], [51, 18], [72, 20]].forEach(([left, width], k) => { const spot = make(`<i style="left:${left}%;width:${width}%"></i>`); spot.addEventListener('click', () => pick(k)); pic.append(spot); });
+    keys.forEach((b, k) => b.addEventListener('click', () => pick(k)));
+    pick(0);
+    sheet(pic, '/assets/ai-desk.webp', () => { ready = true; run(); });
+  }
+
+  // The balance under it: 25 frames from left end down to right end down. 75 is JEV_MIN_PROB in the real inbox sorter.
+  function beam() {
+    const root = $('#fg-beam');
+    if (!root) return;
+    const pic = $('.fg-beam-pic', root), input = $('input', root), num = $('b', root), ends = $$('.fg-beam-end', root);
+    let at = 0, goal = 0, v = 0, raf = 0, last = 0, timer = 0, drag = null;
+    const draw = () => { const i = Math.round(Math.max(0, Math.min(1, at)) * 24); pic.style.backgroundPosition = `${i % 5 * 25}% ${Math.floor(i / 5) * 25}%`; };
+    const step = (now) => {
+      const dt = Math.min(.032, (now - last) / 1000); last = now;
+      for (let k = 0; k < 2; k++) { v += (81 * (goal - at) - 18 * v) * dt / 2; at += v * dt / 2; }
+      draw(); raf = Math.abs(goal - at) < .002 && Math.abs(v) < .01 ? 0 : requestAnimationFrame(step);
+    };
+    const set = (n, jump) => {
+      input.value = n; n = +input.value; const yes = n >= 75;
+      num.textContent = n + '%'; ends[0].classList.toggle('on', !yes); ends[1].classList.toggle('on', yes);
+      input.setAttribute('aria-valuetext', `${n}%: ${yes ? 'gets filed' : 'waits for me'}`);
+      goal = yes ? .72 + (n - 75) / 25 * .28 : (n - 50) / 24 * .28; // leans a little on each side, tips over at the line
+      if (jump || reduce.matches) { at = goal; v = 0; draw(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+    };
+    const stop = () => clearInterval(timer);
+    input.addEventListener('input', () => { stop(); set(+input.value); });
+    pic.addEventListener('pointerdown', (e) => { if (e.button) return; stop(); drag = { x: e.clientX, n: +input.value }; pic.setPointerCapture(e.pointerId); });
+    pic.addEventListener('pointermove', (e) => { if (drag) set(Math.round(drag.n + (e.clientX - drag.x) / pic.offsetWidth * 60)); });
+    ['pointerup', 'pointercancel'].forEach((t) => pic.addEventListener(t, () => { drag = null; }));
+    set(62, true);
+    sheet(pic, '/assets/ai-beam.webp', () => { // shows once that the slider changes the result
+      if (reduce.matches || drag || +input.value !== 62 || input.matches(':focus')) return;
+      let n = 62; timer = setInterval(() => { set(++n); if (n >= 88) stop(); }, 45);
     });
+  }
+
+  // Loads a sheet of frames shortly before it is needed, then calls fn once it is on screen.
+  function sheet(pic, src, fn) {
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect(); const img = new Image();
+      img.onload = () => { pic.style.backgroundImage = `url(${src})`; onSeen(pic, fn); };
+      img.src = src;
+    }, { rootMargin: '900px' });
+    near.observe(pic);
   }
 
   // The tools viewer: slices, one of them open. Each picture stacks nineteen views of its object, and two layers blend the views on either side of the angle.
@@ -344,7 +383,7 @@
     document.head.appendChild(make(`<style>${CSS}</style>`));
     [selection, brands, comments].forEach((f) => f());
     if (!$('#fg-photo')) return; // Work and the case studies stop here
-    [portrait, cutoff, tools].forEach((f) => f());
+    [portrait, desk, beam, tools].forEach((f) => f());
     document.fonts.ready.then(() => setTimeout(peer, 100));
   }
   if (window.__aboutReady) init(); else addEventListener('about:ready', init, { once: true });

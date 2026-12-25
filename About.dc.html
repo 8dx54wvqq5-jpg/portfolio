@@ -296,37 +296,36 @@
         <div style="margin-bottom: 8px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;">◇ 04 · AI setup</span></div>
         <div data-fg-sel="AI setup" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05); padding: 64px;">
           <h2 data-reveal="0" style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px;">I run my own AI setup, and I decide what it can do</h2>
-          <p data-reveal="0" style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0 0 36px; max-width: 62ch;">This is my personal setup. I pick the tools, set the limits, and check the work. It keeps asking me the same questions I design for at work: how sure is the AI, and who decides?</p>
-
-          <div class="fg-label">ONE RULE, UP CLOSE</div>
-          <p class="fg-kit-lead">I built an inbox sorter that tries my own written rules first. When none of them fit, it asks Jev, a TypeSafe model that picks one answer and says how sure it is. It started in shadow mode, where its answers are only logged next to my rules so I can compare them.</p>
-          <div class="fg-flow" id="fg-flow" data-fg-sel="Inbox sorter">
-            <div class="fg-nodes">
-              <div class="fg-node"><span>Input</span><b>New email</b></div>
-              <div class="fg-node"><span>My rules</span><b>No match</b></div>
-              <div class="fg-node fg-jev"><span>Jev is this sure</span><b id="fg-sure">0.62</b></div>
-              <div class="fg-node fg-out"><span>Result</span><b id="fg-verdict" aria-live="polite">Waits for me</b></div>
+          <p data-reveal="0" style="font-size: 15px; line-height: 1.7; color: #4A5565; margin: 0 0 32px; max-width: 62ch;">Four tools, and a limit on each. Press a control to see where it stops.</p>
+          <div id="fg-desk" data-fg-sel="Control desk" style="position: relative;">
+            <div class="fg-desk-pic"></div>
+            <div class="fg-desk-keys" role="group" aria-label="Tools and their limits">
+              <button type="button" aria-pressed="false"><b>Claude Code</b>Builds with me<span class="fg-desk-more">It writes most of the code for this site. I give the direction and review what comes back. Nothing ships until I say so.</span></button>
+              <button type="button" aria-pressed="false"><b>treg</b>Finds live data<span class="fg-desk-more">My agents search one catalog when a job needs outside data. They see the price before the call, and the keys stay on the server.</span></button>
+              <button type="button" aria-pressed="false"><b>Hindsight</b>Remembers<span class="fg-desk-more">Claude, ChatGPT and Codex share one memory, so I don't explain a decision three times. In Claude Code, a check I run blocks a save that looks like a password or a card number.</span></button>
+              <button type="button" aria-pressed="false"><b>SkillSpector</b>Checks new skills<span class="fg-desk-more">Before a new skill is installed, it gets scanned. I see the result, then I say yes or no.</span></button>
             </div>
-            <div class="fg-bench-bar">
-              <label for="fg-conf">Confidence</label>
-              <input id="fg-conf" type="range" min="0.5" max="1" step="0.01">
-              <output for="fg-conf">My cutoff is 0.75</output>
-            </div>
-          </div>
-          <p class="fg-hint">Drag the slider. The cutoff is the real one, the email is made up.</p>
-
-          <div class="fg-label" style="margin-top: 44px;">WHAT EACH TOOL IS ALLOWED TO DO</div>
-          <div class="fg-kit">
-            <div class="fg-kit-row"><div><b>Claude Code</b><span>Builds with me</span></div><p>It writes most of the code for this site. I give the direction, review what comes back, and say when it ships.</p></div>
-            <div class="fg-kit-row"><div><b>treg</b><span>Finds live data</span></div><p>My agents search one catalog when a job needs outside data. They see the price before the call, and the keys stay on the server.</p></div>
-            <div class="fg-kit-row"><div><b>Hindsight</b><span>Remembers</span></div><p>Claude, ChatGPT and Codex share one memory, so I don't explain a decision three times. In Claude Code, a check I run blocks a save that looks like a password or a card number.</p></div>
-            <div class="fg-kit-row"><div><b>SkillSpector</b><span>Checks new skills</span></div><p>Before a new skill is installed, it gets scanned. I see the result, then I say yes or no.</p></div>
+            <p class="fg-desk-say" aria-live="polite"></p>
           </div>
 
-          <div class="fg-label" style="margin-top: 44px;">WHEN IT GOES WRONG</div>
-          <div class="fg-kit">
-            <div class="fg-kit-row"><div><b>A wrong answer</b><span>This site's chatbot</span></div><p>In testing, it said my Banfield screens were child-friendly. They aren't. It had mixed up two projects, so its rules now keep each fact with its own project.</p></div>
-            <div class="fg-kit-row"><div><b>A restart loop</b><span>Muse gadget</span></div><p>The gadget kept restarting because its microphone answered at a different address than the code expected. I worked through it with Claude, and the fix is public. <a href="https://github.com/8dx54wvqq5-jpg/muse-gadget-sdk/commit/2ea7fa3" target="_blank" rel="noopener">See the code change →</a></p></div>
+          <div class="fg-sorter">
+            <h3>When the AI isn’t sure, it comes back to me</h3>
+            <p class="fg-sorter-lead">I built an inbox sorter that tries my own written rules first. When none of them fit, it asks Jev, a TypeSafe model that picks one answer and says how sure it is. It started by only logging its answers, so I could compare them with my rules.</p>
+            <div id="fg-beam" data-fg-sel="Inbox sorter" style="position: relative;">
+              <div class="fg-beam-pic">
+                <div class="fg-beam-sure">Jev is this sure <b>62%</b></div>
+                <div class="fg-beam-end">Waits for me<small>Under 75% sure</small></div>
+                <div class="fg-beam-end">Gets filed<small>75% sure or more</small></div>
+              </div>
+              <label class="fg-beam-bar"><input type="range" min="50" max="100" step="1" aria-label="How sure Jev is"><i></i></label>
+            </div>
+            <p class="fg-hint">Drag the slider or the picture. The 75% line is the real one, the email is made up.</p>
+          </div>
+
+          <h3 class="fg-wrong-h">Two times it went wrong</h3>
+          <div class="fg-wrong">
+            <p><b>This site's chatbot</b> said my Banfield screens were child-friendly. They aren't. It had mixed up two projects, so its rules now keep each fact with its own project.</p>
+            <p><b>My Muse gadget</b> kept restarting because its microphone answered at a different address than the code expected. I worked through it with Claude, and the fix is public. <a href="https://github.com/8dx54wvqq5-jpg/muse-gadget-sdk/commit/2ea7fa3" target="_blank" rel="noopener">See the code change →</a></p>
           </div>
         </div>
       </section>
