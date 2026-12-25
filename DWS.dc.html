@@ -242,11 +242,14 @@
           <div class="st-take"><p>Agents used to need to know which tool held the next step. Now the navigation follows the dispute, from intake to resolution, and authorization matching sits next to the decision.</p><img src="assets/dws-case-intake-panel.png" alt="" loading="lazy" data-no-zoom="1"><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">Agents handle about 30 to 50 active cases at a time, each on a clock set by FCBA and Reg E. In the legacy setup they moved between separate tools for intake, authorization review, fraud and non-fraud work, and chargebacks. An agent had to know which tool held the next step.</p>
           <div class="ex" data-ex="tools" data-reveal="1" style="margin-bottom: 20px;">
-            <div class="ex-seg" role="group" aria-label="How the work is organized"><button type="button" data-ex-tools="apart" aria-pressed="false">Before: by system</button><button type="button" data-ex-tools="joined" aria-pressed="true">After: one workspace</button></div>
-            <ul class="ex-tools"><li>Intake</li><li>Authorization review</li><li>Fraud and non-fraud work</li><li>Chargeback work</li></ul>
-            <div aria-live="polite">
-              <p class="ex-note ex-when-apart">Each kind of work sat in its own tool. The agent had to know which one held the next step.</p>
-              <p class="ex-note ex-when-joined">The agent works from one place, and the navigation follows the dispute.</p>
+            <div class="ex-seg ex-duo" role="group" aria-label="How an agent moved through a dispute"><button type="button" data-ex-tools="apart" aria-pressed="false">Before: jumping</button><button type="button" data-ex-tools="joined" aria-pressed="true">After: step by step</button></div>
+            <div class="ex-way">
+              <svg class="ex-route" aria-hidden="true"></svg>
+              <ol class="ex-tools"><li><b>1</b>Intake</li><li><b>2</b>Authorization review</li><li><b>3</b>Fraud and non-fraud work</li><li><b>4</b>Chargeback work</li></ol>
+            </div>
+            <div class="ex-says" aria-live="polite">
+              <p class="ex-note ex-when-apart">Each step sat in its own tool, so agents jumped around. For example, from intake to step 3, then back to step 2.</p>
+              <p class="ex-note ex-when-joined">In one workspace, each step leads to the next.</p>
             </div>
           </div>
           <div data-stage-rail style="border: 1px solid #D6E4FF; background: #EFF6FF; border-radius: 10px; padding: 24px 28px; margin-bottom: 32px;">

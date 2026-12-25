@@ -29,7 +29,8 @@
   const frame = rect(368, 96, 1024, 720, 'none', 'stroke="#155DFC" stroke-width="5"') + [[368, 96], [1392, 96], [368, 488], [1392, 488]].map(([x, y]) => rect(x - 9, y - 9, 18, 18, '#fff', 'stroke="#155DFC" stroke-width="5"')).join('');
   const cursor = (x, y, w, fill, words) => `<path d="M${x} ${y}l34 24-20 2-9 18z" fill="${fill}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M${x + 27} ${y + 36}h${w - 29}a29 29 0 0 1 0 58h${58 - w}a29 29 0 0 1-29-29z" fill="${fill}"/>` + text(x + 27 + w / 2, y + 76, 31, words, 'fill="#fff" text-anchor="middle"');
 
-  const TOOLS = [['Intake', 0, 0, -3], ['Authorization review', 1, 0, 2], ['Fraud work', 0, 1, 2], ['Chargebacks', 1, 1, -2.5]];
+  const STEPS = ['Intake', 'Review', 'Fraud', 'Chargeback'], mid = (i) => 511 + i * 250; // four tools in a row
+  const leg = (d, x, y, turn, fill) => `<g data-leg><path d="${d}" pathLength="1" stroke-dasharray="1" fill="none" stroke="${fill}" stroke-width="7"/><path d="M12 0l-28-15v30z" fill="${fill}" transform="translate(${x} ${y}) rotate(${turn})"/></g>`;
   const TABS = ['Users', 'Cards', 'Transactions', 'Logs'];
   const scenes = {
     // the customer's words light up one by one, and each fills a field that is already in the thumbnail
@@ -48,17 +49,24 @@
         return 2300;
       },
     },
-    // four tools slide together, and the workspace is what they become
+    // before: the agent jumps from intake to step 3 and back to 2. After: the tools join up and the steps run in order.
     tools: {
       svg: rect(368, 96, 1024, 720, '#F1F2F5')
-        + TOOLS.map(([name, x, y, r]) => `<g data-t="${x},${y},${r}">${rect(420 + x * 480, 160 + y * 300, 440, 260, '#fff', 'stroke="#C9CED8" stroke-width="3" rx="14"')}${rect(420 + x * 480, 160 + y * 300, 440, 44, '#E4E7EC', 'rx="14"')}${text(640 + x * 480, 374 + y * 300, 38, name, 'fill="#101828" text-anchor="middle"')}</g>`).join('')
+        + STEPS.map((name, i) => `<g data-t>${rect(400 + i * 250, 290, 222, 190, '#fff', 'stroke="#C9CED8" stroke-width="3" rx="14"')}<circle cx="${mid(i)}" cy="362" r="42" fill="#98A2B3"/><circle data-r cx="${mid(i)}" cy="362" r="42" fill="#B42318"/><circle data-b cx="${mid(i)}" cy="362" r="42" fill="#155DFC"/>${text(mid(i), 379, 46, i + 1, 'fill="#fff" text-anchor="middle"')}${text(mid(i), 452, 32, name, 'fill="#101828" text-anchor="middle"')}</g>`).join('')
+        + `<g data-jumps>${leg('M511 274C511 130 1011 130 1011 262', 1011, 262, 90, '#B42318')}${leg('M1011 496C1011 600 761 600 761 508', 761, 508, 270, '#B42318')}${leg('M761 274C761 130 1261 130 1261 262', 1261, 262, 90, '#B42318')}</g>`
+        + `<g data-run>${[0, 1, 2].map((i) => leg(`M${573 + i * 222} 240h166`, 743 + i * 222, 240, 0, '#155DFC')).join('')}</g>`
         + frame + cursor(1131, 508, 253, '#101828', 'dispute agent'),
       run(svg, go) {
-        svg.querySelectorAll('[data-t]').forEach((g, i) => {
-          const [x, y, r] = g.dataset.t.split(',').map(Number);
-          go(g, { transform: [`rotate(${r}deg)`, `translate(${x ? -20 : 20}px, ${y ? -20 : 20}px)`] }, { delay: 550 + i * 50, duration: 600, easing: INOUT });
-        });
-        return 1420;
+        const all = (s) => svg.querySelectorAll(s), r = all('[data-r]'), b = all('[data-b]');
+        const line = (g, delay, duration) => { go(g, { opacity: [0, 1] }, { delay, duration: 40 }); go(g.firstChild, { strokeDashoffset: [1, 0] }, { delay, duration, easing: INOUT }); go(g.lastChild, { opacity: [0, 1] }, { delay: delay + duration * .8, duration: 80 }); };
+        const lit = (c, delay) => go(c, { opacity: [0, 1] }, { delay, duration: 120, easing: 'ease' });
+        lit(r[0], 0);
+        all('[data-jumps] [data-leg]').forEach((g, i) => { line(g, 300 + i * 420, 360); lit(r[[2, 1, 3][i]], 600 + i * 420); });
+        go(svg.querySelector('[data-jumps]'), { opacity: [1, 0] }, { delay: 1950, duration: 160, easing: 'ease' });
+        all('[data-t]').forEach((g, i) => go(g, { transform: ['none', `translateX(${(1.5 - i) * 28}px)`] }, { delay: 1950, duration: 420, easing: INOUT }));
+        lit(b[0], 2250);
+        all('[data-run] [data-leg]').forEach((g, i) => { line(g, 2350 + i * 260, 220); lit(b[i + 1], 2550 + i * 260); });
+        return 3700;
       },
     },
     // one table: the tab moves, the rows change

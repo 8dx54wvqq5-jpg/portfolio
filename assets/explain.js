@@ -1,5 +1,5 @@
 /* Small explanations inside the case studies: a live color token and a token finder (DS), a wireframe wipe (Banfield),
-   a check that travels to a store ranking (Food Safety), four tools joining up (DWS), two bars (CPQ),
+   a check that travels to a store ranking (Food Safety), a route that jumps between tools, then runs step by step (DWS), two bars (CPQ),
    one grid for four kinds of row and two paths in step (360 Control), an audit log with two readers and
    the words behind each label (AI Intake), and a legacy screen wipe (DWS).
    The markup lives in each page. Without this file, or if x-dc rebuilds the nodes, a page shows the finished state. */
@@ -68,7 +68,12 @@
     .ex-wait .ex-flow li { opacity: .25; transform: translateY(6px); }
     .ex-play .ex-flow li:nth-of-type(2) { transition-delay: 850ms; } .ex-play .ex-flow li:nth-of-type(3) { transition-delay: 1250ms; } .ex-play .ex-flow li:nth-of-type(4) { transition-delay: 2s; }
 
-    /* DWS: four tools, then one line of work */
+    /* DWS: four tools with a route that jumps, then one line of work. route() draws into .ex-route from the cards' real positions. */
+    .ex-way { --route: #155DFC; position: relative; padding: 0 40px; } .ex-apart .ex-way { --route: #B42318; }
+    .ex-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .ex-route path { fill: none; stroke: var(--route); stroke-width: 2.5; stroke-dasharray: 1; } .ex-route .ex-tip { stroke: none; fill: var(--route); }
+    .ex-tools b { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; border-radius: 50%; background: #155DFC; color: #fff; font-size: 14px; line-height: 1; transition: background-color 200ms ease, color 200ms ease; }
+    .ex-apart .ex-tools b { background: #B42318; } .ex-tools li.ex-dim b { background: #E4E7EC; color: #4A5565; }
     .ex-seg { display: inline-flex; gap: 2px; margin-bottom: 20px; padding: 3px; border-radius: 10px; background: #EDEEF1; }
     .ex-seg button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: #4A5565; font-size: 13.5px; font-weight: 700; transition: background-color 140ms ease, color 140ms ease, transform 140ms ${OUT}; }
     .ex-seg button[aria-pressed="true"] { background: #fff; color: #155DFC; box-shadow: 0 1px 3px rgba(16,24,40,.16); }
@@ -77,14 +82,16 @@
     .ex-tools li:nth-child(2) { --i: 1; } .ex-tools li:nth-child(3) { --i: 2; } .ex-tools li:nth-child(4) { --i: 3; }
     .ex-tools li:first-child { border-radius: 8px 8px 0 0; } .ex-tools li:last-child { border-radius: 0 0 8px 8px; }
     @container (min-width: 600px) {
-      .ex-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16px 0; }
-      .ex-tools li { min-height: 84px; transform: translateX(calc(var(--gap) * (1.5 - var(--i)))); }
+      .ex-way { padding: 48px 0 40px; } .ex-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16px 0; }
+      .ex-tools li { min-height: 112px; transform: translateX(calc(var(--gap) * (1.5 - var(--i)))); }
       .ex-tools li:first-child { border-radius: 8px 0 0 8px; } .ex-tools li:last-child { border-radius: 0 8px 8px 0; }
       .ex-apart .ex-tools li:nth-child(1) { transform: translateY(-8px) rotate(-2deg); } .ex-apart .ex-tools li:nth-child(2) { transform: translateY(10px) rotate(1.5deg); }
       .ex-apart .ex-tools li:nth-child(3) { transform: translateY(-5px) rotate(1deg); } .ex-apart .ex-tools li:nth-child(4) { transform: translateY(9px) rotate(-1.5deg); }
     }
     .ex-apart .ex-tools li { border-color: #E3B7B2; border-radius: 8px; background: #FEF6F5; transform: none; }
-    .ex .ex-when-apart, .ex-apart .ex-when-joined { display: none; } .ex-apart .ex-when-apart { display: block; }
+    .ex-says { display: grid; } .ex-says > * { grid-area: 1 / 1; } /* both notes hold their space, so switching never moves the page */
+    .ex .ex-when-apart, .ex-apart .ex-when-joined { visibility: hidden; } .ex-apart .ex-when-apart { visibility: visible; }
+    @container (max-width: 420px) { .ex-duo { display: grid; grid-template-columns: 1fr 1fr; } .ex-duo button { padding: 0 4px; font-size: 13px; } }
 
     /* CPQ: two bars on one scale */
     .ex-bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 16px; align-items: center; margin: 0; font-size: 14.5px; color: #364153; }
@@ -182,6 +189,37 @@
   function setTools(box, apart) {
     box.classList.toggle('ex-apart', apart);
     box.querySelectorAll('[data-ex-tools]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.exTools === 'apart') === apart)));
+    route(box, true);
+  }
+
+  // Before: 1 to 3, back to 2, then 4. After: 1, 2, 3, 4. Wide: the route runs above the cards (back jumps below). Phone: left (back jumps right).
+  function route(box, animate) {
+    const svg = box.querySelector('.ex-route'), cards = [...box.querySelectorAll('.ex-tools li')], apart = box.classList.contains('ex-apart');
+    const tall = cards[1].offsetTop > cards[0].offsetTop + 9, gap = 14;
+    (box.exTimers || []).forEach(clearTimeout); box.exTimers = [];
+    const at = (i, side) => {
+      const c = cards[i], x = c.offsetLeft, y = c.offsetTop, slide = apart ? 0 : gap * (1.5 - i), tilt = apart && !tall ? [-8, 10, -5, 9][i] : 0;
+      if (tall) return [side < 0 ? x - 7 : x + c.offsetWidth + 7, y + slide + c.offsetHeight / 2];
+      return [x + slide + c.offsetWidth / 2, side < 0 ? y + tilt - 9 : y + tilt + c.offsetHeight + 9];
+    };
+    const legs = apart ? [[0, 2, -1, 60], [2, 1, 1, 44], [1, 3, -1, 60]] : [[0, 1, -1, 0], [1, 2, -1, 0], [2, 3, -1, 0]];
+    svg.innerHTML = legs.map(([from, to, side, h]) => {
+      let a = at(from, side), b = at(to, side);
+      if (!apart) { const k = tall ? 1 : 0; a[k ^ 1] -= 12; b[k ^ 1] -= 12; a[k] += 10; b[k] -= 10; } // a straight run beside the cards, with a break at each step
+      if (tall) h *= .6;
+      const c = ([x, y]) => (tall ? [x + side * h, y] : [x, y + side * h]), t = apart ? (tall ? (side < 0 ? 0 : 180) : side < 0 ? 90 : 270) : (tall ? 90 : 0);
+      return `<path pathLength="1" d="M${a} C${c(a)} ${c(b)} ${b}"/><path class="ex-tip" d="M5 0l-11-6v12z" transform="translate(${b}) rotate(${t})"/>`;
+    }).join('');
+    if (!animate || reduce) { cards.forEach((c) => c.classList.remove('ex-dim')); return; }
+    cards.forEach((c, i) => c.classList.toggle('ex-dim', i > 0));
+    const lines = svg.querySelectorAll('path:not(.ex-tip)'), tips = svg.querySelectorAll('.ex-tip');
+    legs.forEach(([, to], i) => {
+      const delay = 650 + i * 520;
+      lines[i].animate({ strokeDashoffset: [1, 0] }, { delay, duration: 420, easing: INOUT, fill: 'backwards' });
+      lines[i].animate({ opacity: [0, 1] }, { delay, duration: 60, fill: 'backwards' });
+      tips[i].animate({ opacity: [0, 1] }, { delay: delay + 340, duration: 100, fill: 'backwards' });
+      box.exTimers.push(setTimeout(() => cards[to].classList.remove('ex-dim'), delay + 380));
+    });
   }
 
   // ---- 360 Control: one grid ----
@@ -279,10 +317,11 @@
 
   const play = {
     wait: (el) => { el.classList.add('ex-play'); el.classList.remove('ex-wait'); },
-    tools: (el) => setTimeout(() => { if (!el.dataset.exTouched) setTools(el, false); }, 1400), // time to read the four tools first
+    tools: (el) => setTimeout(() => { if (!el.dataset.exTouched) setTools(el, false); }, 4200, setTools(el, true)), // the jumps play first, then the straight run
     wipe: (el) => { if (!el.style.getPropertyValue('--pos')) el.animate({ '--pos': ['50%', '62%', '50%'] }, { duration: 600, easing: 'ease-in-out' }); },
   };
   function init() {
+    document.querySelectorAll('.ex-way').forEach((w) => { let width; new ResizeObserver(() => { if (w.offsetWidth && w.offsetWidth !== width) { width = w.offsetWidth; route(w.closest('.ex')); } }).observe(w); });
     if (reduce || !window.IntersectionObserver) return;
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -291,7 +330,6 @@
     }), { threshold: 0.55 });
     document.querySelectorAll('[data-ex]').forEach((el) => {
       if (el.dataset.ex === 'wait') el.classList.add('ex-wait');
-      if (el.dataset.ex === 'tools') setTools(el, true);
       io.observe(el);
     });
   }
