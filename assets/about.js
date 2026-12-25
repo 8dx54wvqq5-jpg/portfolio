@@ -1,5 +1,5 @@
 /* The working parts of the About page (Work and the case studies use the selection and comments, Work also the stickers): frame selection, portrait variants and stickers, brand stickers,
-   AI confidence cutoff, auto layout, comments. The page fires about:ready once support.js has rendered it.
+   AI confidence cutoff, tools film strip, comments. The page fires about:ready once support.js has rendered it.
    Reduced motion removes the movement and keeps every feature. */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -72,12 +72,17 @@
     .fg-cap { display: block; padding: 10px 0; border-bottom: 1px solid #F1F2F5; color: #364153; text-decoration: none; transition: color 140ms ease; } .fg-cap:last-child { border: 0; }
     .fg-cap span { display: block; margin-top: 2px; font: 500 12px/1.4 'JetBrains Mono', monospace; color: #5B6577; transition: color 140ms ease, transform 180ms ${OUT}; }
 
-    .fg-al { display: grid; grid-template-columns: 1fr 250px; border: 1px solid #E2E4E9; border-radius: 12px; }
-    .fg-al-stage { padding: 28px; background: #F4F5F7 radial-gradient(#D9DBE0 1px, transparent 1px) 0 0 / 16px 16px; border-radius: 11px 0 0 11px; }
-    .fg-al-frame { display: flex; flex-wrap: wrap; min-height: 100%; box-sizing: border-box; align-content: flex-start; padding: 16px; border: 1.5px solid #155DFC; background: #fff; }
-    .fg-al-panel { padding: 16px; border-left: 1px solid #E2E4E9; } .fg-al-t { font-size: 13px; font-weight: 800; }
-    .fg-al-panel .fg-seg button { padding: 0 9px; } .fg-al-panel input { width: 140px; accent-color: #155DFC; }
-    .fg-css { margin: 16px 0 0; padding: 12px; border-radius: 8px; background: #15171C; color: #C5D8FF; font: 500 12px/1.6 'JetBrains Mono', monospace; white-space: pre-wrap; }
+    .fg-film { position: relative; padding: 36px 0; border-radius: 12px; overflow: hidden; background: #15171C; }
+    .fg-film::before, .fg-film::after { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 12px; background: repeating-linear-gradient(90deg, #C9CDD6 0 16px, transparent 16px 34px); } .fg-film::after { top: auto; bottom: 12px; }
+    .fg-film-row { display: flex; gap: 12px; margin: -14px 0; padding: 14px 12px; list-style: none; overflow-x: auto; scrollbar-width: none; cursor: grab; } .fg-film-row::-webkit-scrollbar { display: none; }
+    .fg-film-row.held { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+    .fg-film-row li { flex: none; width: 272px; transition: transform 300ms ${OUT}, opacity 200ms ease; } .fg-film-row img { -webkit-user-drag: none; }
+    .fg-film-row b, .fg-film-row li > span { display: block; color: #fff; font-size: 17px; line-height: 1.35; } .fg-film-row b { margin-top: 10px; } .fg-film-row li > span { color: #B8BECB; font-size: 14px; }
+    .fg-tpic { height: 168px; border-radius: 6px; overflow: hidden; display: grid; place-items: center; } .fg-tpic img { display: block; width: 100%; height: 100%; object-fit: cover; } .fg-tpic .fg-tlogo { width: 84px; height: 84px; border-radius: 19px; }
+    .fg-tcard { padding: 12px 16px; border-radius: 10px; background: #fff; color: #101828; font: 700 14px/1.6 Manrope, sans-serif; box-shadow: 0 3px 12px rgba(16,24,40,.12); } .fg-tcard.dark { background: #15171C; color: #A8F0C6; font: 500 14px/1.6 'JetBrains Mono', monospace; }
+    .fg-film-row .fg-tcard span { color: #5B6577; font-size: 13px; display: block; } .fg-film-row .fg-tcard :is(b, u) { display: inline-block; margin: 4px 2px 2px 0; padding: 3px 13px; border-radius: 6px; font-size: 14px; background: #155DFC; color: #fff; border: 1.5px solid #155DFC; text-decoration: none; } .fg-film-row .fg-tcard u { background: #fff; color: #101828; border-color: #98A2B3; }
+    .fg-tcard strong { display: block; font-size: 23px; line-height: 1.35; } .fg-tcard i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; }
+    .fg-film-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; margin-top: 8px; color: #5B6577; font-size: 13px; } .fg-film-foot button { min-height: 40px; min-width: 76px; padding: 0 14px; border: 1px solid #D7DAE1; border-radius: 8px; background: #fff; color: #364153; font: 700 13px/1 Manrope, sans-serif; }
 
     #canvas { position: relative; } html.fg-commenting #canvas, html.fg-commenting #canvas * { cursor: crosshair !important; }
     .fg-pin { position: absolute; z-index: 40; } .fg-pin.open { z-index: 41; }
@@ -89,19 +94,20 @@
     .fg-pop p { margin: 6px 0 10px; font-size: 12.5px; line-height: 1.4; color: #5B6577; } .fg-pop div { display: flex; justify-content: space-between; align-items: center; }
     .fg-pop a { padding: 9px 14px; border-radius: 8px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; } .fg-pop [data-del] { padding: 9px 4px; border: 0; background: none; color: #5B6577; font: 700 13px/1 Manrope, sans-serif; }
 
-    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-flow input, .fg-al input):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
+    :is(.fg-pop textarea, .fg-stk, .fg-seg button, .fg-dot, .pf-brand a, .fg-flow input, .fg-film-row, .fg-film-foot button):focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     @media (hover: hover) and (pointer: fine) {
+      .fg-film-row:not(.held):hover li { opacity: .6; } .fg-film-row:not(.held) li:hover { opacity: 1; transform: translateY(-5px) rotate(-1.2deg) scale(1.04); } .fg-film-foot button:hover { color: #155DFC; border-color: #9DBDFF; }
       .fg-stk:not(.held):hover { scale: 1.06; } .fg-tool:hover { background: #2A2E37; } .fg-seg button:hover { color: #155DFC; }
       .fg-cap:hover, .fg-cap:hover span { color: #155DFC; } .fg-cap:hover span { transform: translateX(4px); }
     }
     @media (max-width: 879px) {
-      .fg-photo { max-width: 340px; } .fg-tray, .fg-prop { max-width: 340px; } .fg-al-panel .fg-prop { max-width: none; }
+      .fg-photo { max-width: 340px; } .fg-tray, .fg-prop { max-width: 340px; }
       .fg-role { justify-items: start; } .fg-brands { gap: 14px; } .fg-seg button { min-height: 40px; }
       .fg-bench-bar { flex-wrap: wrap; } .fg-bench-bar output { min-width: 0; } .fg-bench-bar input { order: 3; flex-basis: 100%; height: 28px; margin: 0; }
       .fg-nodes { grid-template-columns: 1fr; gap: 26px; padding: 20px; } .fg-node { display: flex; justify-content: space-between; align-items: center; } .fg-node span { margin: 0; }
       .fg-node + .fg-node::before { right: auto; left: 50%; top: -27px; width: 2px; height: 26px; margin: 0; } .fg-node + .fg-node::after { right: auto; left: 50%; top: -9px; margin: 0 0 0 -3.5px; transform: rotate(135deg); }
       .fg-kit-row { grid-template-columns: 1fr; }
-      .fg-al { grid-template-columns: 1fr; } .fg-al-stage { padding: 16px; border-radius: 11px 11px 0 0; } .fg-al-panel { border-left: 0; border-top: 1px solid #E2E4E9; }
+      .fg-film-row li { width: 232px; } .fg-tpic { height: 144px; }
       .fg-sel, .fg-tool { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { [class^="fg-"], [class*=" fg-"] { transition: none !important; } }`;
@@ -234,27 +240,31 @@
     });
   }
 
-  function autoLayout() {
-    const box = $('#fg-al'), gap = $('#fg-gap'), css = $('#fg-css'), chips = [...box.children];
-    const flows = $$('[data-al-flow]'), aligns = $$('[data-al-align]');
-    let flow = 'row', align = 'flex-start';
-    const apply = (glide) => {
-      const from = chips.map((c) => c.getBoundingClientRect()), base = box.getBoundingClientRect();
-      const lines = flow === 'row' ? ['display: flex', 'flex-wrap: wrap', 'justify-content: ' + align, 'gap: ' + gap.value + 'px'] : ['display: flex', 'flex-direction: column', 'align-items: ' + align, 'gap: ' + gap.value + 'px'];
-      box.style.cssText = lines.join(';') + (flow === 'column' ? ';flex-wrap: nowrap' : '');
-      css.textContent = lines.join(';\n') + ';';
-      if (!glide || reduce.matches) return;
-      chips.forEach((c) => c.getAnimations().forEach((a) => { if (a.id === 'glide') a.cancel(); }));
-      const b2 = box.getBoundingClientRect();
-      chips.forEach((c, i) => {
-        const to = c.getBoundingClientRect(), dx = from[i].left - base.left - to.left + b2.left, dy = from[i].top - base.top - to.top + b2.top;
-        if (Math.abs(dx) + Math.abs(dy) > .5) c.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { id: 'glide', duration: 300, easing: OUT });
-      });
+  // The tools film strip: an ordinary sideways scroller that drifts by itself. Copies of the frames make it loop.
+  function film() {
+    const row = $('#fg-film'), btn = make('<button type="button" id="fg-film-btn">Pause</button>');
+    if (!row) return;
+    let from = null, over = false, seen = false, paused = false, rest = 0, x = 0, last = 0, raf = 0;
+    row.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !e.button) { e.preventDefault(); from = e.clientX + row.scrollLeft; row.setPointerCapture(e.pointerId); row.classList.add('held'); } });
+    row.addEventListener('pointermove', (e) => { if (from !== null) row.scrollLeft = from - e.clientX; });
+    ['pointerup', 'pointercancel'].forEach((t) => row.addEventListener(t, () => { from = null; row.classList.remove('held'); }));
+    if (reduce.matches) { row.tabIndex = 0; return; }
+
+    const frames = [...row.children];
+    [0, 1].forEach(() => frames.forEach((f) => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); row.append(c); }));
+    row.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; });
+    row.addEventListener('pointerleave', () => { over = false; });
+    ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach((t) => row.addEventListener(t, () => { rest = performance.now() + 2500; }, { passive: true })); // lets a swipe finish
+    $('.fg-film-foot').append(btn);
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause'; });
+    const step = (now) => {
+      const dt = Math.min(50, now - last), loop = row.children[frames.length].offsetLeft - row.children[0].offsetLeft;
+      last = now;
+      if (Math.abs(row.scrollLeft - x) > 1) x = row.scrollLeft; // someone else moved it
+      if (from === null && !over && !paused && now > rest) { x = (x + dt * .034) % loop; row.scrollLeft = x; }
+      raf = seen ? requestAnimationFrame(step) : 0;
     };
-    flows.forEach((b) => b.addEventListener('click', () => { flow = b.dataset.alFlow; press(flows, b); apply(true); }));
-    aligns.forEach((b) => b.addEventListener('click', () => { align = b.dataset.alAlign; press(aligns, b); apply(true); }));
-    gap.addEventListener('input', () => apply(true));
-    gap.value = 12; apply();
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } }).observe(row);
   }
 
   function comments() {
@@ -312,7 +322,7 @@
     document.head.appendChild(make(`<style>${CSS}</style>`));
     [selection, brands, comments].forEach((f) => f());
     if (!$('#fg-photo')) return; // Work and the case studies stop here
-    [portrait, cutoff, autoLayout].forEach((f) => f());
+    [portrait, cutoff, film].forEach((f) => f());
     document.fonts.ready.then(() => setTimeout(peer, 100));
   }
   if (window.__aboutReady) init(); else addEventListener('about:ready', init, { once: true });
