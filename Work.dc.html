@@ -66,7 +66,7 @@
     ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.77,0,0.175,1); }
     @media (hover: hover) and (pointer: fine) {
       .wk-links a:hover { text-decoration: underline; } .wk-show button:not([aria-pressed="true"]):hover { background: #EFF3FB; }
-      .wk[data-open]:hover [data-lab] { color: #155DFC !important; } .wk[data-open]:hover .wk-img:not([data-wipe]) img { transform: scale(1.025); } .wk:hover [data-arr] { transform: translateX(5px); }
+      .wk[data-open]:hover [data-lab] { color: #155DFC !important; } .wk[data-open]:hover .wk-img:not([data-wipe], [data-play]) img { transform: scale(1.025); } .wk:hover [data-arr] { transform: translateX(5px); }
     }
     @media (min-width: 880px) {
       .wk-in { height: auto !important; min-height: 420px; } .wk-img { position: relative; } .wk-img img { position: absolute; inset: 0; } /* long text grows the card, never the picture */
@@ -161,7 +161,7 @@
               </div>
               <span style="font-size: 14px; font-weight: 800; color: #155DFC;">Open case study <span data-arr="1">→</span></span>
             </div>
-            <a class="wk-img" href="/360-control" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
+            <a class="wk-img" data-play="grid" href="/360-control" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-left: 1px solid #ECEDF1; order: 2;">
               <img loading="lazy" data-zoom="1" src="assets/c360-thumb-hero.webp" alt="360 Control, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
             </a>
           </div>
@@ -174,7 +174,7 @@
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="ai-dispute-intake" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 02 · ai-dispute-intake · fiserv</span></div>
         <div class="wk-card" data-fg-sel="AI-Assisted Dispute Intake" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <a class="wk-img" href="/ai-dispute-intake" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+            <a class="wk-img" data-play="intake" href="/ai-dispute-intake" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
               <img data-zoom="1" src="assets/ai-intake-thumb-hero.webp" alt="AI-Assisted Dispute Intake, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
             </a>
             <div class="wk-tx" style="padding: 40px;">
@@ -230,7 +230,7 @@
         <div data-reveal="0" style="margin-bottom: 8px;"><span data-lab="dws" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B6577;"># 04 · disputes-workspace · fiserv</span></div>
         <div class="wk-card" data-fg-sel="Disputes Workspace" data-reveal="1" style="position: relative; background: #FFFFFF; border: 1px solid #E2E4E9; border-radius: 12px; box-shadow: 0 1px 3px rgba(16,24,40,0.05);">
           <div class="wk-in" style="display: grid; grid-template-columns: 1.15fr 0.85fr; height: 420px;">
-            <a class="wk-img" href="/dispute-workspace" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
+            <a class="wk-img" data-play="tools" href="/dispute-workspace" tabindex="-1" aria-hidden="true" style="overflow: hidden; border-right: 1px solid #ECEDF1;">
               <img data-zoom="1" src="assets/dws-thumb-hero.webp" alt="Dispute Workspace, Fiserv" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; ">
             </a>
             <div class="wk-tx" style="padding: 40px;">

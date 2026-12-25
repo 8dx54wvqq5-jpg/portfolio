@@ -254,28 +254,29 @@
           <h2 data-reveal="0" style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px;">Confidence that tells the agent what to do</h2>
           <div class="st-take"><p>Every field carries its own label, and the label says what to do: accept, verify or review by hand.</p><button type="button" class="st-more" aria-expanded="false" data-label="Read this part">Read this part</button></div>
           <p data-reveal="1" style="font-size: 16px; line-height: 1.75; color: #364153; margin: 0 0 32px; max-width: 70ch;">A label only helps if the agent knows what to do with it. So each chip sits beside the field it describes, with the next step written next to it.</p>
-          <!-- FIGURE: what each label asks for. Kept flat, with no buttons or cards, so it does not look clickable next to the prototype -->
-          <figure data-reveal="1" style="margin: 0; border-top: 1px solid #ECEDF1; padding-top: 36px;">
+          <!-- FIGURE: what each label asks for, and the words behind it. assets/explain.js (.ex-words) lights up the words -->
+          <figure class="ex-words" data-ex="wait" data-on="high" data-reveal="1" style="margin: 0; border-top: 1px solid #ECEDF1; padding-top: 36px;">
             <h3 style="font-size: 21px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px;">One call, three labels</h3>
-            <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">The customer says: "I was charged $47.50 twice for the same Uber ride on March 3rd. I only took one trip." This is how the AI labels what it heard, and what each label asks the agent to do.</p>
+            <p style="font-size: 15px; line-height: 1.75; color: #364153; margin: 0 0 12px; max-width: 70ch;">Point at a label or tap it to see the customer's words behind it, and what it asks the agent to do.</p>
+            <p class="ex-said">"I was charged <span data-in="high">$47.50</span> <span data-in="high low">twice</span> for the same <span data-in="medium">Uber ride</span> on <span data-in="high">March 3rd</span>. <span data-in="low">I only took one trip</span>."</p>
             <div style="border-bottom: 1px solid #D5D8DF;">
-              <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF;">
-                <div><span style="display: inline-block; font-size: 13px; font-weight: 800; color: #03543F; background: #DEF7EC; border-radius: 4px; padding: 3px 9px;">High</span></div>
+              <div class="ex-lab3" data-ex-label="high">
+                <div><button type="button" aria-pressed="true" style="color: #03543F; background: #DEF7EC;">High</button></div>
                 <div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Dispute type: <strong style="color: #101828;">Duplicate charge</strong></div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Amount: <strong style="color: #101828;">$47.50</strong></div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Date: <strong style="color: #101828;">Mar 3</strong></div></div>
                 <div><div style="font-size: 15px; font-weight: 800; line-height: 1.6; color: #101828;">Review and accept</div><div style="font-size: 14.5px; line-height: 1.6; color: #4A5565;">The customer said these things directly.</div></div>
               </div>
-              <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF;">
-                <div><span style="display: inline-block; font-size: 13px; font-weight: 800; color: #723B13; background: #FDF6B2; border-radius: 4px; padding: 3px 9px;">Medium</span></div>
+              <div class="ex-lab3" data-ex-label="medium">
+                <div><button type="button" aria-pressed="false" style="color: #723B13; background: #FDF6B2;">Medium</button></div>
                 <div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Merchant: <strong style="color: #101828;">Uber Technologies</strong></div></div>
                 <div><div style="font-size: 15px; font-weight: 800; line-height: 1.6; color: #101828;">Check the evidence first</div><div style="font-size: 14.5px; line-height: 1.6; color: #4A5565;">The card statement says "UBER *TRIP HELP.UBER.CO". It points to Uber but is not an exact match.</div></div>
               </div>
-              <div style="display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF;">
-                <div><span style="display: inline-block; font-size: 13px; font-weight: 800; color: #9B1C1C; background: #FDE8E8; border-radius: 4px; padding: 3px 9px;">Low</span></div>
+              <div class="ex-lab3" data-ex-label="low">
+                <div><button type="button" aria-pressed="false" style="color: #9B1C1C; background: #FDE8E8;">Low</button></div>
                 <div><div style="font-size: 15px; line-height: 1.6; color: #364153;">Reason code: <strong style="color: #101828;">10.4 or 12.6.1</strong></div></div>
                 <div><div style="font-size: 15px; font-weight: 800; line-height: 1.6; color: #101828;">Decide by hand</div><div style="font-size: 14.5px; line-height: 1.6; color: #4A5565;">The words could mean fraud or a double charge. The AI cannot tell which, so a person picks.</div></div>
               </div>
             </div>
-            <figcaption style="font-size: 13.5px; line-height: 1.6; color: #5B6577; margin-top: 14px;">Redrawn from the intake design as a still figure. The working version is next: <a href="#s4-5" data-track="AI Intake · prototype CTA · figure" style="color: #155DFC; font-weight: 700;">try Disputes GPT</a>.</figcaption>
+            <figcaption style="font-size: 13.5px; line-height: 1.6; color: #5B6577; margin-top: 14px;">Redrawn from the intake design with a made-up call. The working version is next: <a href="#s4-5" data-track="AI Intake · prototype CTA · figure" style="color: #155DFC; font-weight: 700;">try Disputes GPT</a>.</figcaption>
           </figure>
         </div>
       </section>

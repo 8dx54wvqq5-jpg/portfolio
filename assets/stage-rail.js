@@ -24,6 +24,8 @@
         if (b.parentNode.getBoundingClientRect().top <= innerHeight * 0.5) active = i;
       });
       show(rail, active);
+      var list = rail.querySelector('.sr-list'), r = list.getBoundingClientRect();
+      list.style.setProperty('--sr-p', Math.max(0, Math.min(1, (innerHeight * 0.5 - r.top) / r.height)).toFixed(4));
     });
   }
 

@@ -282,17 +282,16 @@
             </div>
           </div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 28px; max-width: 70ch;">The top level became Cases, Work Queues, Reports and Admin. DWS did not retire every upstream system. ACSM, Document Manager and other products still do their own jobs, and DWS became the place the agent works from.</p>
-          <div class="dws-cmp" style="margin: 0 0 12px;">
-            <div>
-              <img src="assets/dws-legacy-case-details.webp" alt="Legacy case details" width="1778" height="1428" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 8px;">before</div>
+          <div data-reveal="1" style="margin: 0 0 32px;">
+            <div class="ex-wipe ex-wipe-dws" data-ex="wipe">
+              <img src="assets/dws-2.webp" alt="The case workspace with persistent context panel" width="2556" height="2048" loading="lazy" data-no-zoom="1">
+              <div class="ex-wipe-a"><img src="assets/dws-legacy-case-details.webp" alt="Legacy case details" width="1778" height="1428" loading="lazy" data-no-zoom="1"></div>
+              <span class="ex-wipe-tag" style="left: 12px;">before</span><span class="ex-wipe-tag" style="right: 12px;">after</span>
+              <div class="ex-wipe-line"></div>
+              <input type="range" min="0" max="100" aria-label="Show more of the legacy case screen or more of the new case workspace">
             </div>
-            <div>
-              <img src="assets/dws-2.webp" alt="The case workspace with persistent context panel" width="2556" height="2048" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 8px;">
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 8px;">after</div>
-            </div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">drag to compare: the legacy case details against the case workspace with its persistent context panel</div>
           </div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin: 0 0 32px;">the legacy case details against the case workspace with its persistent context panel</div>
           <p data-reveal="1" style="font-size: 15.5px; line-height: 1.75; color: #364153; margin: 0 0 24px; max-width: 70ch;">Authorization matching moved next to the decision. An agent can connect a dispute to the authorization and transaction information available, and a pending authorization became a state the agent can track instead of a dead end.</p>
           <img data-reveal="2" src="assets/dws-auth-match.png" alt="Matching pending fraud authorization charges to the posted transaction list inside a case" width="1280" height="1394" loading="lazy" style="display: block; width: 100%; height: auto; border: 1px solid #E2E4E9; border-radius: 10px;">
           <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6A7282; margin-top: 10px;">matching pending fraud authorizations to the posted transaction list inside a case</div>
@@ -637,19 +636,22 @@ class Component extends DCLogic {
   .sr-screen { display: none; }
   @media (min-width: 1024px) {
     .sr-on .sr-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: start; }
-    .sr-on .sr-list li { min-height: 30vh; margin: 0; }
+    .sr-on .sr-list { position: relative; }
+    .sr-on .sr-list::before, .sr-on .sr-list::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: #D6E4FF; }
+    .sr-on .sr-list::after { background: #155DFC; transform: scaleY(var(--sr-p, 0)); transform-origin: top; } /* how far through the dispute you are */
+    .sr-on .sr-list button { border-left-color: transparent; transition: background-color 180ms ease, color 180ms ease; }
+    .sr-on .sr-list li { min-height: 22vh; margin: 0; }
     .sr-on .sr-inline { display: none; }
-    .sr-on .sr-screen { display: block; position: sticky; top: max(80px, calc(50vh - 220px)); aspect-ratio: 1; max-height: calc(100vh - 100px); width: 100%; }
-    .sr-layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 180ms linear, visibility 0s 180ms; }
-    .sr-layer.is-shown { opacity: 1; visibility: visible; transition: opacity 180ms linear; }
+    .sr-on .sr-screen { display: block; position: sticky; top: max(80px, calc(50vh - 190px)); aspect-ratio: 5 / 4; width: 100%; border: 1px solid #D6E4FF; border-radius: 8px; overflow: hidden; background: #fff; }
+    /* the new screen fades in over the old one, then the view moves in on the part that matters */
+    .sr-layer { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity 0s 220ms, visibility 0s 220ms; }
+    .sr-layer.is-shown { z-index: 1; opacity: 1; visibility: visible; transition: opacity 220ms ease; }
     .sr-layer .zoom-wrap, .sr-layer img { height: 100%; }
-    .sr-layer img { display: block; width: 100%; object-fit: contain; object-position: top center; }
-    .sr-layer img[src$="dws-dashboard.webp"] { object-fit: cover; }
+    .sr-layer img { display: block; width: 100%; object-fit: cover; object-position: var(--at, 50% 0); transform-origin: var(--to, 50% 0); transition: transform 0s 220ms; }
+    .sr-layer.is-shown img { transform: scale(var(--in, 1)); transition: transform 800ms cubic-bezier(.77,0,.175,1) 260ms; }
+    .sr-layer[data-for="0"] { --to: 45% 8%; --in: 1.45; } .sr-layer[data-for="1"] { --at: 0 66%; --to: 0 78%; --in: 1.5; } .sr-layer[data-for="3"] { --at: 100% 0; --to: 60% 0; --in: 1.08; } .sr-layer[data-for="4"] { --to: 0 45%; --in: 1.25; }
   }
-  @media (prefers-reduced-motion: reduce) { .sr-layer, .sr-layer.is-shown { transition: none; } }
-  .dws-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-  .dws-cmp > div { min-width: 0; }
-  .dws-cmp img { width: 100%; height: auto; display: block; }
+  @media (prefers-reduced-motion: reduce) { .sr-layer, .sr-layer.is-shown, .sr-layer img, .sr-layer.is-shown img { transition: none; } }
 </style>
 <div id="toast" style="position: fixed; bottom: 70px; left: 50%; transform: translate(-50%, 120px); background: #15171C; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 10px 18px; border-radius: 8px; z-index: 200; transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); pointer-events: none; white-space: nowrap;"></div>
 <script>

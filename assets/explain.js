@@ -1,6 +1,7 @@
 /* Small explanations inside the case studies: a live color token and a token finder (DS), a wireframe wipe (Banfield),
    a check that travels to a store ranking (Food Safety), four tools joining up (DWS), two bars (CPQ),
-   one grid for four kinds of row (360 Control) and an audit log with two readers (AI Intake).
+   one grid for four kinds of row and two paths in step (360 Control), an audit log with two readers and
+   the words behind each label (AI Intake), and a legacy screen wipe (DWS).
    The markup lives in each page. Without this file, or if x-dc rebuilds the nodes, a page shows the finished state. */
 (function () {
   if (window.__explainInit) return;
@@ -41,6 +42,7 @@
     .ex-wipe { position: relative; max-width: 680px; aspect-ratio: 1920 / 2118; border: 1px solid #E2E4E9; border-radius: 8px; overflow: hidden; background: #fff; }
     .ex-wipe img { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
     .ex-wipe > img { left: -2.68%; width: 102.68%; max-width: none; } /* the final screenshot has a 47px black strip on its left */
+    .ex-wipe-dws { max-width: none; aspect-ratio: 1778 / 1428; } .ex-wipe-dws > img { left: 0; width: 100%; }
     .ex-wipe-a { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
     .ex-wipe-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #155DFC; pointer-events: none; }
     .ex-wipe-line::after { content: "\\2194"; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: #155DFC; color: #fff; font-size: 18px; line-height: 44px; text-align: center; box-shadow: 0 4px 12px rgba(21,93,252,.35); }
@@ -141,6 +143,36 @@
     .ex-toks i { flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid rgba(16,24,40,.18); border-radius: 4px; } .ex-toks .ex-num { border-style: dashed; border-color: #8A93A3; }
     @container (max-width: 420px) { .ex-toks button { gap: 8px; padding: 0 6px; font-size: 12px; } }
 
+    /* AI Intake: the customer's words behind each label. High is on in the markup, so the page works without this file. */
+    .ex-said { margin: 0 0 24px; font-size: 21px; font-weight: 700; line-height: 1.75; color: #101828; }
+    .ex-said span { --hl: transparent; padding: 2px 3px; margin: 0 -3px; border-radius: 4px; background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 0 / 0 100%; transition: background-size 280ms ${OUT}; }
+    .ex-words[data-on="high"] [data-in~="high"] { --hl: #C3F0DA; background-size: 100% 100%; } .ex-words[data-on="medium"] [data-in~="medium"] { --hl: #FBE48A; background-size: 100% 100%; } .ex-words[data-on="low"] [data-in~="low"] { --hl: #FBCFCF; background-size: 100% 100%; }
+    .ex-words [data-in] ~ [data-in] { transition-delay: 60ms; } .ex-words.ex-wait [data-in] { background-size: 0 100%; }
+    .ex-lab3 { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 12px 28px; align-items: start; padding: 22px 0; border-top: 1px solid #D5D8DF; transition: box-shadow 200ms ease; }
+    .ex-lab3 button { position: relative; padding: 3px 9px; border: 0; border-radius: 4px; font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.5; cursor: pointer; transition: transform 140ms ${OUT}, box-shadow 160ms ease; }
+    .ex-lab3 button::after { content: ""; position: absolute; inset: -11px -12px; } /* 44px tap area */
+    .ex-lab3 button[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px currentColor; } .ex-lab3 button:active { transform: scale(.97); } .ex-lab3 button:focus-visible { outline: 3px solid #155DFC; outline-offset: 5px; }
+
+    /* 360 Control: the old and new path, one step at a time. Rows line up through subgrid. */
+    .ex-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .ex-steps button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #155DFC; color: #fff; font: 700 14px/1 Manrope, sans-serif; cursor: pointer; transition: transform 140ms ${OUT}, background-color 140ms ease; }
+    .ex-steps button:active { transform: scale(.97); } .ex-steps button:focus-visible { outline: 3px solid #101828; outline-offset: 2px; } .ex-steps span { font: 12px/1.4 ${MONO}; color: #5B6577; }
+    .ex-path { margin: 28px 0; } .ex-two { display: grid; gap: 20px; }
+    .ex-two > div { border: 1px solid #ECEDF1; border-radius: 10px; padding: 24px 28px; }
+    .ex-two ol { margin: 0; padding: 0 0 0 30px; font-size: 14.5px; line-height: 1.65; color: #4A5565; }
+    .ex-two li { position: relative; padding: 4px 0; transition: opacity 240ms ease, color 240ms ease; }
+    .ex-two li::before { content: ""; position: absolute; left: -30px; top: 0; bottom: 0; width: 3px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform 320ms ${OUT}; }
+    .ex-path[data-step] li { opacity: .55; } .ex-path[data-step] li.ex-past { opacity: .75; } .ex-path[data-step] li.ex-now { opacity: 1; color: #101828; }
+    .ex-two li:is(.ex-past, .ex-now)::before { transform: none; }
+    @media (min-width: 880px) {
+      .ex-two { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); gap: 0 20px; }
+      .ex-two > div, .ex-two ol { display: grid; grid-row: span 6; grid-template-rows: subgrid; } .ex-two ol { grid-row: span 5; }
+    }
+    @media (max-width: 879px) { .ex-two { gap: 12px; } .ex-two > div { padding: 18px; } .ex-path[data-step] ol { display: grid; } .ex-path[data-step] li { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: none; } .ex-path[data-step] li.ex-now { visibility: visible; opacity: 1; } } /* phones: only the current pair, so both fit */
+    @media (max-width: 879px) { .ex-lab3 { grid-template-columns: minmax(0, 1fr); gap: 10px; } .ex-said { font-size: 18px; } }
+    @media (hover: hover) and (pointer: fine) { .ex-steps button:hover { background: #1249CC; } }
+    @media (prefers-reduced-motion: reduce) { .ex-words *, .ex-path * { transition: none !important; } :is(.ex-lab3, .ex-steps) button:active { transform: none; } }
+
     .ex-wait *, .ex-wait *::after { transition: none !important; }
     @media (max-width: 879px) { .ex { padding: 20px 18px; } }
     @media (hover: hover) and (pointer: fine) { .ex-sw button:hover { border-color: #101828; } .ex-seg button:not([aria-pressed="true"]):hover { color: #155DFC; } .ex-filter:hover { border-color: #155DFC; } }
@@ -194,7 +226,31 @@
   document.addEventListener('pointerover', (e) => { const el = e.pointerType === 'mouse' && e.target.closest(PART); if (el) point(el); });
   document.addEventListener('focusin', (e) => { const el = e.target.closest(PART); if (el) point(el); });
 
+  // ---- AI Intake: words behind a label ----
+  function say(row) {
+    const box = row.closest('.ex-words'), on = row.dataset.exLabel;
+    if (box.dataset.on === on) return;
+    box.dataset.on = on;
+    box.querySelectorAll('[data-ex-label]').forEach((r) => r.querySelector('button').setAttribute('aria-pressed', String(r === row)));
+  }
+  const LABEL = '.ex-words [data-ex-label]';
+  document.addEventListener('pointerover', (e) => { const r = e.pointerType === 'mouse' && e.target.closest(LABEL); if (r) say(r); });
+  document.addEventListener('focusin', (e) => { const r = e.target.closest(LABEL); if (r) say(r); });
+
+  // ---- 360 Control: old and new path together ----
+  function step(b) {
+    const box = b.closest('.ex-path'), lists = [...box.querySelectorAll('ol')], total = lists[0].children.length;
+    const n = (+box.dataset.step || 0) + 1, done = n > total;
+    if (done) delete box.dataset.step; else box.dataset.step = n;
+    lists.forEach((l) => [...l.children].forEach((li, i) => { li.classList.toggle('ex-now', !done && i === n - 1); li.classList.toggle('ex-past', !done && i < n - 1); }));
+    b.textContent = done ? 'Follow one limit change' : n === total ? 'Show all steps' : 'Next step';
+    box.querySelector('.ex-steps span').textContent = done ? 'five steps each' : `step ${n} of ${total}`;
+    box.querySelector('[aria-live]').textContent = done ? '' : `Old path: ${lists[0].children[n - 1].textContent} New path: ${lists[1].children[n - 1].textContent}`;
+  }
+
   document.addEventListener('click', (e) => {
+    const s = e.target.closest && e.target.closest('[data-ex-step], .ex-words [data-ex-label] button');
+    if (s) { if (s.hasAttribute('data-ex-step')) step(s); else say(s.closest(LABEL)); return; }
     const b = e.target.closest && e.target.closest('[data-ex-color], [data-ex-tools], [data-ex-tab], [data-ex-review], [data-ex-read], [data-ex-uses], [data-ex-token]');
     if (!b) return;
     const box = b.closest('.ex');
