@@ -520,7 +520,7 @@ class Component extends DCLogic {
     const cardGrids = Array.from(document.querySelectorAll("[style]")).filter((el) => el.style.height === "420px");
     const cardImgs = Array.from(document.querySelectorAll("img[data-zoom]"));
     const applyNarrow = () => {
-      const narrow = window.innerWidth < 880;
+      const narrow = window.matchMedia("(max-width: 879px)").matches; // innerWidth can read 1500 on a phone while the page loads
       gridEls.forEach((el) => {
         const orig = el.getAttribute("data-gtc");
         const small = /^(\d+)px 1fr$/.exec(orig);
