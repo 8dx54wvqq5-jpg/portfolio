@@ -1,4 +1,5 @@
 // Personal links: /r/Company.focus[.role][.channel], or /r/Company.360-ds-cpq for hand-picked projects.
+// /r/Company_Priya.focus also greets one person by first name.
 // Used by api/r.js (redirect), utm.html (builder) and assets/hello.js (greeting).
 (function (root) {
   var projects = {
@@ -38,9 +39,15 @@
     var n = slug.replace(/-+/g, ' ').trim();
     return n === n.toLowerCase() ? n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) : n;
   }
+  // One or two short words, letters only: it fits the speech bubble and cannot carry a message.
+  function person(slug) {
+    if (!/^[A-Za-z]{1,14}([_-][A-Za-z]{1,14})?$/.test(slug || '')) return '';
+    var n = slug.replace('_', ' ');
+    return n === n.toLowerCase() ? n.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }) : n;
+  }
   function target(slug) {
-    var parts = String(slug || '').split('.'), company = parts[0];
-    parts = parts.map(function (p) { return p.toLowerCase(); }); // only the company keeps its capitals
+    var parts = String(slug || '').split('.'), company = parts[0].split('_')[0], to = parts[0].slice(company.length + 1);
+    parts = parts.map(function (p) { return p.toLowerCase(); }); // only the company and person keep their capitals
     var code = parts[1] || '';
     if (!/^[A-Za-z0-9-]{1,60}$/.test(company)) return null;
     var hello = picks(code), rest = parts.slice(2).filter(function (p) { return /^[a-z0-9-]{1,60}$/.test(p); });
@@ -50,9 +57,10 @@
     // 'control' is the old code for 360 Control
     var page = code === 'control' ? projects['360'] : !hello && Object.prototype.hasOwnProperty.call(projects, code) && projects[code];
     var q = 'utm_source=' + source + '&utm_medium=' + (channel || 'referral') + '&utm_campaign=jobsearch' + (role ? '&utm_content=' + role : '');
+    if (person(to)) q += '&to=' + to;
     if (hello) q += '&hi=' + company + '&pick=' + code;
     return (page ? page[0] : '/') + '?' + q;
   }
-  var api = { projects: projects, focus: focus, channels: channels, picks: picks, name: name, target: target };
+  var api = { projects: projects, focus: focus, channels: channels, picks: picks, name: name, person: person, target: target };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.PF_LINKS = api;
 })(this);

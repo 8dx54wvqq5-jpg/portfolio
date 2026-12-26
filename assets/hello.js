@@ -1,21 +1,21 @@
 /* Greeting for personal links (assets/links.js). ?hi=Stripe&pick=ai makes the home avatar wave,
-   greet the company and deal three projects. It plays once, then stays put for this tab.
+   greet the company (or one person, with &to=Priya) and deal three projects. It plays once, then stays put for this tab.
    Without a personal link window.pfHello is not set and the page is unchanged. */
 (function () {
   var L = window.PF_LINKS, KEY = 'pf_hello', saved = null;
   var q = new URLSearchParams(location.search);
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
-  var fresh = L.picks(q.get('pick')) && { hi: q.get('hi') || '', pick: q.get('pick') };
+  var fresh = L.picks(q.get('pick')) && { hi: q.get('hi') || '', to: q.get('to') || '', pick: q.get('pick') };
   var data = fresh || saved;
   var codes = data && L.picks(data.pick);
   if (!codes) return;
-  var name = L.name(data.hi);
+  var name = L.name(data.hi), person = L.person(data.to);
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   var hello = window.pfHello = {
     name: name,
     paths: codes.map(function (c) { return L.projects[c][0]; }),
-    lines: ['Hi ' + (name ? name + ' team!' : 'there!'), 'Start with ' + (codes.length === 2 ? 'these two.' : 'these three.')],
+    lines: ['Hi ' + (person ? person + '!' : name ? name + ' team!' : 'there!'), 'Start with ' + (codes.length === 2 ? 'these two.' : 'these three.')],
     play: !data.played && !reduce.matches,
     save: function () { data.played = true; try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} },
     rows: function () {

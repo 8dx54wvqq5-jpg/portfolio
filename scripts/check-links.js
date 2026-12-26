@@ -21,6 +21,11 @@ const cases = {
   'resume.ai': '/?' + utm('resume', 'resume') + '&hi=resume&pick=ai',
   'stripe.constructor': '/?' + utm('stripe', 'referral'),
   'stripe.ds-ds': '/?' + utm('stripe', 'referral'),
+  // an optional first name after the company
+  'Stripe_Priya.ai.linkedin': '/?' + utm('stripe', 'linkedin') + '&to=Priya&hi=Stripe&pick=ai',
+  'Stripe_Mary_Ann.dws': '/dispute-workspace?' + utm('stripe', 'referral') + '&to=Mary_Ann',
+  'Stripe_you_have_won.ai': '/?' + utm('stripe', 'referral') + '&hi=Stripe&pick=ai',
+  '_Priya.ai': null,
   '<b>.ai': null, 'a b.ai': null, '': null,
 };
 for (const [slug, want] of Object.entries(cases)) assert.strictEqual(L.target(slug), want, slug);
@@ -28,4 +33,10 @@ assert.strictEqual(L.name('luxury-presence'), 'Luxury Presence');
 assert.strictEqual(L.name('OpenAI'), 'OpenAI');
 assert.strictEqual(L.name('resume'), '');
 assert.strictEqual(L.name('<img>'), '');
+assert.strictEqual(L.person('Priya'), 'Priya');
+assert.strictEqual(L.person('jean-luc'), 'Jean-Luc');
+assert.strictEqual(L.person('Mary_Ann'), 'Mary Ann');
+assert.strictEqual(L.person('you_have_won'), '');
+assert.strictEqual(L.person('<img>'), '');
+assert.strictEqual(L.person(null), '');
 console.log('ok: personal links');

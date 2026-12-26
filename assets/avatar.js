@@ -130,7 +130,7 @@
     :host([mini]) .me { width: 224px; height: 168px; margin-left: -112px; bottom: -12px; clip-path: none; }
     :host([mini]) .poke { inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 50%; }
     :host([mini]) :is(.swap, .desk) { display: none; }
-    :host([mini]) .say { left: 88%; right: auto; top: -4px; width: max-content; max-width: 98px; font-size: 14px; }
+    :host([mini]) .say { left: 88%; right: auto; top: -4px; width: max-content; max-width: 98px; min-width: min-content; font-size: 14px; }
     :host([quiet]) .say { display: none; }
     :host([bust]), :host([bust]) :is(.card, .stage) { height: 100%; }
     :host([bust]) :is(.card, .stage) { border: 0; border-radius: 0; box-shadow: none; }

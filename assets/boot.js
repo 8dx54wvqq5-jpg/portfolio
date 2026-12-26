@@ -41,10 +41,12 @@
         if (ref.sources.indexOf(src) === -1) ref.sources.push(src);
         delete ref.role;
         delete ref.campaign;
+        delete ref.person;
       }
       ref.source = src;
       if (p.get('utm_content')) ref.role = p.get('utm_content');
       if (p.get('utm_campaign')) ref.campaign = p.get('utm_campaign');
+      if (p.get('to')) ref.person = p.get('to').slice(0, 29).toLowerCase();
       ref.ts = Date.now();
       if (!ref.device) ref.device = Math.random().toString(36).slice(2, 6);
       localStorage.setItem('ab_ref', JSON.stringify(ref));
@@ -55,13 +57,14 @@
       window.clarity('set', 'source', ref.source);
       if (ref.role) window.clarity('set', 'role', ref.role);
       if (ref.campaign) window.clarity('set', 'campaign', ref.campaign);
+      if (ref.person) window.clarity('set', 'person', ref.person);
       if (ref.sources) window.clarity('set', 'sources', ref.sources.join(','));
       window.clarity('upgrade', 'referral');
       // Tidy the address bar once Clarity has read the link. The prototype call skips Clarity's
       // own replaceState hook, which would otherwise split the recording in two.
       if (src) window.clarity('metadata', function () {
         setTimeout(function () {
-          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'c', 'hi', 'pick'].forEach(function (k) { p.delete(k); });
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'c', 'to', 'hi', 'pick'].forEach(function (k) { p.delete(k); });
           var rest = p.toString();
           History.prototype.replaceState.call(history, history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
         }, 1500);
