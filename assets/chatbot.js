@@ -46,7 +46,7 @@
   #ab-chat-panel.open{transform:none;opacity:1;visibility:visible;transition:transform .32s var(--ease),opacity .16s ease,visibility 0s}
   #ab-chat-panel.ab-instant,#ab-chat-panel.ab-instant+#ab-chat-backdrop{transition:none}
 
-  .ab-head{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 12px 10px 14px;background:#F9CD4B radial-gradient(rgba(23,25,31,.13) 1.4px,transparent 1.5px) 0 0/16px 16px;border-bottom:3px solid #17191F}
+  .ab-head{position:relative;flex:none;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 12px 10px 14px;z-index:1;background:#F3D26B;box-shadow:0 2px 3px rgba(58,34,8,.16),0 5px 10px rgba(58,34,8,.14)}
   .ab-head .ab-face{--s:.31}
   .ab-who{flex:1;min-width:0}
   .ab-who b{display:block;font:700 18px/1.2 Fraunces,serif}

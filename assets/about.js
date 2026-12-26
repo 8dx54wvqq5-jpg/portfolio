@@ -26,7 +26,7 @@
     .fg-sel b { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); padding: 3px 7px; border-radius: 4px; background: #155DFC; color: #fff; font: 600 11px/1.3 'JetBrains Mono', monospace; white-space: nowrap; }
 
     .fg-frame { position: relative; }
-    .fg-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(16,24,40,.10); background: #F9CD4B; }
+    .fg-photo { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(16,24,40,.10); background: #F3D26B; }
     .fg-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 88%; }
     .fg-toon { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); visibility: hidden; transition: clip-path 420ms ${INOUT}, visibility 0s 420ms; }
     [data-variant="cartoon"] .fg-toon { clip-path: inset(0); visibility: visible; transition: clip-path 420ms ${INOUT}, visibility 0s; }

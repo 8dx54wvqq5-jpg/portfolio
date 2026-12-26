@@ -3,7 +3,7 @@
 (function () {
   if (customElements.get('pf-avatar')) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const INK = '#17191F', SKIN = '#EBBE98', SHADE = '#CF9870', HAIR = '#2A2430';
+  const INK = '#17191F', SKIN = '#E8B189', SHADE = '#D2946B', HAIR = '#2A2430';
 
   // Sample design decisions, written for this page. Not from a real project.
   const CASES = [
@@ -20,47 +20,49 @@
   };
   const POKES = ['Hey!', 'That tickles.', 'I bruise easily.', 'OK, back to work.'];
 
-  // Cut paper: every piece is drawn over two offset copies of itself. An SVG blur looks close to this but repaints on every head turn.
-  const lift = (tag, attrs, line = '') => [[1, 2, .14], [2, 4.5, .15]].map(([x, y, o]) => `<${tag} ${attrs} transform="translate(${x} ${y})" fill="${line ? 'none' : '#3A2208'}" stroke="#3A2208" stroke-width="${line || 1.5}" opacity="${o}"/>`).join('');
-  const cut = (d, fill) => `${lift('path', `d="${d}"`)}<path d="${d}" fill="${fill}"/>`;
-  const strip = (d, color, w) => `${lift('path', `d="${d}"`, w)}<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
-  const pearls = [[222, 206], [225, 216], [231, 225], [240, 232], [252, 235], [264, 232], [273, 225], [279, 216], [282, 206]].map(([x, y]) => `${lift('circle', `cx="${x}" cy="${y}" r="5"`)}<circle cx="${x}" cy="${y}" r="5.2" fill="#FFFDF5"/>`).join('');
-  const rose = `<g transform="translate(160 247) scale(1.15)">${cut('M0-19 9-15 18-8 19 4 12 14 2 19-10 16-18 7-19-5-11-15Z', '#F2553F')}${cut('M1-11 10-6 11 4 4 11-6 9-11 1-8-8Z', '#D93F2F')}<path d="M-5 1a5 5 0 1 1 5 5" fill="none" stroke="#8E1F18" stroke-width="3"/></g>`;
-  const swallow = `<g transform="translate(334 243) scale(.8)">${cut('M-42-12-20 0-44 4-14 12 8 20 24 10 33 6 25 1 16-6 4-4Z', '#123A9E')}${cut('M-8 2-22-18-20-40-3-24 8 0Z', '#8EDAF0')}${cut('M8 0 11-22 26-38 26-14 16 4Z', '#8EDAF0')}<path d="M-10 13 8 20 24 10 27 5 10 11Z" fill="#FFB79A"/></g>`;
+  // Cut paper: each piece sits on stacked, slightly wider copies of itself that add up to a soft shadow.
+  // An SVG blur would look the same but repaints on every head turn.
+  const lift = (shape, line = 0) => [[8, .05], [5, .07], [2.4, .1], [.4, .12]].map(([w, o]) => `<g transform="translate(1.5 4)" fill="${line ? 'none' : '#3A2208'}" stroke="#3A2208" stroke-width="${line + w}" opacity="${o}">${shape}</g>`).join('');
+  const cut = (d, fill) => `${lift(`<path d="${d}"/>`)}<path d="${d}" fill="${fill}"/>`;
+  const strip = (d, color, w) => `${lift(`<path d="${d}"/>`, w)}<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
+  const dots = (list) => `${lift(list)}<g fill="#FFFDF5">${list}</g>`;
+  const pearls = dots(Array.from({ length: 13 }, (_, i) => { const t = i / 12; return `<circle cx="${(226 + 52 * t).toFixed(1)}" cy="${(199 + 136.8 * t * (1 - t)).toFixed(1)}" r="4.8"/>`; }).join(''));
+  const petals = [0, 72, 144, 216, 288].map((a) => `<circle cy="-9" r="9.5" transform="rotate(${a})"/>`).join('');
+  const rose = `<g transform="translate(164 247) scale(1.15)">${lift(petals)}<g fill="#F2553F">${petals}</g><path d="M-7 1a7 7 0 1 1 7 7M-3 1a3 3 0 1 1 3 3" fill="none" stroke="#A62A20" stroke-width="3"/></g>`;
+  const BIRD = ['M-42-12-20 0-44 4-14 12Q8 22 24 10L33 6 25 1Q18-8 4-4Z', 'M-8 2Q-26-18-20-40-2-28 8 0ZM8 0Q8-24 26-38 28-12 16 4Z'];
+  const swallow = `<g transform="translate(336 263) scale(.85)">${lift(BIRD.map((d) => `<path d="${d}"/>`).join(''))}<path d="${BIRD[0]}" fill="#123A9E"/><path d="${BIRD[1]}" fill="#8EDAF0"/><path d="M-10 13Q8 22 24 10L27 5Q10 12-10 13Z" fill="#FFB79A"/></g>`;
 
-  // The paper wall behind him fills the stage at any width.
-  const WALL = `<svg class="wall" viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${cut('M-200-20H600V44L540 62 470 46 400 66 338 50 270 68 200 48 130 68 62 50 0 66-70 46-140 62-200 44Z', '#E9BF45')}${cut('M68 168 96 74 176 24 268 32 332 96 338 190 290 290H110Z', '#FFF3D6')}</svg>`;
+  // The paper wall behind him. The 1-wide viewBox scales it by height only, so it keeps its shape and runs past the sides at any width.
+  const WALL = `<svg class="wall" viewBox="200 0 1 300" aria-hidden="true">${cut('M-400-20H800V44L700 66 610 84 500 58 400 60 340 84 270 62 190 88 110 60 48 82 0 58-90 86-200 60-300 84-400 60Z', '#E9BF45')}${cut('M66 176 96 74 178 26 268 34 332 98 336 196 280 262 270 310H140L130 268Z', '#FFF3D6')}</svg>`;
 
-  const ART = `<svg class="me" viewBox="70 0 364 270" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">
+  const ART = `<svg class="me" viewBox="52 -7 400 300" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">
     <g class="body">
-      ${cut('M104 296 122 250 172 226 228 206H276L332 226 382 250 400 296Z', '#155DFC')}
-      ${rose}${swallow}
-      <path d="M222 206 252 286 282 206Z" fill="${SHADE}"/>
-      ${cut('M229 172V208L252 226 275 208V172Z', SHADE)}
+      ${cut('M110 307 126 255 174 229 228 207H278L334 231 380 257 394 307Z', '#155DFC')}
+      ${rose}
+      <path d="M224 205 252 281 280 205Z" fill="${SHADE}"/>
+      ${cut('M229 177V207L252 225 275 207V177Z', SHADE)}
       ${pearls}
-      ${cut('M224 200 196 221 222 248 252 288Z', '#2F70FF')}${cut('M280 200 308 221 282 248 252 288Z', '#2F70FF')}
-      <g class="patch" transform="rotate(-5 168 240)"></g>
+      ${cut('M224 200 196 221 222 247 252 287Z', '#2F70FF')}${cut('M280 200 308 221 282 247 252 287Z', '#2F70FF')}
+      ${swallow}
+      <g class="patch" transform="translate(0 8) rotate(-5 168 240)"></g>
     </g>
     <g class="head">
       <g class="prop loop back">${strip('M162 70C162 40 342 40 342 70', '#155DFC', 11)}</g>
-      ${cut('M202 104 186 108 184 126 190 142 203 144Z', SHADE)}${cut('M302 104 318 108 320 126 314 142 301 144Z', SHADE)}
-      ${cut('M198 58 220 46H284L306 58 308 118 304 158 290 184 268 202 252 205 236 202 214 184 200 158 196 118Z', SKIN)}
-      <path d="M196 122 196 60H214L208 84 204 122ZM308 122 308 60H290L296 84 300 122Z" fill="#A98068"/>
-      <path d="M196 98 196 56H217L210 78 206 98ZM308 98 308 56H287L294 78 298 98Z" fill="#6B5150"/>
-      ${cut('M196 118 200 159 214 185 236 202 252 205 268 202 290 185 304 159 308 118 304 121 300 153 288 175 276 188 262 194 257 187H247L242 194 228 188 216 175 204 153 200 121Z', HAIR)}
-      ${cut('M196 80 197 60 207 46 224 38 246 36 262 31 284 36 299 46 307 60 308 80 299 76 294 64 270 59 240 60 214 65 206 77Z', HAIR)}
-      <path d="M212 53 230 43 247 42 229 52ZM246 51 266 38 283 42 263 51ZM280 52 291 47 299 58Z" fill="#4C4353"/>
+      ${cut('M202 105 186 109 186 129 200 139ZM302 105 318 109 318 129 304 139Z', SHADE)}
+      ${cut('M198 77 224 57H282L306 77 305 137 298 169 276 193 252 201 228 193 206 169 199 137Z', SKIN)}
+      ${cut('M197 107 203 141 213 162 230 150 252 146 274 150 291 162 301 141 307 107 306 151 298 177 274 199 252 206 230 199 206 177 198 151Z', HAIR)}
+      ${cut('M198 105 192 77 198 53 218 39 232 27 256 29 272 23 292 35 308 51 312 77 306 105 299 89 292 71 270 65 248 73 224 65 210 73 204 89Z', HAIR)}
+      ${cut('M212 55 230 41 250 45 230 55ZM256 45 276 37 294 51 274 53Z', '#4A4150')}
       <g class="face">
-        <g class="eyes"><path d="M215 117 222 109H236L243 117 237 124H221ZM261 117 268 109H282L289 117 283 124H267Z" fill="#fff"/>
-          <g class="pupils"><circle cx="229" cy="116" r="6.4" fill="${HAIR}"/><circle cx="275" cy="116" r="6.4" fill="${HAIR}"/><circle cx="231.4" cy="113.6" r="2" fill="#fff"/><circle cx="277.4" cy="113.6" r="2" fill="#fff"/></g><path class="lids" d="M212 118 221 106H237L246 118 236 111H222ZM258 118 267 106H283L292 118 282 111H268Z" fill="${HAIR}"/></g>
-        <path class="shut" d="M216 116 229 121 242 116M262 116 275 121 288 116" fill="none" stroke="${HAIR}" stroke-width="4"/>
-        <g class="brows" fill="${HAIR}"><path class="bl" d="M210 101 218 92 243 94 242 100 220 99Z"/><path class="br" d="M294 101 286 92 261 94 262 100 284 99Z"/></g>
-        ${cut('M252 110 241 137 254 142 264 136Z', SHADE)}
-        <path d="M252 150 241 149 229 156 223 169 223 188 228 191 228 171 235 160 252 155 269 160 276 171 276 191 281 188 281 169 275 156 263 149Z" fill="${HAIR}"/>
-        <path class="mouth smile" d="M233 163 252 166 271 163 264 177H240Z" fill="#fff"/>
-        <g class="mouth grin"><path d="M231 161H273L265 184H239Z" fill="#A83238"/><path d="M231 161H273L270 170H234Z" fill="#fff"/></g>
-        <path class="mouth oh" d="M246 163H258L263 171 258 181H246L241 171Z" fill="#A83238"/>
-        <path class="mouth hmm" d="M239 173 266 167 267 172 240 178Z" fill="#A85B4C"/>
+        <g class="eyes"><path d="M216 117 224 107H238L244 117 237 125H223ZM260 117 266 107H280L288 117 281 125H267Z" fill="#fff"/>
+          <g class="pupils"><circle cx="230" cy="116" r="6.5" fill="${HAIR}"/><circle cx="274" cy="116" r="6.5" fill="${HAIR}"/><circle cx="232.4" cy="113.6" r="2" fill="#fff"/><circle cx="276.4" cy="113.6" r="2" fill="#fff"/></g></g>
+        <path class="shut" d="M217 116 230 121 243 116M261 116 274 121 287 116" fill="none" stroke="${HAIR}" stroke-width="4"/>
+        <g class="brows" fill="${HAIR}"><path class="bl" d="M212 101 218 91 244 91 243 98Z"/><path class="br" d="M292 101 286 91 260 91 261 98Z"/></g>
+        ${cut('M252 109 240 137 254 142 264 136Z', SHADE)}
+        <path class="mouth smile" d="M232 157H272L264 173H240Z" fill="#fff"/>
+        <g class="mouth grin"><path d="M228 154H276L266 182H238Z" fill="#B23A3A"/><path d="M230 155H274L270 165H234Z" fill="#fff"/></g>
+        <path class="mouth oh" d="M246 158H258L263 167 258 178H246L241 167Z" fill="#B23A3A"/>
+        <path class="mouth hmm" d="M238 165 266 161V167L238 171Z" fill="${SKIN}"/>
       </g>
       <g class="prop cap">${cut('M200 60V36H304V60L252 70Z', '#22252E')}${cut('M252 2 342 30 252 56 162 30Z', '#363C4A')}${strip('M252 30 328 36V64', '#F4C33F', 4)}${cut('M321 62H335L339 84H317Z', '#F4C33F')}</g>
       <g class="prop lens">${strip('M302 142 340 186', '#B45A24', 11)}${lift('circle', 'cx="277" cy="116" r="33"')}<circle cx="277" cy="116" r="33" fill="#155DFC"/><circle cx="277" cy="116" r="26" fill="#E8F3FF"/><circle cx="277" cy="116" r="15" fill="${HAIR}"/><circle cx="283" cy="109" r="5" fill="#fff"/></g>
@@ -70,8 +72,6 @@
       <g class="prop headset">${strip('M188 116C180 14 324 14 316 116', '#fff', 9)}${strip('M186 142 194 176 222 184', '#363C4A', 4)}${cut('M176 104 198 100V146L176 142Z', '#FF7A1A')}${cut('M328 104 306 100V146L328 142Z', '#FF7A1A')}${cut('M216 179 228 178 230 189 218 190Z', '#FF7A1A')}</g>
       <g class="prop blocks">${cut('M210 24 294 20 296 42 212 47Z', '#fff')}${cut('M217 1 295 6 293 27 215 22Z', '#F4C33F')}${cut('M223-11 283-15 285 4 225 8Z', '#FF7A5C')}</g>
     </g>
-    <g class="hand rest left">${cut('M96 284V262L101 254H109L114 260 119 254H127L132 260 137 254H145L150 262V284Z', SKIN)}<path d="M114 262v11M132 262v11" stroke="${SHADE}" stroke-width="3"/></g>
-    <g class="hand rest right">${cut('M354 284V262L359 254H367L372 260 377 254H385L390 260 395 254H403L408 262V284Z', SKIN)}<path d="M372 262v11M390 262v11" stroke="${SHADE}" stroke-width="3"/></g>
     <g class="hand thumb">${cut('M360 294V230H402V294Z', '#2F70FF')}${cut('M352 196 366 186 372 162 382 158 391 166 387 186H404L411 193 408 200 413 207 409 214 412 222 405 228 404 238H366L352 226Z', SKIN)}<path d="M390 200h15M392 214h14M392 227h10" stroke="${SHADE}" stroke-width="3"/></g>
     <g class="hand palm">${cut('M362 294V230H402V294Z', '#2F70FF')}${cut('M352 206 343 189 349 183 358 187 364 197V158L371 153 378 158V150L385 145 392 150V156L399 151 406 157V170L412 166 418 171V214L408 234 388 241 366 236Z', SKIN)}<path d="M378 162v28M392 160v30M406 173v18" stroke="${SHADE}" stroke-width="3"/></g>
     <g class="zzz" fill="${INK}" font-family="Fraunces, serif" font-weight="700"><text x="318" y="70" font-size="24">z</text><text x="338" y="46" font-size="32">z</text></g>
@@ -83,18 +83,18 @@
     .card { border: 1px solid #D5D8DF; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(16,24,40,.16); }
     .stage { position: relative; height: 256px; border-radius: 17px 17px 0 0; background: #F3D26B; }
     .wall { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
-    .me { display: block; position: absolute; left: 50%; bottom: 0; width: 345px; height: 256px; margin-left: -172px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
+    .me { display: block; position: absolute; left: 50%; bottom: 0; width: 342px; height: 256px; margin-left: -171px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
     .poke { position: absolute; left: 50%; top: 14px; width: 132px; height: 194px; margin-left: -66px; padding: 0; border: 0; border-radius: 60px; background: none; cursor: var(--cur-link, pointer); }
     button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
     button:focus-visible, a:focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
     .head, .face, .pupils, .body { will-change: transform; }
     .head { transform-origin: 252px 200px; }
-    .squish { transform-box: view-box; transform-origin: 252px 270px; }
+    .squish { transform-origin: 50% 100%; }
     .eyes { transform-origin: 252px 116px; transition: transform 70ms ease-out; }
     .blink .eyes { transform: scaleY(.08); }
     .shut, .zzz, .mouth, .prop { visibility: hidden; }
     .mood-smile .smile, .mood-grin .grin, .mood-oh .oh, .mood-hmm .hmm, .mood-sleep .hmm, .mood-sleep .shut, .mood-sleep .zzz, .mood-dizzy .oh { visibility: visible; }
-    .mood-sleep :is(.eyes, .lids), .mood-oh .lids { visibility: hidden; }
+    .mood-sleep .eyes { visibility: hidden; }
     .brows path { transition: transform 180ms cubic-bezier(.23,1,.32,1); transform-box: fill-box; transform-origin: center; }
     .mood-oh .brows path, .mood-grin .brows path { transform: translateY(-7px); }
     .mood-hmm .bl { transform: translateY(4px) rotate(9deg); } .mood-hmm .br { transform: translateY(-7px); }
@@ -104,7 +104,6 @@
     .hand { transition: transform 320ms cubic-bezier(.34,1.4,.64,1); }
     .thumb, .palm { transform: translateY(150px); }
     .do-thumb .thumb, .do-palm .palm { transform: none; }
-    .do-thumb .rest.right, .do-palm .rest.right { transform: translateY(40px); }
     .bump { animation: bump 420ms cubic-bezier(.23,1,.32,1); }
     @keyframes bump { 30% { transform: scale(1.05,.93); } 65% { transform: scale(.98,1.03); } }
     .mood-sleep .zzz { animation: zzz 2.4s ease-in-out infinite; }
@@ -128,14 +127,14 @@
     :host([mini]) { width: 164px; margin: 0 auto; }
     :host([mini]) .card { border: 0; border-radius: 50%; box-shadow: 0 14px 34px rgba(16,24,40,.18); }
     :host([mini]) .stage { height: 164px; border: 4px solid #fff; border-radius: 50%; overflow: hidden; }
-    :host([mini]) .me { width: 206px; height: 153px; margin-left: -103px; clip-path: none; }
+    :host([mini]) .me { width: 224px; height: 168px; margin-left: -112px; bottom: -12px; clip-path: none; }
     :host([mini]) .poke { inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 50%; }
     :host([mini]) :is(.swap, .desk) { display: none; }
     :host([mini]) .say { left: 88%; right: auto; top: -4px; width: max-content; max-width: 98px; font-size: 14px; }
     :host([quiet]) .say { display: none; }
     :host([bust]), :host([bust]) :is(.card, .stage) { height: 100%; }
     :host([bust]) :is(.card, .stage) { border: 0; border-radius: 0; box-shadow: none; }
-    :host([bust]) .me { width: 480px; height: 356px; margin-left: -240px; }
+    :host([bust]) .me { width: 500px; height: 375px; margin-left: -250px; }
     :host([bust]) .poke { top: auto; bottom: 0; width: 190px; height: 300px; margin-left: -95px; }
     :host([bust]) .desk { display: none; }
     ${window.pfHello ? pfHello.css + `
@@ -143,7 +142,6 @@
     .stage.pop .me > g { animation: pop 620ms cubic-bezier(.34,1.45,.64,1); }
     @keyframes pop { from { transform: translateY(300px); } }
     .stage.wave .palm { transform: none; animation: wave 1.5s 200ms ease-in-out; transform-box: view-box; transform-origin: 382px 285px; }
-    .stage.wave .rest.right { transform: translateY(40px); }
     @keyframes wave { 0%, 100% { rotate: 0deg; } 12%, 44%, 76% { rotate: 13deg; } 28%, 60% { rotate: -9deg; } }
     :host([mini]) .stage.wave .palm { translate: -34px -6px; }
     .duck .swap, .hush .swap { visibility: hidden; }
