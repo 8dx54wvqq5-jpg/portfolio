@@ -3,7 +3,7 @@
 (function () {
   if (customElements.get('pf-avatar')) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const INK = '#17191F', SKIN = '#EBBE98', SHADE = '#D39F77';
+  const INK = '#17191F', SKIN = '#EBBE98', SHADE = '#CF9870', HAIR = '#2A2430';
 
   // Sample design decisions, written for this page. Not from a real project.
   const CASES = [
@@ -20,66 +20,70 @@
   };
   const POKES = ['Hey!', 'That tickles.', 'I bruise easily.', 'OK, back to work.'];
 
-  const flames = 'M156 296V276Q164 268 160 254 174 262 172 276 180 266 176 248 194 260 190 280 198 272 196 260 210 270 208 296ZM348 296V276Q340 268 344 254 330 262 332 276 324 266 328 248 310 260 314 280 306 272 308 260 294 270 296 296Z';
-  const pearls = [[219, 208], [223, 218], [230, 227], [239, 234], [249, 237], [259, 236], [269, 231], [277, 223], [283, 213]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.6" fill="#FFFDF4" stroke-width="2"/>`).join('');
+  // Cut paper: every piece is drawn over two offset copies of itself. An SVG blur looks close to this but repaints on every head turn.
+  const lift = (tag, attrs, line = '') => [[1, 2, .14], [2, 4.5, .15]].map(([x, y, o]) => `<${tag} ${attrs} transform="translate(${x} ${y})" fill="${line ? 'none' : '#3A2208'}" stroke="#3A2208" stroke-width="${line || 1.5}" opacity="${o}"/>`).join('');
+  const cut = (d, fill) => `${lift('path', `d="${d}"`)}<path d="${d}" fill="${fill}"/>`;
+  const strip = (d, color, w) => `${lift('path', `d="${d}"`, w)}<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
+  const pearls = [[222, 206], [225, 216], [231, 225], [240, 232], [252, 235], [264, 232], [273, 225], [279, 216], [282, 206]].map(([x, y]) => `${lift('circle', `cx="${x}" cy="${y}" r="5"`)}<circle cx="${x}" cy="${y}" r="5.2" fill="#FFFDF5"/>`).join('');
+  const rose = `<g transform="translate(160 247) scale(1.15)">${cut('M0-19 9-15 18-8 19 4 12 14 2 19-10 16-18 7-19-5-11-15Z', '#F2553F')}${cut('M1-11 10-6 11 4 4 11-6 9-11 1-8-8Z', '#D93F2F')}<path d="M-5 1a5 5 0 1 1 5 5" fill="none" stroke="#8E1F18" stroke-width="3"/></g>`;
+  const swallow = `<g transform="translate(334 243) scale(.8)">${cut('M-42-12-20 0-44 4-14 12 8 20 24 10 33 6 25 1 16-6 4-4Z', '#123A9E')}${cut('M-8 2-22-18-20-40-3-24 8 0Z', '#8EDAF0')}${cut('M8 0 11-22 26-38 26-14 16 4Z', '#8EDAF0')}<path d="M-10 13 8 20 24 10 27 5 10 11Z" fill="#FFB79A"/></g>`;
 
-  const ART = `<svg viewBox="70 0 364 270" aria-hidden="true"><g stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+  // The paper wall behind him fills the stage at any width.
+  const WALL = `<svg class="wall" viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${cut('M-200-20H600V44L540 62 470 46 400 66 338 50 270 68 200 48 130 68 62 50 0 66-70 46-140 62-200 44Z', '#E9BF45')}${cut('M68 168 96 74 176 24 268 32 332 96 338 190 290 290H110Z', '#FFF3D6')}</svg>`;
+
+  const ART = `<svg class="me" viewBox="70 0 364 270" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">
     <g class="body">
-      <clipPath id="shirt"><path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z"/></clipPath><path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z" fill="#DD8094" stroke="none"/>
-      <g stroke="none" fill="#FFF6F3" clip-path="url(#shirt)"><path d="M80 232 210 219V241L80 252ZM424 232 294 219V241L424 252Z"/><path d="${flames}"/></g>
-      <g stroke="none" fill="#C4607A" font-family="Manrope, sans-serif" font-weight="800" font-size="18"><text transform="translate(126 245) rotate(-5)">WORLD</text><text transform="translate(315 239) rotate(5)">SPORTS</text></g>
-      <path d="M92 292C92 240 138 220 210 208H294C366 220 412 240 412 292Z" fill="none"/>
-      <path d="M212 206 252 284 292 206Z" fill="${SKIN}"/>
-      <path d="M226 176V214Q252 236 278 214V176Z" fill="${SHADE}"/>
-      <path d="M233 247Q252 256 271 247L252 284Z" fill="#fff" stroke-width="3"/>
+      ${cut('M104 296 122 250 172 226 228 206H276L332 226 382 250 400 296Z', '#155DFC')}
+      ${rose}${swallow}
+      <path d="M222 206 252 286 282 206Z" fill="${SHADE}"/>
+      ${cut('M229 172V208L252 226 275 208V172Z', SHADE)}
       ${pearls}
-      <path d="M212 203 190 222 222 252 250 284ZM292 203 314 222 282 252 254 284Z" fill="#E893A5"/>
+      ${cut('M224 200 196 221 222 248 252 288Z', '#2F70FF')}${cut('M280 200 308 221 282 248 252 288Z', '#2F70FF')}
       <g class="patch" transform="rotate(-5 168 240)"></g>
     </g>
     <g class="head">
-      <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="116"><stop stop-color="#241D1D"/><stop offset=".45" stop-color="#241D1D" stop-opacity=".7"/><stop offset="1" stop-color="#241D1D" stop-opacity=".06"/></linearGradient>
-      <linearGradient id="beard" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="146"><stop stop-color="#241D1D" stop-opacity=".25"/><stop offset="1" stop-color="#241D1D"/></linearGradient>
-      <g class="prop loop back"><ellipse cx="252" cy="70" rx="90" ry="22" fill="none" stroke="#155DFC" stroke-width="10"/></g>
-      <ellipse cx="193" cy="124" rx="13" ry="18" fill="${SKIN}"/><ellipse cx="311" cy="124" rx="13" ry="18" fill="${SKIN}"/>
-      <path d="M190 122q5 1 6 9M314 122q-5 1-6 9" fill="none" stroke-width="3"/>
-      <path d="M197 96C194 152 202 198 252 203 302 198 310 152 307 96 306 44 198 44 197 96Z" fill="${SKIN}"/>
-      <path d="M197 110C195 156 203 201 252 206 301 201 309 156 307 110 306 138 304 160 291 171 283 154 266 149 252 153 238 149 221 154 213 171 200 160 198 138 197 110Z" fill="url(#beard)"/>
-      <path d="M197 118C194 104 193 90 194 80 191 71 196 64 200 59 201 50 209 44 216 43 221 35 233 33 241 35 250 28 265 30 271 35 281 33 290 39 292 45 301 48 306 57 305 64 311 71 311 82 310 90 310 102 309 110 307 118L297 114C298 102 297 92 293 84 288 70 272 61 251 61 232 61 217 70 211 84 207 94 207 104 207 114Z" fill="url(#fade)" stroke="none"/>
-      <path d="M197 118C194 104 193 90 194 80 191 71 196 64 200 59 201 50 209 44 216 43 221 35 233 33 241 35 250 28 265 30 271 35 281 33 290 39 292 45 301 48 306 57 305 64 311 71 311 82 310 90 310 102 309 110 307 118" fill="none"/>
-      <path d="M206 72Q210 58 224 52M221 59Q229 47 246 45M242 53Q253 43 269 45M264 54Q276 50 285 56M285 63Q294 66 299 76" fill="none" stroke="#5A4A47" stroke-width="3.5"/>
+      <g class="prop loop back">${strip('M162 70C162 40 342 40 342 70', '#155DFC', 11)}</g>
+      ${cut('M202 104 186 108 184 126 190 142 203 144Z', SHADE)}${cut('M302 104 318 108 320 126 314 142 301 144Z', SHADE)}
+      ${cut('M198 58 220 46H284L306 58 308 118 304 158 290 184 268 202 252 205 236 202 214 184 200 158 196 118Z', SKIN)}
+      <path d="M196 122 196 60H214L208 84 204 122ZM308 122 308 60H290L296 84 300 122Z" fill="#A98068"/>
+      <path d="M196 98 196 56H217L210 78 206 98ZM308 98 308 56H287L294 78 298 98Z" fill="#6B5150"/>
+      ${cut('M196 118 200 159 214 185 236 202 252 205 268 202 290 185 304 159 308 118 304 121 300 153 288 175 276 188 262 194 257 187H247L242 194 228 188 216 175 204 153 200 121Z', HAIR)}
+      ${cut('M196 80 197 60 207 46 224 38 246 36 262 31 284 36 299 46 307 60 308 80 299 76 294 64 270 59 240 60 214 65 206 77Z', HAIR)}
+      <path d="M212 53 230 43 247 42 229 52ZM246 51 266 38 283 42 263 51ZM280 52 291 47 299 58Z" fill="#4C4353"/>
       <g class="face">
-        <g class="eyes"><ellipse cx="229" cy="116" rx="14" ry="13" fill="#fff" stroke-width="3.5"/><ellipse cx="275" cy="116" rx="14" ry="13" fill="#fff" stroke-width="3.5"/>
-          <g class="pupils" stroke="none"><circle cx="229" cy="116" r="8" fill="#3B2417"/><circle cx="275" cy="116" r="8" fill="#3B2417"/><circle cx="232" cy="113" r="2.8" fill="#fff"/><circle cx="278" cy="113" r="2.8" fill="#fff"/></g><path class="lids" d="M215 109Q229 95 243 109ZM261 109Q275 95 289 109Z" fill="${SKIN}" stroke-width="3.5"/></g>
-        <path class="shut" d="M216 117q13 10 26 0M262 117q13 10 26 0" fill="none"/>
-        <g class="specs" stroke-width="3.5"><path d="M212 102H242Q249 102 248 111L246 122Q244 131 235 131H222Q212 131 210 121L207 109Q206 102 212 102ZM292 102H262Q255 102 256 111L258 122Q260 131 269 131H282Q292 131 294 121L297 109Q298 102 292 102Z" fill="#8E2450" fill-opacity=".42"/><path d="M248 109Q252 105 256 109M207 107 196 110M297 107 308 110" fill="none"/><path d="M215 109 224 107M264 109 273 107" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/></g>
-        <g class="brows" fill="none" stroke="#241D1D" stroke-width="8"><path class="bl" d="M213 96Q227 87 242 94"/><path class="br" d="M262 94Q277 87 291 96"/></g>
-        <path d="M252 118C249 130 242 137 246 141 250 145 256 145 259 141" fill="none" stroke="#A9714C" stroke-width="4"/>
-        <g class="mouth smile"><path d="M225 161Q252 170 279 161 275 187 252 187 229 187 225 161Z" fill="#fff" stroke-width="3.5"/><path d="M231 174Q252 180 273 174" fill="none" stroke="#C9BDB4" stroke-width="2"/></g>
-        <g class="mouth grin"><path d="M222 160Q252 169 282 160 279 195 252 195 225 195 222 160Z" fill="#8C2F39" stroke-width="3.5"/><path d="M225 163Q252 171 279 163L276 175Q252 181 228 175Z" fill="#fff" stroke="none"/></g>
-        <ellipse class="mouth oh" cx="252" cy="176" rx="9" ry="11" fill="#8C2F39" stroke-width="3.5"/>
-        <path class="mouth hmm" d="M236 177Q250 169 268 172" fill="none" stroke="#E9B493" stroke-width="5"/>
+        <g class="eyes"><path d="M215 117 222 109H236L243 117 237 124H221ZM261 117 268 109H282L289 117 283 124H267Z" fill="#fff"/>
+          <g class="pupils"><circle cx="229" cy="116" r="6.4" fill="${HAIR}"/><circle cx="275" cy="116" r="6.4" fill="${HAIR}"/><circle cx="231.4" cy="113.6" r="2" fill="#fff"/><circle cx="277.4" cy="113.6" r="2" fill="#fff"/></g><path class="lids" d="M212 118 221 106H237L246 118 236 111H222ZM258 118 267 106H283L292 118 282 111H268Z" fill="${HAIR}"/></g>
+        <path class="shut" d="M216 116 229 121 242 116M262 116 275 121 288 116" fill="none" stroke="${HAIR}" stroke-width="4"/>
+        <g class="brows" fill="${HAIR}"><path class="bl" d="M210 101 218 92 243 94 242 100 220 99Z"/><path class="br" d="M294 101 286 92 261 94 262 100 284 99Z"/></g>
+        ${cut('M252 110 241 137 254 142 264 136Z', SHADE)}
+        <path d="M252 150 241 149 229 156 223 169 223 188 228 191 228 171 235 160 252 155 269 160 276 171 276 191 281 188 281 169 275 156 263 149Z" fill="${HAIR}"/>
+        <path class="mouth smile" d="M233 163 252 166 271 163 264 177H240Z" fill="#fff"/>
+        <g class="mouth grin"><path d="M231 161H273L265 184H239Z" fill="#A83238"/><path d="M231 161H273L270 170H234Z" fill="#fff"/></g>
+        <path class="mouth oh" d="M246 163H258L263 171 258 181H246L241 171Z" fill="#A83238"/>
+        <path class="mouth hmm" d="M239 173 266 167 267 172 240 178Z" fill="#A85B4C"/>
       </g>
-      <g class="prop cap"><path d="M206 56V32H298V56Q252 72 206 56Z" fill="#22252E"/><path d="M252 2 338 30 252 56 166 30Z" fill="#2F3440"/><path d="M252 30 326 36V66" fill="none" stroke="#F4C33F" stroke-width="5"/><path d="M319 64H333L336 84H316Z" fill="#F4C33F"/></g>
-      <g class="prop lens"><path d="M302 142 340 186" stroke-width="15"/><path d="M302 142 340 186" stroke="#B45A24" stroke-width="7"/><circle cx="277" cy="116" r="33" fill="#E8F3FF"/><circle cx="277" cy="116" r="17" fill="#3B2417" stroke="none"/><circle cx="283" cy="109" r="6" fill="#fff" stroke="none"/></g>
-      <g class="prop loop"><path d="M162 70C162 100 342 100 342 70" fill="none" stroke-width="19"/><path d="M162 70C162 100 342 100 342 70" fill="none" stroke="#155DFC" stroke-width="10"/><path d="M328 82 343 58 357 84Z" fill="#155DFC"/></g>
-      <g class="prop tangle"><path d="M206 40C170 8 230-8 252 18 280 48 316 20 288 6 256-8 214 50 246 50 290 52 330 40 300 24 262 6 190 14 214 34 232 50 276 46 270 22" fill="none" stroke="#E5283C" stroke-width="6"/></g>
-      <g class="prop shades"><path d="M205 100H299L294 126Q290 136 276 136 260 136 256 114H248Q244 136 228 136 214 136 210 126Z" fill="#12151C"/><path d="M218 110h14M218 119h9M268 110h9M268 119h16" stroke="#5CF08A" stroke-width="4"/></g>
-      <g class="prop headset"><path d="M188 116C180 20 324 20 316 116" fill="none" stroke-width="13"/><path d="M188 116C180 20 324 20 316 116" fill="none" stroke="#fff" stroke-width="5"/><rect x="174" y="102" width="26" height="44" rx="11" fill="#FF7A1A"/><rect x="304" y="102" width="26" height="44" rx="11" fill="#FF7A1A"/><path d="M186 146Q190 182 222 184" fill="none"/><circle cx="224" cy="184" r="6" fill="#FF7A1A"/></g>
-      <g class="prop blocks"><rect x="212" y="22" width="84" height="22" rx="5" fill="#fff" transform="rotate(-3 252 33)"/><rect x="216" y="4" width="78" height="22" rx="5" fill="#F4C33F" transform="rotate(4 252 15)"/><rect x="224" y="-13" width="60" height="20" rx="5" fill="#155DFC" transform="rotate(-4 252 -3)"/></g>
+      <g class="prop cap">${cut('M200 60V36H304V60L252 70Z', '#22252E')}${cut('M252 2 342 30 252 56 162 30Z', '#363C4A')}${strip('M252 30 328 36V64', '#F4C33F', 4)}${cut('M321 62H335L339 84H317Z', '#F4C33F')}</g>
+      <g class="prop lens">${strip('M302 142 340 186', '#B45A24', 11)}${lift('circle', 'cx="277" cy="116" r="33"')}<circle cx="277" cy="116" r="33" fill="#155DFC"/><circle cx="277" cy="116" r="26" fill="#E8F3FF"/><circle cx="277" cy="116" r="15" fill="${HAIR}"/><circle cx="283" cy="109" r="5" fill="#fff"/></g>
+      <g class="prop loop">${strip('M162 70C162 100 342 100 342 70', '#155DFC', 11)}${cut('M328 82 343 56 358 84Z', '#155DFC')}</g>
+      <g class="prop tangle">${strip('M206 40C170 8 230-8 252 18 280 48 316 20 288 6 256-8 214 50 246 50 290 52 330 40 300 24 262 6 190 14 214 34 232 50 276 46 270 22', '#E5283C', 6)}</g>
+      <g class="prop shades">${cut('M203 101H301L295 128 282 137H266L255 114H249L238 137H222L209 128Z', '#12151C')}<path d="M218 111h14M218 120h9M268 111h9M268 120h16" stroke="#5CF08A" stroke-width="4"/></g>
+      <g class="prop headset">${strip('M188 116C180 14 324 14 316 116', '#fff', 9)}${strip('M186 142 194 176 222 184', '#363C4A', 4)}${cut('M176 104 198 100V146L176 142Z', '#FF7A1A')}${cut('M328 104 306 100V146L328 142Z', '#FF7A1A')}${cut('M216 179 228 178 230 189 218 190Z', '#FF7A1A')}</g>
+      <g class="prop blocks">${cut('M210 24 294 20 296 42 212 47Z', '#fff')}${cut('M217 1 295 6 293 27 215 22Z', '#F4C33F')}${cut('M223-11 283-15 285 4 225 8Z', '#FF7A5C')}</g>
     </g>
-    <g class="hand rest left" fill="${SKIN}"><path d="M96 280V262a9 9 0 0 1 18 0 9 9 0 0 1 18 0 9 9 0 0 1 18 0V280Z"/><path d="M114 262v12M132 262v12" fill="none" stroke-width="3.5"/></g>
-    <g class="hand rest right" fill="${SKIN}"><path d="M354 280V262a9 9 0 0 1 18 0 9 9 0 0 1 18 0 9 9 0 0 1 18 0V280Z"/><path d="M372 262v12M390 262v12" fill="none" stroke-width="3.5"/></g>
-    <g class="hand thumb" fill="${SKIN}"><path d="M362 290V232H400V290Z"/><path d="M352 198Q352 186 366 186L374 160Q388 156 390 172L387 186H404Q414 190 408 200 416 206 409 214 415 222 405 228 404 238 392 238H368Q352 236 352 222Z"/><path d="M390 200h16M392 214h15M392 227h11" fill="none" stroke-width="3.5"/></g>
-    <g class="hand palm" fill="${SKIN}"><path d="M364 290V232H400V290Z"/><path d="M352 206 344 190Q348 180 358 188L364 198V160a7 7 0 0 1 14 0V152a7 7 0 0 1 14 0V158a7 7 0 0 1 14 0V172a6 6 0 0 1 12 0V214Q414 240 388 240 364 240 352 206Z"/><path d="M378 160v30M392 158v32M406 172v20" fill="none" stroke-width="3.5"/></g>
-    <g class="zzz" stroke="none" fill="${INK}" font-family="Fraunces, serif" font-weight="700"><text x="318" y="70" font-size="24">z</text><text x="338" y="46" font-size="32">z</text></g>
+    <g class="hand rest left">${cut('M96 284V262L101 254H109L114 260 119 254H127L132 260 137 254H145L150 262V284Z', SKIN)}<path d="M114 262v11M132 262v11" stroke="${SHADE}" stroke-width="3"/></g>
+    <g class="hand rest right">${cut('M354 284V262L359 254H367L372 260 377 254H385L390 260 395 254H403L408 262V284Z', SKIN)}<path d="M372 262v11M390 262v11" stroke="${SHADE}" stroke-width="3"/></g>
+    <g class="hand thumb">${cut('M360 294V230H402V294Z', '#2F70FF')}${cut('M352 196 366 186 372 162 382 158 391 166 387 186H404L411 193 408 200 413 207 409 214 412 222 405 228 404 238H366L352 226Z', SKIN)}<path d="M390 200h15M392 214h14M392 227h10" stroke="${SHADE}" stroke-width="3"/></g>
+    <g class="hand palm">${cut('M362 294V230H402V294Z', '#2F70FF')}${cut('M352 206 343 189 349 183 358 187 364 197V158L371 153 378 158V150L385 145 392 150V156L399 151 406 157V170L412 166 418 171V214L408 234 388 241 366 236Z', SKIN)}<path d="M378 162v28M392 160v30M406 173v18" stroke="${SHADE}" stroke-width="3"/></g>
+    <g class="zzz" fill="${INK}" font-family="Fraunces, serif" font-weight="700"><text x="318" y="70" font-size="24">z</text><text x="338" y="46" font-size="32">z</text></g>
   </g></svg>`;
 
   const CSS = `
     :host { display: block; position: relative; font-family: Manrope, sans-serif; color: #101828; }
     * { box-sizing: border-box; }
     .card { border: 1px solid #D5D8DF; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(16,24,40,.16); }
-    .stage { position: relative; height: 256px; border-radius: 17px 17px 0 0; background: #F9CD4B radial-gradient(rgba(23,25,31,.13) 1.6px, transparent 1.7px) 0 0 / 18px 18px; border-bottom: 4px solid ${INK}; }
-    svg { display: block; position: absolute; left: 50%; bottom: 0; width: 345px; height: 256px; margin-left: -172px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
+    .stage { position: relative; height: 256px; border-radius: 17px 17px 0 0; background: #F3D26B; }
+    .wall { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+    .me { display: block; position: absolute; left: 50%; bottom: 0; width: 345px; height: 256px; margin-left: -172px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
     .poke { position: absolute; left: 50%; top: 14px; width: 132px; height: 194px; margin-left: -66px; padding: 0; border: 0; border-radius: 60px; background: none; cursor: var(--cur-link, pointer); }
     button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
     button:focus-visible, a:focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
@@ -91,7 +95,6 @@
     .shut, .zzz, .mouth, .prop { visibility: hidden; }
     .mood-smile .smile, .mood-grin .grin, .mood-oh .oh, .mood-hmm .hmm, .mood-sleep .hmm, .mood-sleep .shut, .mood-sleep .zzz, .mood-dizzy .oh { visibility: visible; }
     .mood-sleep :is(.eyes, .lids), .mood-oh .lids { visibility: hidden; }
-    .look-shades .specs, .look-lens .specs { visibility: hidden; }
     .brows path { transition: transform 180ms cubic-bezier(.23,1,.32,1); transform-box: fill-box; transform-origin: center; }
     .mood-oh .brows path, .mood-grin .brows path { transform: translateY(-7px); }
     .mood-hmm .bl { transform: translateY(4px) rotate(9deg); } .mood-hmm .br { transform: translateY(-7px); }
@@ -106,8 +109,8 @@
     @keyframes bump { 30% { transform: scale(1.05,.93); } 65% { transform: scale(.98,1.03); } }
     .mood-sleep .zzz { animation: zzz 2.4s ease-in-out infinite; }
     @keyframes zzz { 50% { transform: translate(5px,-7px); } }
-    .say { position: absolute; right: 12px; top: 14px; max-width: 136px; margin: 0; padding: 9px 12px; border: 3px solid ${INK}; border-radius: 16px 16px 16px 3px; background: #fff; font-size: 15px; font-weight: 700; line-height: 1.28; }
-    .swap { position: absolute; left: 12px; top: 14px; min-height: 44px; white-space: nowrap; padding: 6px 11px; border: 3px solid ${INK}; border-radius: 14px; background: #fff; color: #101828; font-size: 15px; font-weight: 800; line-height: 1.2; cursor: var(--cur-link, pointer); transform: rotate(-3deg); transition: transform 140ms ease-out; }
+    .say { position: absolute; right: 12px; top: 14px; max-width: 136px; margin: 0; padding: 10px 13px; border-radius: 10px 10px 10px 2px; background: #fff; box-shadow: 1px 2px 0 rgba(58,34,8,.14), 2px 5px 6px rgba(58,34,8,.22); font-size: 15px; font-weight: 700; line-height: 1.28; }
+    .swap { position: absolute; left: 12px; top: 14px; min-height: 44px; white-space: nowrap; padding: 8px 13px; border: 0; border-radius: 6px; background: #fff; box-shadow: 1px 2px 0 rgba(58,34,8,.14), 2px 5px 6px rgba(58,34,8,.22); color: #101828; font-size: 15px; font-weight: 800; line-height: 1.2; cursor: var(--cur-link, pointer); transform: rotate(-3deg); transition: transform 140ms ease-out; }
     .swap:active, .go:active { transform: scale(.96); }
     .desk { padding: 14px 18px 0; }
     .top { display: flex; justify-content: space-between; gap: 10px; font: 600 13px/1.4 'JetBrains Mono', monospace; color: #5B6577; }
@@ -124,20 +127,20 @@
     .link b { flex: none; color: #155DFC; }
     :host([mini]) { width: 164px; margin: 0 auto; }
     :host([mini]) .card { border: 0; border-radius: 50%; box-shadow: 0 14px 34px rgba(16,24,40,.18); }
-    :host([mini]) .stage { height: 164px; border: 4px solid ${INK}; border-radius: 50%; overflow: hidden; }
-    :host([mini]) svg { width: 206px; height: 153px; margin-left: -103px; clip-path: none; }
+    :host([mini]) .stage { height: 164px; border: 4px solid #fff; border-radius: 50%; overflow: hidden; }
+    :host([mini]) .me { width: 206px; height: 153px; margin-left: -103px; clip-path: none; }
     :host([mini]) .poke { inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 50%; }
     :host([mini]) :is(.swap, .desk) { display: none; }
     :host([mini]) .say { left: 88%; right: auto; top: -4px; width: max-content; max-width: 98px; font-size: 14px; }
     :host([quiet]) .say { display: none; }
     :host([bust]), :host([bust]) :is(.card, .stage) { height: 100%; }
     :host([bust]) :is(.card, .stage) { border: 0; border-radius: 0; box-shadow: none; }
-    :host([bust]) svg { width: 480px; height: 356px; margin-left: -240px; }
+    :host([bust]) .me { width: 480px; height: 356px; margin-left: -240px; }
     :host([bust]) .poke { top: auto; bottom: 0; width: 190px; height: 300px; margin-left: -95px; }
     :host([bust]) .desk { display: none; }
     ${window.pfHello ? pfHello.css + `
-    .stage.duck svg > g { transform: translateY(300px); }
-    .stage.pop svg > g { animation: pop 620ms cubic-bezier(.34,1.45,.64,1); }
+    .stage.duck .me > g { transform: translateY(300px); }
+    .stage.pop .me > g { animation: pop 620ms cubic-bezier(.34,1.45,.64,1); }
     @keyframes pop { from { transform: translateY(300px); } }
     .stage.wave .palm { transform: none; animation: wave 1.5s 200ms ease-in-out; transform-box: view-box; transform-origin: 382px 285px; }
     .stage.wave .rest.right { transform: translateY(40px); }
@@ -154,7 +157,7 @@
     .frame::before { top: -5px; } .frame::after { bottom: -5px; }
     @keyframes frame { from { opacity: 0; transform: scale(.96); } }
     .guide { position: absolute; left: 0; top: 0; z-index: 3; display: flex; pointer-events: none; }
-    .guide svg { position: static; width: 22px; height: 22px; margin: 0; clip-path: none; }
+    .guide svg { width: 22px; height: 22px; }
     .guide span { margin: 16px 0 0 -3px; padding: 3px 9px; border-radius: 4px 10px 10px; background: #155DFC; color: #fff; font-size: 13px; font-weight: 700; }` : ''}
     @media (hover: hover) { .go:hover { background: #0F4AD0; } .go.alt:hover { background: #EEF3FF; } .swap:hover { transform: rotate(0); } .link:hover b { text-decoration: underline; } }
     @media (prefers-reduced-motion: reduce) { *, .hand { animation: none !important; transition: none !important; } }`;
@@ -181,11 +184,11 @@
     build() {
       const root = this.attachShadow({ mode: 'open' }), mini = this.hasAttribute('mini');
       const say = '<p class="say" role="status"></p>';
-      root.innerHTML = `<style>${CSS}</style><div class="card"><div class="stage mood-smile">${ART}
+      root.innerHTML = `<style>${CSS}</style><div class="card"><div class="stage mood-smile">${WALL}${ART}
         <button class="poke" type="button" aria-label="Poke the cartoon of Abhikant"></button>
         <button class="swap" type="button">Dress me up</button>${mini ? '' : say}</div><div class="desk"></div></div>${mini ? say : ''}`;
       const $ = (s) => root.querySelector(s);
-      this.el = { stage: $('.stage'), svg: $('svg'), head: $('.head'), face: $('.face'), pupils: $('.pupils'), body: $('.body'), say: $('.say'), desk: $('.desk'), poke: $('.poke') };
+      this.el = { stage: $('.stage'), svg: $('.me'), head: $('.head'), face: $('.face'), pupils: $('.pupils'), body: $('.body'), say: $('.say'), desk: $('.desk'), poke: $('.poke') };
       this.el.svg.classList.add('squish');
       this.at = [0, 0]; this.to = [0, 0]; this.pokes = 0; this.i = 0; this.looks = Object.keys(LOOKS);
       $('.poke').onclick = () => this.poke();
