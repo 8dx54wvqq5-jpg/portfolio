@@ -39,10 +39,8 @@
   <label for="company">Company</label>
   <input id="company" type="text" placeholder="e.g. Stripe. Leave blank for a general link" autocomplete="off" maxlength="30" autofocus>
 
-  <div id="who">
-    <label for="person">Person (optional)</label>
-    <input id="person" type="text" placeholder="First name, e.g. Priya" autocomplete="off" maxlength="29">
-  </div>
+  <label for="person">Person (optional)</label>
+  <input id="person" type="text" placeholder="First name, e.g. Priya" autocomplete="off" maxlength="29">
 
   <label for="channel">Where you will send it</label>
   <select id="channel">
@@ -101,8 +99,7 @@
   function build() {
     out.innerHTML = '';
     var company = slug($('company').value), channel = $('channel').value, code = $('opens').value, f = L.focus[code];
-    $('who').hidden = !company;
-    var person = company ? plain($('person').value).trim().replace(/\s+/g, '_') : '';
+    var person = plain($('person').value).trim().replace(/\s+/g, '_');
     if (person && !L.person(person)) return note('Use a first name of one or two words, plain letters only, up to 14 letters each.');
     if (f) {
       var chosen = selects.map(function (s) { return s.value; });
