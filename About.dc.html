@@ -37,6 +37,7 @@
 <script defer src="/assets/vinyl.js"></script>
 <script defer src="/assets/about.js"></script>
 <script defer src="/assets/muse-case.js"></script>
+<script defer src="/assets/guardian-print.js"></script>
 
 </head>
 <body>
@@ -80,6 +81,8 @@
     .mc-step[aria-pressed="true"] { background: #EFF5FF; } .mc-step[aria-pressed="true"] b { color: #155DFC; } .mc-step:active { transform: scale(.98); }
     :is(.mc-step, .mc-stage canvas):focus-visible { outline: 3px solid #155DFC; outline-offset: -3px; } .mc-stage canvas:focus-visible { outline-color: #8AB4FF; border-radius: 13px 0 0 13px; }
     @media (hover: hover) and (pointer: fine) { .mc-step[aria-pressed="false"]:hover { background: #F4F5F7; } }
+    .mg { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; margin-top: 24px; border: 1px solid #E2E4E9; border-radius: 14px; } .mg guardian-print { min-width: 0; }
+    @media (max-width: 879px) { .mg { grid-template-columns: 1fr; } }
     @media (max-width: 879px) { .mc-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; } .mc { grid-template-columns: 1fr; } .mc-stage { min-height: 0; aspect-ratio: 1.05; border-radius: 13px 13px 0 0; } .mc-side { padding: 22px 12px 14px; } .mc-side h3, .mc-side > p { padding: 0 14px; } }
     @media (prefers-reduced-motion: reduce) {
       .mc-step { transition: none; }
@@ -287,6 +290,13 @@
               <button type="button" class="mc-step" aria-pressed="false"><b>Too small, caught in time</b><span>The first ring was 4 mm too narrow. The maker's own drawing showed it before I printed anything.</span></button>
               <button type="button" class="mc-step" aria-pressed="true"><b>It fits, but I can't press it</b><span>I printed this one and Muse went in. My finger couldn't reach the side buttons.</span></button>
               <button type="button" class="mc-step" aria-pressed="false"><b>Wider openings, then the full case</b><span>On the new ring, the button openings went from 9 mm to 15 mm wide. Then I printed the full case, and Muse fits.</span></button>
+            </div>
+          </div>
+          <div class="mg" data-fg-sel="Night guardian">
+            <guardian-print></guardian-print>
+            <div class="mc-side">
+              <h3>A case I haven't printed yet</h3>
+              <p>This is a hooded guardian for Muse, and the round screen is its face. Claude wrote the model. The animation shows how the three parts would print and go together.</p>
             </div>
           </div>
         </div>
