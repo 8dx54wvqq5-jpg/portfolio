@@ -172,6 +172,7 @@
       this.seek = (x) => { playing = false; begun = true; t = Math.min(END, Math.max(0, x)); if (ready) { scene(t, turn.x); label(); } };
       btn.addEventListener('click', () => { begun = true; if (!playing && t >= END) { t = 0; turn.t = 0; } playing = !playing; label(); wake(); });
       bar.addEventListener('input', () => { begun = true; playing = false; t = +bar.value; label(); wake(); });
+      bar.addEventListener('keydown', (e) => { const d = { ArrowLeft: -.5, ArrowDown: -.5, ArrowRight: .5, ArrowUp: .5 }[e.key]; if (d) { e.preventDefault(); bar.value = t + d; bar.dispatchEvent(new Event('input')); } }); // the .01 step is for smooth dragging, too small for keys
       canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); held = { x: e.clientX, from: turn.x, trail: [] }; canvas.classList.add('held'); });
       canvas.addEventListener('pointermove', (e) => { if (!held) return; turn.x = turn.t = held.from + (e.clientX - held.x) * .009; held.trail.push([e.timeStamp, turn.x]); if (held.trail.length > 6) held.trail.shift(); wake(); });
       const drop = () => { if (!held) return; const a = held.trail[0], b = held.trail.at(-1), ms = a ? b[0] - a[0] : 0; held = null; canvas.classList.remove('held'); turn.v = ms > 0 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / ms * 1000 : 0; turn.t = turn.x + turn.v * .16; wake(); };
