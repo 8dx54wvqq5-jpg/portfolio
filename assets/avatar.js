@@ -24,56 +24,74 @@
   // An SVG blur would look the same but repaints on every head turn.
   const lift = (shape, line = 0) => [[8, .05], [5, .07], [2.4, .1], [.4, .12]].map(([w, o]) => `<g transform="translate(1.5 4)" fill="${line ? 'none' : '#3A2208'}" stroke="#3A2208" stroke-width="${line + w}" opacity="${o}">${shape}</g>`).join('');
   const cut = (d, fill) => `${lift(`<path d="${d}"/>`)}<path d="${d}" fill="${fill}"/>`;
+  // Folded paper: flat planes over a cut piece, lit from the upper left. Takes colour, path, colour, path. The thin stroke hides the seams.
+  const fold = (...p) => `<g stroke-width=".6">${p.map((c, i) => i % 2 ? '' : `<path d="${p[i + 1]}" fill="${c}" stroke="${c}"/>`).join('')}</g>`;
   const strip = (d, color, w) => `${lift(`<path d="${d}"/>`, w)}<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}"/>`;
   const dots = (list) => `${lift(list)}<g fill="#FFFDF5">${list}</g>`;
   const pearls = dots(Array.from({ length: 13 }, (_, i) => { const t = i / 12; return `<circle cx="${(226 + 52 * t).toFixed(1)}" cy="${(199 + 136.8 * t * (1 - t)).toFixed(1)}" r="4.8"/>`; }).join(''));
   const petals = [0, 72, 144, 216, 288].map((a) => `<circle cy="-9" r="9.5" transform="rotate(${a})"/>`).join('');
-  const rose = `<g transform="translate(164 247) scale(1.15)">${lift(petals)}<g fill="#F2553F">${petals}</g><path d="M-7 1a7 7 0 1 1 7 7M-3 1a3 3 0 1 1 3 3" fill="none" stroke="#A62A20" stroke-width="3"/></g>`;
+  const rose = `<g transform="translate(164 247) scale(1.15)">${lift(petals)}<g fill="#F2553F">${petals}</g><g fill="#FF7A62"><circle cy="-9" r="9"/><circle cy="-9" r="9" transform="rotate(288)"/></g><circle cy="-9" r="9" transform="rotate(144)" fill="#D9402D"/><path d="M-7 1a7 7 0 1 1 7 7M-3 1a3 3 0 1 1 3 3" fill="none" stroke="#A62A20" stroke-width="3"/></g>`;
   const BIRD = ['M-42-12-20 0-44 4-14 12Q8 22 24 10L33 6 25 1Q18-8 4-4Z', 'M-8 2Q-26-18-20-40-2-28 8 0ZM8 0Q8-24 26-38 28-12 16 4Z'];
-  const swallow = `<g transform="translate(336 263) scale(.85)">${lift(BIRD.map((d) => `<path d="${d}"/>`).join(''))}<path d="${BIRD[0]}" fill="#123A9E"/><path d="${BIRD[1]}" fill="#8EDAF0"/><path d="M-10 13Q8 22 24 10L27 5Q10 12-10 13Z" fill="#FFB79A"/></g>`;
+  const swallow = `<g transform="translate(336 263) scale(.85)">${lift(BIRD.map((d) => `<path d="${d}"/>`).join(''))}<path d="${BIRD[0]}" fill="#3FB0DC"/>${fold('#2489B8', 'M-14 12Q8 22 24 10L33 6 2 4Z')}<path d="${BIRD[1]}" fill="#9BE2F5"/>${fold('#6CC6E2', 'M8 0Q-2-28-20-40L-8 2ZM8 0 26-38Q28-12 16 4Z')}<path d="M-10 13Q8 22 24 10L27 5Q10 12-10 13Z" fill="#FFB79A"/></g>`;
 
-  // The paper wall behind him. The 1-wide viewBox scales it by height only, so it keeps its shape and runs past the sides at any width.
-  const WALL = `<svg class="wall" viewBox="200 0 1 300" aria-hidden="true">${cut('M-400-20H800V44L700 66 610 84 500 58 400 60 340 84 270 62 190 88 110 60 48 82 0 58-90 86-200 60-300 84-400 60Z', '#E9BF45')}${cut('M66 176 96 74 178 26 268 34 332 98 336 196 280 262 270 310H140L130 268Z', '#FFF3D6')}</svg>`;
+  // Paper flames behind him, in layers from back to front. Each tongue is [centre x, width, height, lean].
+  // The 1-wide viewBox scales the wall by height only, so it keeps its shape and runs past the sides at any width.
+  const flames = (list, base, light, dark) => {
+    const at = ([x, w, h, k], pts) => 'M' + pts.map(([u, v]) => `${(x + u * w + k * (v * v * 2.6 - v * 1.6)).toFixed(1)} ${(310 - v * h).toFixed(1)}`).join('L') + 'Z';
+    const all = (...pts) => list.map((f) => at(f, pts)).join('');
+    return cut(all([-.62, 0], [-.5, .3], [-.3, .48], [-.36, .68], [-.1, .84], [.06, 1], [.08, .8], [.3, .6], [.2, .44], [.46, .28], [.62, 0]), base)
+      + fold(light, all([-.62, 0], [-.5, .3], [-.3, .48], [-.08, .3], [-.2, 0]) + all([-.36, .68], [-.1, .84], [.06, 1], [-.02, .62]), dark, all([.08, .8], [.3, .6], [.2, .44], [-.02, .62]) + all([.2, .44], [.46, .28], [.62, 0], [.2, 0]));
+  };
+  const WALL = `<svg class="wall" viewBox="200 0 1 300" aria-hidden="true" stroke-linejoin="round"><path d="M-400-20H800V310H-400Z" fill="#F0714C"/>${
+    fold('#F78A62', 'M-400-20H-220L-300 120-400 90ZM-60-20H90L20 130ZM190-20H330L250 90ZM470-20H640L520 140Z', '#E8623F', 'M-220-20H-60L20 130-140 170ZM90-20H190L250 90 120 150ZM330-20H470L520 140 380 120Z')}${
+    flames([[-350, 110, 250, 20], [-240, 100, 290, -16], [-130, 110, 240, 18], [-20, 100, 285, 14], [84, 96, 262, -18], [172, 90, 318, -14], [330, 92, 312, 20], [424, 100, 268, -14], [530, 110, 290, 16], [640, 100, 245, -18], [750, 110, 280, 14]], '#F58434', '#FF9D52', '#E87127')}${
+    flames([[-300, 100, 190, -18], [-186, 90, 225, 14], [-76, 100, 180, -14], [34, 86, 226, 16], [128, 84, 236, 12], [330, 76, 250, 16], [404, 84, 214, -16], [478, 90, 214, 16], [586, 100, 190, -14], [696, 90, 225, 14]], '#FAA838', '#FFC162', '#F0942A')}${
+    flames([[-340, 90, 130, 14], [-240, 90, 150, -12], [-130, 90, 120, 12], [-26, 80, 158, -12], [80, 84, 150, 14], [420, 84, 156, -14], [524, 84, 140, 12], [640, 90, 150, -12], [750, 90, 120, 12]], '#F8CC55', '#FFE08A', '#EDB73E')}</svg>`;
+  // Paper grain: one small noise tile, drawn once by the browser and laid over the whole stage.
+  const GRAIN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".95 .8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .05 0 1.6 0 0 -.68"/></filter><rect width="180" height="180" filter="url(#n)"/></svg>')}")`;
 
   const ART = `<svg class="me" viewBox="52 -7 400 300" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">
     <g class="body">
-      ${cut('M110 307 126 255 174 229 228 207H278L334 231 380 257 394 307Z', '#155DFC')}
+      ${cut('M110 307 126 255 174 229 228 207H278L334 231 380 257 394 307Z', '#155DFC')}${fold('#4A85FF', 'M126 255 174 229 150 270Z', '#2A6CFF', 'M174 229 228 207 222 247 186 262ZM150 270 186 262 178 307H140Z', '#0F4AD0', 'M174 229 186 262 150 270ZM186 262 214 307H178Z',
+        '#1453E2', 'M186 262 222 247 252 287 214 307ZM318 262 352 272 362 307H326Z', '#1B60F5', 'M278 207 334 231 318 262 282 247Z', '#0E46C6', 'M334 231 380 257 352 272ZM282 247 318 262 290 307 252 287Z', '#0B3BAA', 'M380 257 394 307H362L352 272ZM318 262 326 307H290Z')}
       ${rose}
-      <path d="M224 205 252 281 280 205Z" fill="${SHADE}"/>
-      ${cut('M229 177V207L252 225 275 207V177Z', SHADE)}
+      ${fold(SHADE, 'M224 205 252 281 252 205Z', '#BC7D56', 'M252 205 252 281 280 205Z')}
+      ${cut('M229 177V207L252 225 275 207V177Z', SHADE)}${fold('#DDA27A', 'M229 207 252 225 240 200Z', '#B87852', 'M229 177H275V200L252 212 229 192Z', '#A96B47', 'M275 177V207L252 225V212Z')}
       ${pearls}
-      ${cut('M224 200 196 221 222 247 252 287Z', '#2F70FF')}${cut('M280 200 308 221 282 247 252 287Z', '#2F70FF')}
+      ${cut('M224 200 196 221 222 247 252 287Z', '#3F7DFF')}${fold('#77A5FF', 'M224 200 196 221 222 247Z')}${cut('M280 200 308 221 282 247 252 287Z', '#1C5FF2')}${fold('#3D7BFF', 'M280 200 308 221 282 247Z')}
       ${swallow}
       <g class="patch" transform="translate(0 8) rotate(-5 168 240)"></g>
     </g>
     <g class="head">
       <g class="prop loop back">${strip('M162 70C162 40 342 40 342 70', '#155DFC', 11)}</g>
-      ${cut('M202 105 186 109 186 129 200 139ZM302 105 318 109 318 129 304 139Z', SHADE)}
-      ${cut('M198 77 224 57H282L306 77 305 137 298 169 276 193 252 201 228 193 206 169 199 137Z', SKIN)}
-      ${cut('M197 107 203 141 213 162 230 150 252 146 274 150 291 162 301 141 307 107 306 151 298 177 274 199 252 206 230 199 206 177 198 151Z', HAIR)}
-      ${cut('M198 105 192 77 198 53 218 39 232 27 256 29 272 23 292 35 308 51 312 77 306 105 299 89 292 71 270 65 248 73 224 65 210 73 204 89Z', HAIR)}
-      ${cut('M212 55 230 41 250 45 230 55ZM256 45 276 37 294 51 274 53Z', '#4A4150')}
+      ${cut('M202 105 186 109 186 129 200 139ZM302 105 318 109 318 129 304 139Z', SHADE)}${fold('#EDBB92', 'M202 105 186 109 194 120Z', '#B87852', 'M302 105 318 109 318 129 304 139Z', '#CB8C63', 'M302 105 318 109 309 121Z')}
+      ${cut('M198 77 224 57H282L306 77 305 137 298 169 276 193 252 201 228 193 206 169 199 137Z', SKIN)}${fold('#F8D2A9', 'M198 77 224 57 248 73 236 88 218 91 204 96ZM207 118 212 124 230 128 220 156 199 137Z', '#F2C297', 'M248 73 270 62 262 88 252 97 236 88ZM198 77 204 96 207 118 199 137ZM230 128 245 122 240 150 220 156Z', '#E3A97F', 'M218 91 236 88 245 104 245 122 230 128 212 124 207 118 204 96Z',
+        '#FADBB6', 'M236 88 252 97 252 112 245 104Z', '#DDA077', 'M270 62 306 77 301 98 286 91 262 88ZM252 97 262 88 259 104 252 112Z', '#D2946B', 'M262 88 286 91 301 98 297 118 292 124 274 128 259 122 259 104Z', '#D89B72', 'M259 122 274 128 284 156 264 150Z', '#C4845B', 'M306 77 305 137 284 156 274 128 292 124 297 118 301 98Z')}
+      ${cut('M197 107 203 141 213 162 230 150 252 146 274 150 291 162 301 141 307 107 306 151 298 177 274 199 252 206 230 199 206 177 198 151Z', HAIR)}${fold('#453C4E', 'M197 107 203 141 213 162 198 151ZM230 150 252 146 252 156 232 158Z', '#3A3242', 'M213 162 230 150 232 172 222 183Z', '#352E3D', 'M198 151 213 162 206 177ZM252 146 274 150 272 158 252 156Z', '#413849', 'M206 177 213 162 222 183 230 199Z', '#312A38', 'M222 183 232 172 252 188 230 199Z',
+        '#252029', 'M252 188 272 172 274 199 252 206Z', '#1F1A24', 'M291 162 306 151 298 177 282 183ZM282 183 274 199 272 172Z', '#2F2836', 'M274 150 291 162 282 183 272 172Z', '#19151E', 'M307 107 306 151 291 162 301 141ZM298 177 274 199 282 183Z')}
+      ${cut('M198 105 192 77 198 53 218 39 232 27 256 29 272 23 292 35 308 51 312 77 306 105 299 89 292 71 270 65 248 73 224 65 210 73 204 89Z', HAIR)}${fold('#3C3444', 'M198 105 192 77 198 53 210 73 204 89ZM232 27 256 29 248 73 240 48Z', '#50465A', 'M198 53 218 39 224 65 210 73Z', '#453C4E', 'M218 39 232 27 240 48 224 65Z', '#332C3B', 'M272 23 292 35 292 71 270 65Z', '#241F2A', 'M292 35 308 51 299 89 292 71Z', '#1A161F', 'M308 51 312 77 306 105 299 89Z')}
+      ${cut('M212 55 230 41 250 45 230 55ZM256 45 276 37 294 51 274 53Z', '#4A4150')}${fold('#6B5F76', 'M212 55 230 41 232 50ZM256 45 276 37 272 47Z')}
       <g class="face">
         <g class="eyes"><path d="M216 117 224 107H238L244 117 237 125H223ZM260 117 266 107H280L288 117 281 125H267Z" fill="#fff"/>
           <g class="pupils"><circle cx="230" cy="116" r="6.5" fill="${HAIR}"/><circle cx="274" cy="116" r="6.5" fill="${HAIR}"/><circle cx="232.4" cy="113.6" r="2" fill="#fff"/><circle cx="276.4" cy="113.6" r="2" fill="#fff"/></g></g>
         <path class="shut" d="M217 116 230 121 243 116M261 116 274 121 287 116" fill="none" stroke="${HAIR}" stroke-width="4"/>
         <g class="brows" fill="${HAIR}"><path class="bl" d="M212 101 218 91 244 91 243 98Z"/><path class="br" d="M292 101 286 91 260 91 261 98Z"/></g>
-        ${cut('M252 109 240 137 254 142 264 136Z', SHADE)}
+        ${cut('M252 109 240 137 254 142 264 136Z', SHADE)}${fold('#FBDDB9', 'M252 109 240 137 251 136Z', '#C07F57', 'M252 109 251 136 254 142 264 136Z', '#A96B47', 'M240 137 251 136 254 142Z')}
         <path class="mouth smile" d="M232 157H272L264 173H240Z" fill="#fff"/>
         <g class="mouth grin"><path d="M228 154H276L266 182H238Z" fill="#B23A3A"/><path d="M230 155H274L270 165H234Z" fill="#fff"/></g>
         <path class="mouth oh" d="M246 158H258L263 167 258 178H246L241 167Z" fill="#B23A3A"/>
         <path class="mouth hmm" d="M238 165 266 161V167L238 171Z" fill="${SKIN}"/>
       </g>
-      <g class="prop cap">${cut('M200 60V36H304V60L252 70Z', '#22252E')}${cut('M252 2 342 30 252 56 162 30Z', '#363C4A')}${strip('M252 30 328 36V64', '#F4C33F', 4)}${cut('M321 62H335L339 84H317Z', '#F4C33F')}</g>
+      <g class="prop cap">${cut('M200 60V36H304V60L252 70Z', '#22252E')}${cut('M252 2 342 30 252 56 162 30Z', '#363C4A')}${fold('#4A5163', 'M252 2 162 30 252 30Z', '#2B303C', 'M342 30 252 56 252 30Z')}${strip('M252 30 328 36V64', '#F4C33F', 4)}${cut('M321 62H335L339 84H317Z', '#F4C33F')}</g>
       <g class="prop lens">${strip('M302 142 340 186', '#B45A24', 11)}${lift('circle', 'cx="277" cy="116" r="33"')}<circle cx="277" cy="116" r="33" fill="#155DFC"/><circle cx="277" cy="116" r="26" fill="#E8F3FF"/><circle cx="277" cy="116" r="15" fill="${HAIR}"/><circle cx="283" cy="109" r="5" fill="#fff"/></g>
       <g class="prop loop">${strip('M162 70C162 100 342 100 342 70', '#155DFC', 11)}${cut('M328 82 343 56 358 84Z', '#155DFC')}</g>
-      <g class="prop tangle">${strip('M206 40C170 8 230-8 252 18 280 48 316 20 288 6 256-8 214 50 246 50 290 52 330 40 300 24 262 6 190 14 214 34 232 50 276 46 270 22', '#E5283C', 6)}</g>
+      <g class="prop tangle">${strip('M206 40C170 8 230-8 252 18 280 48 316 20 288 6 256-8 214 50 246 50 290 52 330 40 300 24 262 6 190 14 214 34 232 50 276 46 270 22', '#0F4AD0', 6)}</g>
       <g class="prop shades">${cut('M203 101H301L295 128 282 137H266L255 114H249L238 137H222L209 128Z', '#12151C')}<path d="M218 111h14M218 120h9M268 111h9M268 120h16" stroke="#5CF08A" stroke-width="4"/></g>
-      <g class="prop headset">${strip('M188 116C180 14 324 14 316 116', '#fff', 9)}${strip('M186 142 194 176 222 184', '#363C4A', 4)}${cut('M176 104 198 100V146L176 142Z', '#FF7A1A')}${cut('M328 104 306 100V146L328 142Z', '#FF7A1A')}${cut('M216 179 228 178 230 189 218 190Z', '#FF7A1A')}</g>
-      <g class="prop blocks">${cut('M210 24 294 20 296 42 212 47Z', '#fff')}${cut('M217 1 295 6 293 27 215 22Z', '#F4C33F')}${cut('M223-11 283-15 285 4 225 8Z', '#FF7A5C')}</g>
+      <g class="prop headset">${strip('M188 116C180 14 324 14 316 116', '#fff', 9)}${strip('M186 142 194 176 222 184', '#363C4A', 4)}${cut('M176 104 198 100V146L176 142Z', '#155DFC')}${cut('M328 104 306 100V146L328 142Z', '#155DFC')}${cut('M216 179 228 178 230 189 218 190Z', '#155DFC')}</g>
+      <g class="prop blocks">${cut('M210 24 294 20 296 42 212 47Z', '#fff')}${fold('#DDE2EC', 'M294 20 296 42 212 47Z')}${cut('M217 1 295 6 293 27 215 22Z', '#F4C33F')}${fold('#DFA92C', 'M295 6 293 27 215 22Z')}${cut('M223-11 283-15 285 4 225 8Z', '#FF7A5C')}${fold('#E65F42', 'M283-15 285 4 225 8Z')}</g>
     </g>
-    <g class="hand thumb">${cut('M360 294V230H402V294Z', '#2F70FF')}${cut('M352 196 366 186 372 162 382 158 391 166 387 186H404L411 193 408 200 413 207 409 214 412 222 405 228 404 238H366L352 226Z', SKIN)}<path d="M390 200h15M392 214h14M392 227h10" stroke="${SHADE}" stroke-width="3"/></g>
-    <g class="hand palm">${cut('M362 294V230H402V294Z', '#2F70FF')}${cut('M352 206 343 189 349 183 358 187 364 197V158L371 153 378 158V150L385 145 392 150V156L399 151 406 157V170L412 166 418 171V214L408 234 388 241 366 236Z', SKIN)}<path d="M378 162v28M392 160v30M406 173v18" stroke="${SHADE}" stroke-width="3"/></g>
+    <g class="hand thumb">${cut('M360 294V230H402V294Z', '#2F70FF')}${cut('M352 196 366 186 372 162 382 158 391 166 387 186H404L411 193 408 200 413 207 409 214 412 222 405 228 404 238H366L352 226Z', SKIN)}${fold('#F8D2A9', 'M352 196 366 186 372 162 380 190 364 214Z', '#DDA077', 'M364 214 380 190 387 186 388 214 404 238H366L352 226Z')}<path d="M390 200h15M392 214h14M392 227h10" stroke="${SHADE}" stroke-width="3"/></g>
+    <g class="hand palm">${cut('M362 294V230H402V294Z', '#2F70FF')}${cut('M352 206 343 189 349 183 358 187 364 197V158L371 153 378 158V150L385 145 392 150V156L399 151 406 157V170L412 166 418 171V214L408 234 388 241 366 236Z', SKIN)}${fold('#F8D2A9', 'M364 197V158L371 153 378 158V200Z', '#DDA077', 'M364 197 392 204 418 196V214L408 234 388 241 366 236Z')}<path d="M378 162v28M392 160v30M406 173v18" stroke="${SHADE}" stroke-width="3"/></g>
     <g class="zzz" fill="${INK}" font-family="Fraunces, serif" font-weight="700"><text x="318" y="70" font-size="24">z</text><text x="338" y="46" font-size="32">z</text></g>
   </g></svg>`;
 
@@ -81,9 +99,11 @@
     :host { display: block; position: relative; font-family: Manrope, sans-serif; color: #101828; }
     * { box-sizing: border-box; }
     .card { border: 1px solid #D5D8DF; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(16,24,40,.16); }
-    .stage { position: relative; height: 256px; border-radius: 17px 17px 0 0; background: #F3D26B; }
+    .stage { position: relative; height: 256px; border-radius: 17px 17px 0 0; background: #F0714C; }
     .wall { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
-    .me { display: block; position: absolute; left: 50%; bottom: 0; width: 342px; height: 256px; margin-left: -171px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
+    .grain { position: absolute; inset: 0; border-radius: inherit; background: ${GRAIN}; opacity: .32; pointer-events: none; }
+    :host([mini]) .grain { display: none; }
+    .me { will-change: transform; display: block; position: absolute; left: 50%; bottom: 0; width: 342px; height: 256px; margin-left: -171px; overflow: visible; clip-path: inset(-40px -80px 0 -80px); pointer-events: none; }
     .poke { position: absolute; left: 50%; top: 14px; width: 132px; height: 194px; margin-left: -66px; padding: 0; border: 0; border-radius: 60px; background: none; cursor: var(--cur-link, pointer); }
     button, a { font: inherit; -webkit-tap-highlight-color: transparent; }
     button:focus-visible, a:focus-visible { outline: 3px solid #155DFC; outline-offset: 3px; }
@@ -182,7 +202,7 @@
     build() {
       const root = this.attachShadow({ mode: 'open' }), mini = this.hasAttribute('mini');
       const say = '<p class="say" role="status"></p>';
-      root.innerHTML = `<style>${CSS}</style><div class="card"><div class="stage mood-smile">${WALL}${ART}
+      root.innerHTML = `<style>${CSS}</style><div class="card"><div class="stage mood-smile">${WALL}${ART}<div class="grain"></div>
         <button class="poke" type="button" aria-label="Poke the cartoon of Abhikant"></button>
         <button class="swap" type="button">Dress me up</button>${mini ? '' : say}</div><div class="desk"></div></div>${mini ? say : ''}`;
       const $ = (s) => root.querySelector(s);
